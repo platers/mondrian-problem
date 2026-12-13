@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,top=.92in,bottom=.94in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.6em}Keep the ordinary area as a coordinate\\[2pt]\large A four-fifths exponent for three exceptional rectangles}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+Consider a Mondrian tiling of a prime square of side $n\in[N,2N)$. Each tile is an axis-parallel rectangle with positive integer dimensions. No two tiles are congruent, even up to rotation. Suppose exactly three tiles have area $W=A+d$, and the remaining $k-3\ge1$ have area $A$, where $d\ne0$.
+\begin{theorem}\label{main}
+For $1\le B\le N/4$, at most $B N^{1/5+o(1)}$ prime sides in this interval admit such a drawing with $|d|\le B$. In particular for every $\eps>0$ the spread in this class is at least $n^{4/5-\eps}$ on almost all primes.
+\end{theorem}
+The exponent in Paper 15 was $1/2$. Here we use the actual difference of the two areas in the interpolation. This makes it possible to count \emph{integer} points on curves in the original dimensions. A low-degree curve would have to pass through too many points determined by the three-rectangle models, or force a fixed tile count. The proof is uniform in the pattern of the other $k-3$ tiles.
+
+\section{Arithmetic input}
+Fix $d$. We have $k=N^{o(1)}$ by the divisor bound on the two areas, and
+\[
+      n^2=kA+3d,\qquad kW=n^2+(k-3)d,\qquad
+             w_i h_i=W\quad (i=1,2,3).
+\]
+Thus $A,W=N^{2+o(1)}$ and each exceptional dimension is $N^{1+o(1)}$. The following inputs were proved in Papers 13--15.
+\begin{enumerate}
+\item For each specified ratio between dimensions of different exceptional tiles there are at most $N^{o(1)}$ sides, uniformly in the ratio. This includes exact coincidences with model ratios, by the norm equations of Paper 14.
+\item Put $A'=A/\gcd(A,C)$ for a fixed sufficiently divisible integer $C$. At each prime power exactly dividing $A'$, the three $w_i/n$ are congruent, up to independent signs, to one of the eight lists
+\begin{equation}\label{models}
+  (1,1,1),\quad(1/3,1/3,1/3),\quad
+  (1,1/2,1/2),\quad(1/3,2/3,2/3)
+\end{equation}
+including all permutations. The $h_i/n$ are given by taking the reciprocal and dividing by three. All these actual normalized quantities are units, since $\gcd(A,3nd)=1$. The models used at two have odd denominators.
+\end{enumerate}
+We will also encounter a finite set of counts $k$, independent of $N$ and $d$. Discard these once for all differences together. The bounded-network estimate in Paper 2 gives $O_k(B)$ sides at any fixed count $k$ for all positive spreads up to $B$. Thus we need the estimate at fixed $d$ only for the remaining counts.
+
+\section{Interpolation on the cone}
+Use projective coordinates
+\[
+    [Q:Z:U_1:U_2:U_3:V_1:V_2:V_3]
+       =[A:3W:w_1^2:w_2^2:w_3^2:9h_1^2:9h_2^2:9h_3^2]
+\]
+on the fourfold $X$ defined by $U_iV_i=Z^2$. Write $q=Q/Z$, $t_i=U_i/Z$ on the open chart $Z\ne0$. The eight model points have $q=0$ and $t$ the coordinatewise squares of the lists in \eqref{models}. At each prime power of $A'$ the coordinates of our point on this chart are congruent to one of these model points, since $3W\equiv n^2\pmod A$.
+
+\begin{lemma}\label{cut}
+For each fixed $0<\kappa<1/2$ we may cover the points by $O_\kappa(N^{3\kappa+o(1)})$ curves and isolated points of bounded degree, with the bound depending only on $\kappa$. For each irreducible curve $Y$ needed in this cover,
+\[
+        S(Y):=\sum_{P\ \mathrm{model}}\operatorname{mult}_P Y
+                     =\deg Y .
+\]
+\end{lemma}
+\begin{proof}
+Here are the changes to the interpolation of Paper 15, including the reason equality holds. Use forms of degree $D=m+2$ on $X$ that vanish to order at least $m$ at all eight models. Call their space $E$. The $t_i$ and their inverses have size $N^{o(1)}$, and $q=1/3+O(N^{-1+o(1)})$. Partition the range into cubes of side $N^{-\kappa}$, requiring $O(N^{3\kappa+o(1)})$ cubes. The extra coordinate costs only a bounded factor.
+
+For a fixed rational basis of $E$ cleared to integer coefficients, each evaluation in the displayed integer coordinates is divisible by $(A')^m$. This follows by Taylor expansion on $Z=1$ at the model valid locally, clearing unit monomial denominators. Take $l$ with $\kappa(l+1)>10$, put $R=2\binom{l+4}{4}$, and take $m>R$. On the chart $Z=1$ any nonzero $R$ by $R$ determinant of basis evaluations in one cube has absolute value at least
+\[
+                    \prod_{\rm rows}(A')^m/Z^D=N^{-4R+o(1)} .
+\]
+Taylor expansion through order $l$ has rank at most $R/2$ there. The remaining terms are $O(N^{-\kappa(l+1)+o(1)})$ by the size bounds, so at least $R/2$ such factors in the determinant give a contradiction. Thus the space of forms in $E$ vanishing on the cube's boards has codimension at most $R$ in $E$.
+
+Modulo five the models have $q=0$, $t\in\{1,-1\}^3$. Put $f_i=U_i-V_i$. The coordinate ring is free over the polynomial ring in $Z,Q,f_1,f_2,f_3$ with basis the eight squarefree monomials in the $U_i$, by the monic equations $U_i^2-f_i U_i-Z^2=0$. On $Z=1$ the quotient by $(Q,f_1,f_2,f_3)^m$ thus has dimension $8\binom{m+3}{4}$, the full size of the order-below-$m$ Taylor lists at the eight points. It surjects onto those lists by the Chinese remainder theorem, and the displayed basis gives representatives of degree at most $m+2$. This proves full row rank of the Taylor map. As in Paper 15 this permits reduction of the whole kernel modulo five and preserves the codimension bound, by working with the full lattices integral at five.
+
+In particular the reduced kernel contains all degree-$m$ forms in $(Q,f_1,f_2,f_3)$ multiplied by arbitrary quadratics. At a common zero of the reduced subsystem of codimension at most $R$, these four coordinates either vanish together or define one of at most $R$ directions. Indeed $R+1$ distinct directions could be separated by products of linear forms of degree $m$, multiplied by quadratics nonzero at the point being separated. Each direction leaves dimension at most one, since after fixing the four coordinates only $Z$ is free and the $U_i$ satisfy monic quadratics. The zero direction leaves just the eight points. Ranks of homogeneous multiples in characteristic zero are at least their reductions, so the same upper bound of one on dimension holds there by the Hilbert function. B\'ezout bounds the number and degrees of components.
+
+Discard components contained in $Q=0$, which contain no boards. The hyperplane $Q=0$ gives $S(Y)\le e=\deg Y$ on each remaining curve. For $S(Y)<e$ the second interpolation of Paper 15 applies verbatim with four chart coordinates. To recall the argument, choose new $l,R$ with $\kappa(l+1)>4(e+2)$ and $R=2\binom{l+4}{4}$, then take $m$ sufficiently large and $D=m+e+2$. The determinant again has rank at most $R$. Restrictions to $Y$ of forms vanishing to order $m$ at the models have dimension at least
+\[
+                        (e-S(Y))m-O_e(1).
+\]
+Indeed a general plane projection preserving the multiplicities gives $eD-O_e(1)$ independent plane sections. Imposing the Taylor conditions modulo the plane equation costs at most $mS(Y)$ by counting the two-variable jets. The multiplier jets of the projected equation can be subtracted simultaneously using the full Taylor map in degree $D-e=m+2$ just proved. These are the same projection and subtraction steps as in the multiplicity lemma of Paper 15. A form therefore vanishes on the boards in the cube without vanishing identically on $Y$. B\'ezout replaces that curve by boundedly many points, as desired.
+\end{proof}
+
+\section{Recovering the integral curves}
+Fix $k>3$ in addition to $d$. In projective space with coordinates $[T:n:w_1:w_2:w_3:h_1:h_2:h_3]$ use the three equations
+\[
+           k w_i h_i=n^2+(k-3)d T^2 .
+\]
+Real boards have $T=1$. The quadratic map to $X$ is given by
+\[
+      Q=(n^2-3dT^2)/k,\qquad Z=3(Q+dT^2),
+      \qquad U_i=w_i^2,\qquad V_i=9h_i^2.
+\]
+There are no base points and the map is finite since all the squares can be recovered, using $d\ne0$. The inverse images of the cover in Lemma~\ref{cut} have bounded degrees and component counts, by these fixed-degree equations. Isolated points cost only boundedly many sides. A curve on which any cross-tile ratio is constant costs $N^{o(1)}$ sides by the arithmetic input. It therefore suffices to study an irreducible curve $C$ above $Y$ meeting the board chart, with every such ratio nonconstant.
+
+Write $D=\deg C$ and work on its normalization. The pullback of a hyperplane in the original dimension coordinates has degree $D$. Use $s=\sqrt{3d}\,T$ instead of $T$ for the geometric argument, over $\C$. Set
+\[
+        P_i=w_i h_i,\qquad
+        P_i=\frac{s^2}{3}+\frac{n^2-s^2}{k}.
+\]
+The divisor $\mathcal D$ cut out by $n^2-s^2$ has degree $2D$. By $S(Y)=\deg Y$, every point of this divisor maps to a model and the order on each branch equals the minimum order of the local model coordinate differences. Indeed the intersection with $Q=0$ is at least that minimum on each branch of $Y$, with equality forced by the sum. Pullback multiplies both orders by the same ramification index.
+
+At each such point $Z\ne0$, $n\ne0$. In the chart $n=1$, the possible original points are in the fixed finite set
+\begin{equation}\label{signed}
+              s=\pm1,\qquad w_i=a_i,\qquad h_i=1/(3a_i),
+\end{equation}
+where $a$ is an independently signed version of a list in \eqref{models}. If the order in $\mathcal D$ is $u$, \emph{all} the coordinate differences from this signed point vanish to order at least $u$. In fact $s^2-1$ has that order, $Z$ differs from one to at least that order, and the squares of the dimensions agree to that order by the $t_i$ and their inverses. Taking square roots at nonzero values preserves the assertion.
+
+In particular the linear span of $C$ is determined by the subset of \eqref{signed} that occurs. A linear form vanishing on that subset has at least $2D$ zeros with multiplicity if it is nonzero on $C$, impossible since it has degree $D$ there. There are only finitely many possible spans, all independent of $k$ and $d$. This is a reason to retain the area coordinate throughout interpolation.
+
+\section{Excluding degrees below five}
+We first describe a small obstruction for the six dimension forms $w_i,h_i$. No two belonging to different tiles are proportional on the span. On the normalization consider
+\[
+              [z_0:z_1:z_2:z_3]=[w_1 w_2 w_3/P_1:w_1:w_2:w_3].
+\]
+All six ratios of these coordinates are nonconstant by assumption, since $z_0/z_l=w_i/h_j$ when $\{i,j,l\}=\{1,2,3\}$. On $\mathcal D$ the quadruples are precisely of the types $[3abc:a:b:c]$ from the signed models.
+
+\begin{lemma}\label{small}
+The image under the six dimensions alone cannot be a line or an irreducible conic.
+\end{lemma}
+\begin{proof}
+Suppose the image is a line or conic of degree $e\le2$. It is a rational curve, and the six linear coordinates on it are sections of degree $e$. Write $b$ for the degree to this image on normalizations. Removing any common zeros of the six sections on $C$ gives $be\le D$. The pair of opposite edges in the quadruple corresponding to $w_i/w_j$ and $w_i/h_j$ has sum of degrees at most $e$ on the image. Indeed at each point let $a$ be the order of the common product and $u,v$ the respective orders of $w_i,w_j$. Then
+\[
+                    |u-v|+|u+v-a|\le a .
+\]
+Sum over the curve and divide by two, since the sum of absolute orders of a rational function is twice its degree. Thus a line is impossible, and on a conic all six ratios have degree one.
+
+For completeness use the star test in Section 5 of Paper 15. The three ratios $z_i/z_0$ are nonsingular fractional linear functions of a common parameter, and no quotient is constant. At most three distinct signed model triples can occur on this parametrization. This last finite fact can be checked by normalizing the 32 signed points at $z_0$, taking triples with no repeated entry in a column and no proportional columns, and testing fourth points for equality of the cross ratios in the three columns. There are 2,320 eligible triples and no eligible fourth point, as checked by \texttt{cube.py}.
+
+The order at any point of $\mathcal D$ is at most the order of the first ratio minus its model value, by \eqref{signed} and the order assertion following it. Hence the three parameter values account for at most $3b$ of the degree $2D$. This is impossible since $2b\le D$.
+\end{proof}
+
+\paragraph{Spans of dimension at most three.}
+On a possible linear span $S$ let $P_i$ now denote the quadratic forms themselves. The products are pairwise nonproportional by unique factorization and the exclusion of constant ratios. The quadratics $P_1-P_2,P_1-P_3$ must be independent on $S$. Otherwise the three products lie in a pencil. If the factors of $P_1,P_2$ span four dimensions, a combination with both coefficients nonzero has rank four and cannot split. Otherwise all their factors span at most three dimensions, and both factors of $P_3$ lie in the same span because the product uses only these variables. In the latter case all six dimensions project to a line or to a plane with the nonzero quadratic relation $P_1-P_2=0$, contradicting Lemma~\ref{small}. A constant image is already excluded.
+
+For each of the finitely many spans $S$, there is at most one $k$ for which
+\[
+              P_1-s^2/3-(n^2-s^2)/k
+\]
+belongs to the space of the two differences. Otherwise $n^2-s^2$ would vanish on $C$, impossible for a board. Exclude those finitely many counts. There are now three independent quadratics on $S$ vanishing on the nondegenerate curve $C$ in $S$.
+
+If $\dim S\le2$ this is impossible. In $\PP^3$ a nondegenerate curve of degree at least four lies on at most two independent quadrics. Indeed each such quadric is irreducible, since the curve is contained in no plane. Two independent ones meet in degree four. If the curve has degree four their intersection is the curve with multiplicity one and has no other components. To see directly that a third quadric is impossible, take a general plane slice. The four distinct points in the slice have no three collinear because both plane conics would then contain their line, contradicting finiteness of the intersection in the slice. They impose four independent conditions on conics. Thus the three quadrics have a combination vanishing on the plane, giving a reducible quadric, again impossible.
+
+If the degree is three and the span is $\PP^3$, the argument in the next paragraph applies instead. Degree below the dimension of the span is impossible, since the $r+1$ independent sections on a span of dimension $r$ already require degree at least $r$.
+
+\paragraph{Degree equal to the dimension of the span.}
+If $D=\dim S\ge3$, the curve is rational normal. Indeed the hyperplane series on its normalization has $D+1$ independent sections. Imposing $D-1$ distinct points leaves at least two sections of a line bundle of degree one, giving a degree-one map to the projective line. The original series is then the full degree-$D$ series, which embeds that line. All $2D$ points of $\mathcal D$ are distinct. A multiple one would give zero derivative in every coordinate by \eqref{signed}, contradicting the embedding.
+
+A rational normal curve through $D+3$ specified points on it is unique. To see this send $D+1$ points to coordinate vertices and the next to $(1:\cdots:1)$, possible by the Vandermonde determinant. Put the parameter of this latter point at infinity and that of the last point at zero. If the vertex parameters are $a_0,\ldots,a_D$, the coordinate functions are proportional to $\prod_{j\ne i}(t-a_j)$, with common leading coefficient. The last point therefore specifies $[1/a_0:\cdots:1/a_D]$, determining the curve. Since $2D\ge D+3$, the finite set in \eqref{signed} permits only finitely many such curves. Each determines $k$ by the product equation away from $n^2=s^2$. These counts too can be excluded at the outset.
+
+This proves that the degree of every remaining curve is at least five. Indeed degrees up to three have already been excluded, and degree four requires span at most four, covered by the two arguments above.
+
+\section{Counting integral points}
+Return to $T=1$, undoing the scaling of $T$ used in the geometry. Our points in the seven original coordinates $n,w_i,h_i$ are integral and have height at most $2N$. By \href{https://www.numdam.org/article/AST_1995__228__183_0.pdf\#page=2}{Pila's uniform affine estimate, Theorem A}, an irreducible affine curve of fixed degree $D$ in this space contains at most $O_{D,\eta}(N^{1/D+\eta})$ such points for every $\eta>0$. The bound is independent of its coefficients. A complex component not defined over the reals contributes only boundedly many real points by intersection with its conjugate.
+
+For fixed $d$ and $k$ the number of components to consider is $O_\kappa(N^{3\kappa+o(1)})$, of degrees bounded in terms of $\kappa$. Summing over $N^{o(1)}$ counts, then over $0<|d|\le B$, and adding back the finite list of excluded counts costs at most
+\[
+              O_{\kappa,\eta}(B N^{1/5+3\kappa+\eta+o(1)})+O(B).
+\]
+Let $\kappa,\eta$ be arbitrarily small. This proves Theorem~\ref{main}.
+
+\paragraph{Further questions.}
+The argument also shows that any family of contributing curves of bounded degree with unbounded tile counts must have span of dimension at least four and strictly smaller than the degree. Can such curves persist at all? The predicted count of prime sides is $B N^{o(1)}$. A second question is whether the normalized signed points permit an analogous interpolation for five exceptional rectangles.
+\end{document}

@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.99in,top=.89in,bottom=.89in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\htq}{\operatorname{ht}}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.55em}Three exceptional tiles and four integer factors\\[2pt]\large How a square dissection projects modulo its common area}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+Consider a Mondrian dissection of a square of prime side $n\in[N,2N)$. The rectangles have integer sides, are parallel to the axes and are pairwise noncongruent up to rotation. Suppose that $r$ of the $k$ tiles have area $W=A+d$ and all the others have area $A$, where $0<|d|\le B$ and $1\le r<k$. Thus
+\begin{equation}\label{tot}
+                   n^2=kA+rd,\qquad kW=n^2+(k-r)d .
+\end{equation}
+All positions are integral by summing lengths along generic lines. Write $w_i,h_i$ for the widths and heights of the $r$ exceptional tiles. For a positive rational $x/y$ in lowest terms, write $\htq(x/y)=\max(x,y)$.
+
+\begin{theorem}\label{triple}
+Suppose $r=3$ and $1\le B\le N/4$. For each fixed $0<\eta<1/4$, all but at most $B N^{1-\eta/2+o(1)}$ primes in the interval satisfy the following conditions for \emph{every} such dissection.
+\begin{enumerate}
+\item The exceptional area factors as $W=L_0 L_1 L_2 L_3$, with
+\[
+                N^{1/2-\eta}<L_i<N^{1/2+\eta}\qquad(0\le i\le3).
+\]
+Every prime factor of $W$, and even every prime power dividing $A$, is smaller than $N^{1/2+\eta}$.
+\item Every reduced ratio between a side of one exceptional tile and a side of another has height between $N^{1/2-\eta}$ and $N^{1/2+\eta}$.
+\end{enumerate}
+\end{theorem}
+For example take $B=N^{\eta/3}$. Unless both areas have all their prime factors below $N^{1/2+\eta}$, this gives a power lower bound on the spread on almost all prime boards. Papers 15 and 22 handle the remaining factorizations, up to a spread of $n^{4/5-\epsilon}$ on almost all prime sides. In particular the theorem is a necessary condition and gives no construction with small spread.
+
+The first ingredient works for every fixed $r$. For $B\le N/(r+1)$, $k=N^{o(1)}$, since at each of the two areas the widths are different divisors of that area. Thus $A,W=N^{2+o(1)}$ and every dimension is $N^{1+o(1)}$. Also $\gcd(nrd,A)=1$, since $0<|rd|<n$ and $n$ is prime.
+
+\section{A finite list of ratios for any fixed multiplicity}
+\begin{theorem}\label{height}
+Fix $r\ge2$, $B\le N/(r+1)$ and $R\ge1$. There is a finite set $S_r$ of positive rationals, depending only on $r$, with the following property. Apart from $O_r(BR^2 N^{o(1)})$ primes $n$, every ratio of two exceptional dimensions of height at most $R$ belongs to $S_r$. The count is uniform for $R\le 2N$.
+\end{theorem}
+
+\paragraph{Signed corners.}
+A directed rectangle with horizontal endpoints $a,b$ and vertical endpoints $c,e$ has corner matrix
+\[
+               (\mathbf e_b-\mathbf e_a)(\mathbf e_e-\mathbf e_c)^{\mathsf T}
+\]
+in the free group on the coordinate labels in each direction. Additivity under cutting, or refinement to a common grid, shows that the tile matrices sum to the board matrix.
+
+For $p^a\Vert A$ put $Q=p^{\lceil a/2\rceil}$. Relabel endpoints by their residues divided by $n$ modulo $Q$. Every ordinary tile vanishes because one of its dimensions is divisible by $Q$. The remaining matrices satisfy an \emph{exact integer identity} with the matrix of the board, whose endpoints are now 0 and 1. No ordering of residues is presumed. If $u_i,v_i$ are the two signed endpoint vectors, and index zero denotes the board, this says
+\begin{equation}\label{tensor}
+                \sum_{i=1}^r u_i v_i^{\mathsf T}=u_0 v_0^{\mathsf T}.
+\end{equation}
+All relabeled exceptional dimensions are units and their products are $1/r$ modulo $Q$.
+
+\paragraph{Finiteness over the complex numbers.}
+Only finitely many equality patterns on the labels are possible. Fix one satisfying \eqref{tensor}. Give each horizontal label a variable, fixing 0 and 1, and likewise vertically. Denote the resulting differences at tile $i$ by $x_i,y_i$. Impose $rx_i y_i=1$ for all $i$. Contracting \eqref{tensor} against these variables shows
+\[
+                    \sum_i x_i y'_i=1
+\]
+even when the two label assignments are chosen independently. At a complex solution the imaginary parts therefore satisfy $\sum_i\Im(x_i)\Im(y_i)=0$. But $y_i=1/(rx_i)$, so every term is nonpositive, with equality only for real $x_i$. All differences are real.
+
+Two solutions with the same signs of their $x_i$ give
+\[
+             0=\sum_i(x_i-x'_i)(y_i-y'_i)
+                =-\frac1r\sum_i\frac{(x_i-x'_i)^2}{x_i x'_i}.
+\]
+Thus there are at most $2^r$ dimension lists. Positions need not be unique. This is the same rigidity calculation as in Paper 3, now with signs.
+
+\paragraph{Transfer and counting.}
+For each ratio there is a nonzero homogeneous integer polynomial $P$ in the numerator and denominator vanishing on these lists. Indeed the finite set of possible ratios is algebraic by elimination over $\Q$, and we may homogenize the product of their minimal polynomials. If empty use $P=1$. By the Nullstellensatz a power of $P$ belongs to the ideal of the equations on the labels over $\Q$. The ideal membership identity can be taken over $\Q$ by linear algebra, then denominators can be cleared. Taking the product over patterns and choices of ratio, including those integer constants and powers, gives a single nonzero homogeneous polynomial $G_r$. For $x/y$ the actual ratio in lowest terms,
+\[
+              Q\mid G_r(x,y) \qquad(p^a\Vert A).
+\]
+Here normalization and clearing the common divisor are valid because the exceptional dimensions and $n$ are units modulo $Q$.
+
+Take $S_r$ to be the positive rational zeros. If $G_r(x,y)\ne0$ and $x,y\le2N$, then $F=\prod_{p^a\Vert A}p^{\lceil a/2\rceil}$ is one of $N^{o(1)}$ divisors of an integer of size $N^{O_r(1)}$. We have $F\ge\sqrt A=N^{1+o(1)}$. For fixed $d,F$ the congruence $n^2\equiv rd\pmod F$ has at most $2^{\omega(F)+1}$ unit roots, by the prime-power square root bound. Thus it leaves just $N^{o(1)}$ sides in the interval. Summing over $x,y\le R$ and $d$ proves Theorem~\ref{height}.
+
+\section{The projection of three rectangles}
+For three exceptions we can determine the patterns explicitly and lift them to essentially the entire prime power. Reversing both directed intervals of one tile preserves its matrix. We use only this simultaneous reversal, which changes the signs of both directed lengths.
+
+\begin{lemma}\label{three}
+There is an absolute integer $C>0$ with the following property. For $p^a\Vert A$ let $b=\max(0,a-v_p(C))$. When $b>0$, the three pairs of normalized dimensions modulo $p^b$, up to simultaneous reversal in each pair and a common transposition, are one of the lists
+\[
+\begin{array}{c|ccc}
+\text{strips}&(1,1/3)&(1,1/3)&(1,1/3)\\
+\text{T}&(1,1/3)&(1/2,2/3)&(1/2,2/3).
+\end{array}
+\]
+The T list is used only if 2 is a unit.
+\end{lemma}
+
+\begin{proof}
+First work with labels modulo $Q$ as in Section 1. We can assume $Q>100$ since otherwise $p^a\le10^4$ can be absorbed into $C$. In particular $p\ne3$ by \eqref{tot} and coprimality. By \eqref{tensor} the sum of the ranks over $\Q$ of the two lists of three columns is at most four, by the rank inequality for a product. Each list spans its board column.
+
+If the horizontal rank is one, each horizontal pair has endpoints 0 and 1. Reverse both intervals of each tile as needed to direct its width from 0 to 1. Its height is $1/3$. The three vertical edges give a directed unit flow from 0 to 1. A path must have exactly three steps since each adds $1/3$ modulo $Q$. This gives the strip dissection. The same reasoning applies with the axes exchanged.
+
+Otherwise both ranks are two. In the horizontal graph of endpoint labels with the board edge included, each connected component of $v$ vertices contributes $v-1$ to the rank. Contract the vertical labels in \eqref{tensor} with their residues. This gives
+\[
+                       \sum_i u_i/x_i=3u_0\pmod Q ,
+\]
+where $x_i$ is the directed normalized width. A separate two-vertex component is impossible since one to three copies of the same oriented edge divided by its length cannot cancel. Thus the graph uses three vertices $0,t,1$. Direct the intervals as $0\to1$, $0\to t$, $t\to1$ with multiplicities $h,m,l$. Both $m,l$ are positive by the displayed flow at $t$. It gives $m(1-t)=lt$. If $m=l=1$ then $2t=1$, forcing 2 invertible. Otherwise $m+l=3$, so $t=m/3$. Hence the widths, ignoring signs, are either $1,1/2,1/2$ or $1/3,2/3,2/3$.
+
+The second list forces one height equal to 1 and the other two equal to $1/2$ after orientation. The vertical graph has the same classification. Since the residues $1,1/2,1/3,2/3$ are distinct even up to sign when defined, one axis has the first list. Take it horizontal. The two short horizontal edges form a path from 0 to 1. Their vertical vectors must agree by the coefficient of $\mathbf e_t$ in \eqref{tensor}. Together with the other vertical interval they form a two-step path from 0 to 1. This is exactly the T dissection, with either order of the two layers.
+
+\paragraph{Lifting.}
+The two models just found are rational dissections. Their vertices have coordinates with denominators prime to $p$. After the indicated reversals the actual normalized corners agree with a model modulo $p^{\lceil a/2\rceil}$. For every integral polynomial $f(X,Y)$ their signed corner sum, including the negative board, is zero modulo $p^a$. Indeed each ordinary tile's mixed difference is divisible by the product of its normalized dimensions in the rationals localized at $p$. Its numerator has the factor $A$.
+
+At each distinct model corner $P$ there are just two opposite corner contributions, counting the negative board. For each other model corner $R$ choose a coordinate difference $L_R$ from $R$ that is nonzero at $P$. Put $G=\prod_{R\ne P}L_R^2$. Test the corner sum with $(X-P_x)G$ and $(Y-P_y)G$. Their coefficients have denominators prime to $p$, so the same divisibility holds. All quadratic errors vanish modulo $p^a$, including all contributions near the other corners. Thus $G(P)$ times the coordinate difference of the two actual occurrences at $P$ vanishes modulo $p^a$. The finite list of nonzero rational values $G(P)$ costs at most a fixed factor in the modulus. We may therefore identify the two occurrences at every model corner modulo $p^b$ for a single absolute $C$.
+
+In the strip layout the matched corners give full widths. In the T layout they give a full width and two widths adding to one. The latter two tiles have the same height by the matched endpoints and the common top or bottom edge. Each tile still has area $1/3$ modulo $p^b$, so the dimensions are precisely the displayed lists. This proves the lemma.
+\end{proof}
+
+\paragraph{A finite cross-check.}
+The optional script \texttt{projection.py} enumerates all three-term corner decompositions modulo each integer from 4 to 200 coprime to 3. At each step choose an uncancelled corner and enumerate every directed rectangle with that sign there and with product $1/3$. A nonempty remainder cannot vanish, since weighting a corner $(x,y)$ by $xy$ gives the remaining count divided by three modulo the chosen integer. The two strip models always occur and four T models occur exactly at the odd moduli, up to reordering and simultaneous reversals. This test is independent of the proof for general moduli and does not test the lifting argument.
+\section{Small ratios and the four factors}
+Consider two different exceptional tiles $i,j$. Besides reciprocals, it is enough to consider $w_i/w_j$ and $w_i/h_j$, since all the products are the same. Lemma~\ref{three} gives the following possible ratios up to sign on each surviving prime power.
+\[
+\begin{array}{c|cc}
+& w_i/w_j & w_i/h_j\\ \hline
+\text{strips}&1&3,1/3\\
+\text{T, both in the pair}&1&3/4,4/3\\
+\text{T, one is the singleton}&2,1/2&3/2,2/3
+\end{array}
+\]
+Call the two tiles of the same dimensions in the T model the pair. For a reduced ratio $x/y$ not equal to an entry of its column, take the product of all $vx\pm uy$ for entries $u/v$ in that column, using both signs. This is nonzero. It is divisible by $A/\gcd(A,C)$, so the divisor count in Section 1 applies.
+
+\paragraph{Exact coincidences with a listed ratio.}
+The first column's value 1 is impossible by noncongruence on the actual board. For any other exact ratio the row is unique. Indeed one can increase $C$ by an absolute factor to discard the bounded prime powers on which two different listed values in the same column agree up to sign. Thus at every surviving prime power the third tile, with index outside $\{i,j\}$, is of a fixed type. In the first two rows it is a full-width or full-height tile. In the last it belongs to the equal pair.
+
+For this third tile of actual dimensions $w,h$, set $D=w-h$. The two types give respectively
+\[
+                        A\mid C(3D^2-4d)
+               \quad\text{or}\quad A\mid C(12D^2-d).
+\]
+Indeed the squared normalized difference is $4/9$ or $1/36$ and $n^2\equiv3d\pmod A$. Write $c D^2-e d=\rho A$ with $(c,e)=(3,4)$ or $(12,1)$. The rational $\rho$ has denominator dividing $C$ and size $O(k)$. Eliminating $A$ gives
+\[
+                    kcD^2-\rho n^2=(ke-3\rho)d .
+\]
+If $\rho\ne0$, a zero right side forces $|D|/n=2/3$ or $1/6$, impossible on large prime sides. If $\rho=0$, use $w+h$ in place of $D$, replacing $(e,\rho)$ by $(e+4c,4c)$ since $wh=A+d$. Vanishing of the new right side would similarly force $(w+h)/n=4/3$ or $7/6$.
+
+Each resulting binary norm equation has only $N^{o(1)}$ solutions in the box for fixed $k,d,\rho$, as in Paper 13. In brief, after clearing denominators one gets $u^2-Lv^2=m$ with $Lm\ne0$ and polynomially bounded entries. Factor if $L$ is square. Otherwise there are at most $\tau(|m|)^2$ principal ideals dividing $(m)$ in the corresponding quadratic field. Each has $O(\log N)$ eligible generators by the separation of unit absolute values and the norm bound on both embeddings. Thus all exact coincidences together cost at most $B N^{o(1)}$ boards.
+
+\paragraph{Factoring $W$.}
+Take $\delta=\eta/4$ and $R=N^{1/2-\delta}$. We have just shown that outside the exceptional set of Theorem~\ref{triple} every reduced ratio across different tiles has both numerator and denominator at least $N^{1/2-\delta-o(1)}$, since their ratio is $N^{o(1)}$ in either direction.
+
+For each prime power $p^a\Vert W$, make $a$ copies of $p$ numbered from 1 to $a$. Tile $i$ assigns its first $v_p(w_i)$ copies to the width, the rest to the height. Group the copies, across all primes, by their three choices up to reversing all choices. Let $L_0$ be the product in the all-equal group and $L_i$ the product in the group where just tile $i$ differs from the others. Then $W=L_0L_1L_2L_3$. For $\{i,j,l\}=\{1,2,3\}$ the product of the reduced numerator and denominator of $w_i/w_j$ is $L_i L_j$. The corresponding product for $w_i/h_j$ needs a little care because the width and height copies have opposite orders.
+
+\paragraph{Two directions of a prime power.}
+For $p^a\Vert W$, put $u=v_p(w_i)$ and $v=v_p(w_j)$. The two reduced products use exponents $|u-v|$ and $|u+v-a|$. Their sum is
+\[
+                 |u-v|+|u+v-a|
+                  =a-2\min(u,v,a-u,a-v)\le a .
+\]
+Thus the product for $w_i/h_j$ divides $L_0L_l$. This inequality suffices. Every pair product $L_iL_j$ with $0\le i<j\le3$ is at least $N^{1-2\delta-o(1)}$, and by division into $W$ is at most $N^{1+2\delta+o(1)}$. Multiplying and dividing three such bounds gives $L_i=N^{1/2+O(\delta)}$ with exponent error at most $3\delta+o(1)$. Each ratio has height at most $N^{1/2+\delta+o(1)}$. Finally every prime power dividing $A$ divides, up to the fixed factor $C$, one of the nonzero linear factors $vx\pm uy$ from the table, by Lemma~\ref{three}. These have size $O(N^{1/2+\delta+o(1)})$. This proves Theorem~\ref{triple}.
+
+\section{A consequence for many different shapes}
+For general fixed $r$, suppose we select $t\ge2$ exceptional tiles such that no dimension from one has ratio in $S_r$ to a dimension of another. Fix $0<\delta<1/2$. Then apart from $O_r(BN^{1-2\delta+o(1)})$ prime sides, every prime $p\mid W$ satisfies
+\[
+                   p\le N^{2/t+4(1-1/t)\delta+o(1)} .
+\]
+In fact take $R=N^{1/2-\delta}$ in Theorem~\ref{height}. Give each copy of a prime as above weight $\log p/\log W$, so the total weight is one. A tile gives a sign vector on the copies according to the direction chosen. By the two reduced-product bounds above, the weight on which any two of the vectors differ is between $1/2-\delta-o(1)$ and $1/2+\delta+o(1)$. Their weighted inner products therefore have absolute value at most $2\delta+o(1)$. For a given copy change overall signs to make all $t$ entries there positive. The squared norm of the vector sum is at least $t^2\log p/\log W$ and at most $t+t(t-1)(2\delta+o(1))$. This proves the claim.
+
+\section{A parity obstruction independent of the factor bound}
+Here we use the two wall theorems of Paper 8. There is no bound on either multiplicity in the next result.
+
+\begin{theorem}\label{parity}
+There are absolute $\eps,\gamma>0$ such that, outside $O(N^{1-\gamma})$ primes in $[N,2N)$, every two-area Mondrian tiling of spread at most $N^\eps$ has one odd area and one even area. The odd area occurs an odd number of times. The even area occurs at least $9+3s$ times, where $s$ counts crossings of interior walls.
+\end{theorem}
+\begin{proof}
+Take $\eps$ small enough for both theorems of Paper 8, using a fixed exponent strictly below $1/6$ in its boundary theorem. As before $k=N^{o(1)}$, and $\gcd(n,k)=1$. A spanning tile is impossible since its shift $kA_i-n^2$ would be a nonzero multiple of $n$ of size at most $kN^\eps$. If two tiles cover a board edge, the boundary theorem gives shifts $-u^2,-v^2$ with $k\mid2(u+v)$ and $\gcd(k,u)=1$. Both are below the mean, so in the two-area case $u=v$. This would give $k\mid4$, impossible for large sides at sublinear spread by Paper 3. Hence the outer boundary has at least 12 tile sides.
+
+Continue straight internal seams through T-junctions, stopping at crossings. No seam has just two tile sides. Equal lengths there would force either congruence or an area difference at least $N^{1-o(1)}$. Each three-sided seam has a common area by Paper 8, since a mixed one contains an above-mean tile. This common area is even since one length is the sum of the other two. If $b$ counts boundary sides and $m_j$ counts seams with $j$ incident sides, the corner count gives
+\[
+                 m_3=b-4+4s+\sum_{j\ge5}(j-4)m_j\ge8+4s .
+\]
+Indeed there are $k-1+s$ internal seams using $4k-b$ tile sides. Thus some area is even. The other is odd and must occur an odd number of times since $n^2$ is odd.
+
+Let $t$ be the number of even-area tiles. Put one formal displacement normal to each three-sided seam, and zero on all other seams and boundaries. At every crossing impose equality on the two vertical displacements. This leaves a space of dimension at least $m_3-s$. Define $\dot w_i$ as the displacement of the right wall minus that of the left wall of tile $i$, and $\dot h_i$ analogously from top and bottom. These are formal differences. They vanish on odd tiles. We have
+\[
+       \sum_i(h_i\dot w_i+w_i\dot h_i)=0,\qquad
+                    \sum_i\dot w_i\dot h_i=0 .
+\]
+The first identity follows by cancellation on each seam. For the second, sum along horizontal seams, collecting the coefficients of their displacements. The sum of $\dot w_i$ on either side telescopes to the difference of the vertical displacements at the endpoints. At a T-junction the same vertical wall continues through, at a crossing equality was imposed, and on the boundary both values are zero.
+
+If every area derivative $h_i\dot w_i+w_i\dot h_i$ vanishes, the second identity gives $\sum_i(h_i/w_i)\dot w_i^2=0$. Thus all width and height differences vanish. Following generic horizontal and vertical lines from the boundary gives zero displacement everywhere. Consequently the map to area derivatives is injective and takes values in a space of dimension $t-1$. Hence $t\ge m_3-s+1\ge9+3s$.
+\end{proof}
+
+In particular, on almost all prime boards there is a power lower bound for two-area tilings in which one multiplicity is $2,4,6$ or $8$. In Theorem~\ref{triple}, for a sufficiently small power spread the exceptional area must be odd and the ordinary area even, after removing the additional exceptional primes of Theorem~\ref{parity}.
+
+\paragraph{Where the argument stops.}
+For three exceptional tiles Paper 15 handles the simultaneous restrictions for spread at most $N^{1/2-\eps}$. Small prime factors alone do not imply that such pairs are rare enough. For higher multiplicities one must also treat the finite list of rational ratios or exploit the classes of proportional dimensions. I conjecture that for each fixed $r$ the prime count for spread at most $B$ is $O_r(B N^{o(1)})$, as proved through two exceptions in Paper 13.
+\end{document}

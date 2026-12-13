@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,top=.88in,bottom=.88in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.65em}One or two exceptional rectangles\\[2pt]\large A linear exponent on almost every prime square}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.65em}
+A Mondrian tiling of an $n$ by $n$ square uses at least two axis-parallel rectangles of positive integer dimensions, pairwise noncongruent even after rotation. The spread is the largest area minus the smallest. Consider the minimum $F(n)$ over tilings with two distinct areas, one occurring just once or twice. The count of tiles is unrestricted. The examples of spread one in Paper 12 have this form.
+\begin{theorem}\label{main}
+For every $\eps>0$, on a set of primes of relative density one,
+\[
+                    p^{1-\eps}<F(p)\ll p .
+\]
+More precisely, for $1\le B\le N/3$ the number of primes $p\in[N,2N)$ admitting such a tiling of spread at most $B$ is at most $B N^{o(1)}$, uniformly in $B$. The upper bound $F(n)\ll n$ holds on every sufficiently large side.
+\end{theorem}
+\begin{theorem}\label{two}
+If the two exceptional rectangles may have different areas, the analogous count of primes is at most $B^4 N^{o(1)}$. Thus for almost all primes the spread of such tilings exceeds $p^{1/4-\eps}$ for every fixed $\eps>0$.
+\end{theorem}
+The bounds count board sizes. Paper 6 gives spread at most $n^{1/2+o(1)}$ on every sufficiently large side without the area restriction. So the two-area pattern of Paper 12 cannot be optimal on a typical prime board. On almost every prime, every optimal drawing with just two areas must use at least three tiles of each area. At spread one the first theorem leaves only $N^{o(1)}$ candidate primes in the interval for drawings with a single exceptional area occurring at most twice.
+
+\section*{A congruence from the first two moments}
+Suppose all tiles except one or two have area $A$. Write the exceptional areas as $A+a$ and $A+b$, using $b=0$ to denote an absent second exception. Take $a\ne0$ and put $s=a+b$. If there are $k$ tiles in all then $n^2=kA+s$. All coordinates are integers, by summing side lengths from the edge along generic lines.
+\begin{lemma}\label{moment}
+For the tile of area $A+a$ with dimensions $w,h$, if there are two exceptions then
+\[
+                 A\mid a s\big(s(w-h)^2-b^2\big).
+\]
+For a single exception, if $\gcd(a,A)=1$ then $A\mid (w-h)^2$.
+\end{lemma}
+\begin{proof}
+An interval $[x,x+w]$ has vector
+\[
+ u=(1,2x+w,3x^2+3xw+w^2)
+\]
+of averages of $1,2t,3t^2$. Its squared length is $4u_3-3u_2^2$. Use $u_i$ and $v_i$ for the two interval vectors of each exception and $u_0=v_0=(1,n,n^2)$ for the board. Integrate the nine products of the polynomials, one in each axis. An ordinary tile contributes its area $A$ times an integer matrix. Hence, modulo $A$,
+\[
+             a u_1v_1^{\mathsf T}+b u_2v_2^{\mathsf T}
+                  =s u_0v_0^{\mathsf T}.
+\]
+For one exception the first column and row give $u_1=u_0$, $v_1=v_0$ after cancellation. Hence $w^2=h^2=n^2=a=wh$ modulo $A$, which suffices.
+
+For two, subtract the first row multiplied by $u_0$ and then use the first column. This gives
+\[
+             a(u_1-u_0)(v_1-v_2)^{\mathsf T}=0 .
+\]
+Multiply by $b$ and use $b(v_1-v_2)=s(v_1-v_0)$. Each squared length difference, such as $w^2-n^2$, is an integer linear combination of the entries of the corresponding vector difference. Thus
+\[
+                 as(w^2-n^2)(h^2-n^2)=0\pmod A .
+\]
+The product is $(wh-n^2)^2-n^2(w-h)^2\equiv b^2-s(w-h)^2\pmod A$.
+\end{proof}
+
+\section*{The count when the exceptional areas agree}
+In either theorem $k=N^{o(1)}$. Indeed for each of at most three areas the widths are distinct divisors of that area, an integer at most $4N^2$. Thus $k<p$ and $A=N^{2+o(1)}$. For prime side $p$ we have $s\ne0$, since otherwise $k\mid p^2$. Also $\gcd(s,A)=1$ since $0<|s|\le2B<p$ and $p^2=kA+s$.
+
+We use the elementary fact that
+\[
+                       c X^2-dY^2=m
+\]
+has at most $N^{o(1)}$ integer solutions for $|X|,|Y|\le N^{O(1)}$ if $c,d,m$ are nonzero integers of polynomial size. Multiply by $c$ and factor if $cd$ is square. Otherwise the ideal of $cX+Y\sqrt{cd}$ in the quadratic field divides $(cm)$, giving at most $\tau(|cm|)^2$ ideals. Generators in the box differ by units. Imaginary quadratic fields have at most six units. In a real quadratic field both absolute embedding values lie between $N^{-O(1)}$ and $N^{O(1)}$ by the nonzero norm. Distinct absolute unit values have a fixed multiplicative separation by integer trace and norm $\pm1$. Thus each ideal gives $O(\log N)$ choices.
+
+\paragraph{One exception.}
+Here $s=a$. Put $r=(w-h)^2/A$, an integer in $[0,O(k)]$ by Lemma~\ref{moment}. If $r>0$ then
+\[
+                  k(w-h)^2-rp^2=-ra .
+\]
+If $r=0$, then $w=h$ and $kw^2-p^2=(k-1)a$. Both give the asserted count after summing over $k,r$ and the $O(B)$ choices of $a$.
+
+\paragraph{Two equal exceptions.}
+Now $a=b$, $s=2a$, so Lemma~\ref{moment} gives $A\mid2(w-h)^2-a$ by cancellation. Write $2(w-h)^2=rA+a$. Again $0\le r\ll k$, since $|a|<A$. We obtain
+\[
+                 2k(w-h)^2-rp^2=(k-2r)a.
+\]
+If $k=2r$ this forces $4(w-h)^2=p^2$, impossible. If $r=0$ use $2(w+h)^2=8A+9a$, giving
+\[
+                 2k(w+h)^2-8p^2=(9k-16)a .
+\]
+This proves the count. Apply it on dyadic intervals with $B=(2N)^{1-\eps}$ and use the prime number theorem for the relative density statement.
+
+\section*{Two arbitrary exceptions}
+To prove Theorem~\ref{two}, suppose $a,b$ are both nonzero. Choose their order so $a\ne-2s$, possible since $s\ne0$. Put $g=\gcd(A,|a|)$. The lemma and $\gcd(s,A)=1$ yield an integer $r$ with
+\[
+                 g\big(s(w-h)^2-b^2\big)=rA,
+                 \qquad |r|\ll g k B .
+\]
+If $r\ne0$, eliminate $A$ to obtain
+\[
+                  kgs(w-h)^2-rp^2=kg b^2-rs .
+\]
+Vanishing of the right side would force $s^2(w-h)^2=b^2p^2$. But $p\nmid s$ and $|w-h|<p$, an impossibility. If $r=0$ use $s(w+h)^2=4sA+(s+a)^2$, giving
+\[
+                    ks(w+h)^2-4sp^2=k(s+a)^2-4s^2 .
+\]
+A zero right side now forces $s^2(w+h)^2=(s+a)^2p^2$. Hence $w+h=p$ since $w+h<2p$ and $p\nmid s$. This would give $a=0$ or $a=-2s$, both excluded. For each $k,a,b$ we may sum over the divisors $g$ of $|a|$ and at most $O(gkB)$ choices of $r$. The conics give $N^{o(1)}$ possibilities each. This proves the bound $B^4 N^{o(1)}$.
+
+\section*{The upper bound and the next question}
+Use the four patterns with $q=142$ and coprime width and height denominators $M,H$ in Paper 11. For every large $n$, choose $U$ a multiple of $M$ with $V=n-U$ divisible by $H$, nearest to $n(1+1/\sqrt{569})/2$. The error is at most $MH/2$. The four arms surround a square of side $X=U-V$. Distinct normalized widths exclude a repeated shape in the same orientation, and the irrational limiting ratio $U/V$ excludes rotated matches for large $n$. The spread is
+\[
+                     |569 X^2-n^2|/568\ll n,
+\]
+strictly positive. This completes Theorem~\ref{main}.
+
+The first open multiplicity in the two-area problem is now three. The matrix congruence still applies with three terms. The centered horizontal interval vectors and the centered vertical ones can each span a line modulo a prime dividing $A$. The vanishing product for a single tile need no longer follow. I conjecture that the linear exponent of Theorem~\ref{main} holds for every fixed bound on the smaller multiplicity.
+\end{document}

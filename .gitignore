@@ -1,0 +1,15 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+/build/
+.lake/
+*.olean
+*.ilean
+*.trace
+*.aux
+*.out
+*.log
+*.synctex.gz
+/verification/range
+/tools/search

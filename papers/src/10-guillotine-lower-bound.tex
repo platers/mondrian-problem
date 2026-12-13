@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.4em}Beyond a constant times the square root\\[2pt]\large A lower bound for arbitrary sequences of guillotine cuts}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We propose an explicit logarithmic improvement over the square-root lower bound for guillotine tilings. It applies even with arbitrarily many cuts on the most favorable sequence of sides. A layout within a constant times the square root would need many different integer heights. For most integers the part supported on primes up to some threshold $z$ is at most $z^{1/4}$. In a cutting tree such a height can occur often only if regions jump from many tiles to very few at once. We bound these jumps using an integer recurrence for widths in large regions, and exact height ratios in smaller ones.
+\end{abstract}
+
+A guillotine tiling is obtained by repeatedly cutting a current rectangle in two across its full width or height. All final rectangles have positive integer dimensions and are pairwise noncongruent even after rotation. At least two pieces are required. Write $G(n)$ for the minimum of the largest area minus the smallest on a square of side $n$.
+\begin{theorem}\label{main}
+\[
+             G(n)\gg \sqrt n\,(\log n)^{1/1000}.
+\]
+\end{theorem}
+Together with Paper 6 this puts $G(n)/\sqrt n$ between a positive power of the logarithm and $n^{o(1)}$. We have made no attempt to optimize the logarithmic exponent. The tree is essential to this proof.
+
+\section{Many different heights}
+Suppose along a sequence tending to infinity we have a tiling with
+\[
+     L=\sqrt n,\qquad U=\log L,\qquad T=U^{1/1000},\qquad D\le LT,
+\]
+where $D$ is the spread. Write $A$ for the minimum area and $k$ for the number of tiles. We write $V\lesssim W$ to mean $V\ll W U^{O(1)}$ and $V\approx W$ for this in both directions. All such losses below are fixed powers, independent of the depth of the cut tree.
+
+\paragraph{Many short tiles.}
+A sibling pair of leaves in the binary cut tree has a common dimension at most $D$, by the integer gap in the other dimension. Hence $1\le D$ and $A\le nD$. Also $k\le (D+1)n^{o(1)}$ by counting divisors of each possible area. Thus $A>D$ eventually, by $n^2\le k(A+D)$.
+
+Here is the argument from Paper 6 for why at least half the leaves have a dimension at most $D$. Call these leaves short. A node with precisely one leaf child is unary. Two consecutive unary nodes cannot both give nonshort leaves. If their cuts are parallel, the two leaves have a common dimension greater than $D$. If perpendicular, the region below both cuts has both dimensions less than $(A+D)/D<2A/D$, whereas it contains a sibling pair requiring at least one dimension $\ge 2A/D$. Now assign each nonshort leaf to its internal sibling. These are distinct. Each such sibling has either a short leaf child or zero leaf children. If $a$ nodes have two leaf children, precisely $a-1$ have none, by counting edges in the tree on internal nodes. The short leaves therefore suffice.
+
+Put $x=nD/A\ge1$. For each short dimension $y$ there are at most $1+D/y$ distinct choices of the other dimension. Hence
+\[
+ \frac{nx}{2D}\le k\le 2\sum_{A/n\le y\le D}(1+D/y)
+           \le 2D(2+\log x).
+\]
+Thus $x\le4T^2(2+\log x)$, giving $x\le T^3$ and $k\le LT^2$ for large $L$. In particular
+\[
+     \frac L{2T}\le k\le LT^2,\qquad
+     \frac{L^3}{2T^2}\le A\le L^3 T .
+\]
+Rotate if needed and mark the tiles of height $y\le D$ so that at least $k/4$ are marked. Every marked tile has $y\ge L/(2T^2)$, width at least $n/(2T^3)$, and each height occurs at most $1+2T^3$ times among the marks.
+
+\paragraph{The tree used below.}
+Group consecutive parallel cuts. A node is a rectangle just before its horizontal cuts. The root is the whole board, allowing an empty initial horizontal stage. Its horizontal cuts produce rows, and each nonterminal row is cut vertically into the next nodes, including possible leaves. Continue this rule, grouping all consecutive cuts of the same direction on each branch. Thus a nonleaf node other than the root has at least two rows. A row consisting of one final tile ends that branch. Counts always include \emph{all} tiles in a rectangle. Follow only paths to marks, so every node and row under discussion has width $W\approx n$. In particular for a region of height $H$ and count $s$ on such a path,
+\begin{equation}\label{mean}
+             \frac{A}{W}\le \frac{H}{s}\le\frac{A+D}{W},
+          \qquad H/s\approx L,\qquad D/W\lesssim 1/L .
+\end{equation}
+At a vertical subdivision the next count on the path is at least the row count divided by a power of $U$, since height stays unchanged. At a horizontal subdivision any two rows of counts $t,t'$ and heights $B,B'$ satisfy
+\[
+                     |t'B-tB'|\lesssim tt'/L .
+\]
+This holds also with the parent in place of a row. Consequently the height per tile is \emph{exactly} preserved in every horizontal subdivision below count $L^{0.49}$. Even at a larger node it is the same among all rows of count at most $L^{0.49}$.
+
+\paragraph{Factors carried down the tree.}
+For a positive integer $y$ and a real $z\ge2$ write
+\[
+            y_{\le z}=\prod_{p\le z}p^{v_p(y)},\qquad
+            y_{>z}=y/y_{\le z},
+\]
+with products over primes. For a positive rational use the same notation, allowing negative valuations. In a region with count $s\le z\le L^{0.49}$, all marked descendant heights have the same $y_{>z}$. Indeed height per tile stays fixed at horizontal cuts and changes by a quotient of counts at vertical cuts. At a leaf it equals $y$. This also works across the union of the rows of count $\le z$ in any one node, by the two-row observation. If we retain just marks with $y_{\le z}\le B$, such a region or union has $O(T^3 B)$ retained marks, since there are at most $B$ possible heights.
+
+\section{A gap in the prime factors of a typical height}\label{integer}
+Set $Z=\exp(U/(\log U)^2)=L^{o(1)}$ and use the scales
+\[
+         z_j=\exp(16^j U^{1/10}),\qquad 0\le j\le J,\qquad z_J\le Z<z_{J+1}.
+\]
+In particular $J=(0.9+o(1))\log U/\log16$. All these scales grow faster than any fixed power of $U$.
+
+\begin{lemma}\label{gap}
+Apart from $O(LT U^{-0.008})$ exceptions, every integer $1\le y\le LT$ satisfies
+\[
+                  y_{\le z}\le z^{1/4}
+\]
+at some scale $z=z_j$.
+\end{lemma}
+\begin{proof}
+First use independent geometric random variables $e_p$ at primes $p\le LT$, with $\Pr(e_p\ge a)=p^{-a}$ for integers $a\ge0$. Define
+\[
+ X_j=\frac{\sum_{p\le z_j}e_p\log p}{\log z_j},\qquad
+ Y_0=X_0,\qquad Y_j=X_j-X_{j-1}/16\quad(1\le j\le J).
+\]
+The $Y_j$ are independent. Also $\Pr(Y_j=0)\ge 1/17$ for $j\ge1$ and large $L$, by Mertens' product theorem on $(z_{j-1},z_j]$. For all $j$,
+\[
+                     \mathbb E\exp(Y_j/4)\le \exp(0.30).
+\]
+Indeed with $z=z_j$, $q=1/(4\log z)$, the logarithm of the expectation is at most
+\[
+ \sum_{p\le z}\log\left(1+\frac{p^q-1}{p-p^q}\right)
+ \le (\exp(1/4)-1)\sum_{p\le z}\frac{\log p}{p\log z}+o(1)<0.30.
+\]
+Use convexity on the unit interval and Mertens' prime sum estimate. The error from replacing $1/(p-p^q)$ by $1/p$ is $O(1/\log z)$.
+
+If $X_j>4$ at more than half of $j=0,\ldots,J-1$, then $\sum_{j=0}^{J-1}Y_j>(15/8)J$, by summing the recurrence. This has probability at most $\exp((0.30-15/32)J)$. At any time $j<J$ with $X_j\le4$, the next step has conditional probability at least $1/17$ of giving $X_{j+1}\le1/4$. The probability of failing at the first $\lceil J/2\rceil$ such opportunities, with that many opportunities occurring, is at most $(16/17)^{\lceil J/2\rceil}$ by successive conditioning. Thus the probability of $X_j>1/4$ at every scale is $O(U^{-0.008})$, since $0.9/(34\log16)>0.008$.
+
+\paragraph{Transfer to ordinary integers.}
+Write $E(y)$ for failure at every scale and $H=LT$. In the independent model any specified integer $m\le H$ occurs as $\prod p^{e_p}$ with probability $m^{-1}\prod_{p\le H}(1-1/p)$. Mertens' theorem therefore gives
+\[
+                  \sum_{m\le H,\ E(m)}\frac1m\ll U\cdot U^{-0.008}.
+\]
+For ordinary integers $y\le H$ discard $y<L^{3/4}$ and $y_{\le Z}>L^{1/2}$. The latter set has size $O(H\exp(-(\log U)^2/2))$. Indeed for $q=1/\log Z$ expand $y_{\le Z}^q$ in divisors using the nonnegative coefficients $p^{aq}-p^{(a-1)q}$ at powers of primes $p\le Z$. Counting multiples bounds the mean by $\prod_{p\le Z}(1+(p^q-1)/(p-p^q))\ll1$, as above. Now $\log(y_{>Z})\ge U/4$. Removing a prime power $p^a$ with $p>Z$ preserves failure. Summing $\log(y_{>Z})=\sum_{p^a\mid y,\ p>Z}\log p$ over remaining failures gives at most
+\[
+          \sum_{m\le H,\ E(m)}\ \sum_{p^a\le H/m}\log p
+                   \ll H\sum_{m\le H,\ E(m)}\frac1m
+\]
+by Chebyshev's estimate. Division by $U/4$ proves the lemma.
+\end{proof}
+
+Thus all but $O(L T^4 U^{-0.008})=o(k)$ marks have a gap as in the lemma. It remains to show that very few marks in a cut tree can have one.
+
+\section{Counting paths in the tree}
+Fix one of the scales $z$. Call a mark eligible at this scale if $y_{\le z}\le z^{1/4}$. A node contributes if its count exceeds $z$ and it has an eligible mark in a horizontal row of count $\le z^{1/3}$. By Section 1, a single node contributes at most $O(T^3 z^{1/4})$ such marks across all those rows.
+
+At each nonterminal node with further marked nodes below it choose a child of largest count among these next nodes. Here a step goes through both the horizontal and vertical subdivisions. The chosen links form disjoint chains. For a node of count $s$ let $d$ be $s$ minus the chosen child count, using $d=s$ when no child was chosen. Then
+\begin{equation}\label{charge}
+                          \sum d=O(k\log(2k)).
+\end{equation}
+Charge one unit to every tile outside the chosen child. A tile continuing through an unchosen child has its containing count at least halved, and otherwise it pays for the last time. This proves the estimate. For any threshold $R$, the chains restricted to a count interval $[S,V]$ with $S\ge 2R$ may be partitioned into $O(k\log(2k)/R+1)$ consecutive blocks, each with total drop at most $R$ from first to last node. Indeed every chain intersecting the interval except the root chain starts at an unchosen child of count $\ge S$, paid for in \eqref{charge}. Within a chain start a new block when the drop from the current start would exceed $R$. Each new start consumes more than $R$ in disjoint drops.
+
+\paragraph{Notation for a step.}
+In a chain block number the nodes successively from zero. At node $i$ let $s_i$ be the count and $W_i$ the width. The row leading to the next node has count $t_i$. Its vertical subdivision removes $r_i=t_i-s_{i+1}\ge1$ tiles of total width $w_i=W_i-W_{i+1}$, meaning the sum of widths of the other columns. Between two successive steps put $b_i=s_{i+1}-t_{i+1}\ge1$. Hence
+\begin{equation}\label{offset}
+ t_i-t_{i+1}=r_i+b_i,\qquad
+ j_i=t_i\frac{w_i}{r_i}-W_i,\qquad |j_i|\le 2T^3 .
+\end{equation}
+Indeed the average area of the removed tiles and that of the row differ by at most $D$. Multiplying by $t_i$ and dividing by the row height proves the last bound by \eqref{mean}. In detail, the height per tile is at least $A/n\ge L/(2T^2)$. The offsets $j_i$ are rational of denominator dividing $r_i$.
+
+\section{Large regions cannot lose just a few tiles at a time}\label{large}
+\begin{lemma}\label{block}
+A block of nodes of counts at least $L^{0.49}$ and total drop at most $z^{1/3}$ has $\lesssim 1$ steps, uniformly in the scale.
+\end{lemma}
+\begin{proof}
+Let $m$ be the number of steps. We may assume $m\ge7$.
+
+\paragraph{A polynomial forced by integrality.}
+Write $s=t_0$, $u_i=s-t_i$, so $u_0=0$ and $u_{i+1}-u_i=r_i+b_i$. Regard $s$ as a variable $x$ and the initial width as a second variable $W$. The recurrence is
+\[
+  W_0=W,\qquad f_i=\frac{W_i+j_i}{x-u_i},\qquad
+              W_{i+1}=W_i-r_i f_i .
+\]
+At the actual values $x=s$, $W=W_0$, the numbers $r_i f_i=w_i$ are integers. All parameters $u_i,r_i,b_i,j_i$ have numerators and denominators $L^{o(1)}$. The same holds for coefficients obtained by any fixed number of rational operations, including polynomial division in bounded degree. We call these coefficients small. A nonzero small coefficient has magnitude at least $L^{-o(1)}$.
+
+For the first seven steps write $f_i=P_i(x)W+Q_i(x)$ with
+\[
+        P_i(x)=\frac1{x-u_i}\prod_{a<i}\frac{x-u_a-r_a}{x-u_a},
+               \qquad Q_i(x)=O(1/x)\quad (x\to\infty).
+\]
+Here $Q_i$ is proper with denominator dividing $\prod_{a\le i}(x-u_a)$ and small coefficients after clearing these factors. The $P_i$ are linearly independent over $\Q$ because each has a new pole at $u_i$, with no cancellation since $u_a+r_a<u_{a+1}$.
+
+Take a nonzero integer combination of the first seven $r_i f_i$, with small coefficients, that cancels the coefficients of $x^{-1},\ldots,x^{-6}$ in its multiplier of $W$. Such a vector exists by rational elimination and clearing denominators. The resulting expression is $P(x)W+Q(x)$, where $P$ is nonzero and decays at least as $x^{-7}$. Over the common monic denominator of degree seven, its numerator is a nonzero constant. At $x=s$ we have $s\ge L^{0.49}$, $W_0\le L^2$, so
+\[
+        |P(s)W_0+Q(s)|\le L^{o(1)}(L^2/s^7+1/s)=o(1).
+\]
+It is an integer and must vanish. Thus the actual initial width equals $F(s)$ for the polynomial $F=-Q/P$ of degree at most six with small coefficients.
+
+\paragraph{Why the recurrence stays polynomial.}
+Substitute $W=F(x)$. Since $n/(2T^3)\le F(s)\le n$ and $L^{0.49}\le s\le LT^2$, the degree of $F$ is between two and four by dominance of the leading term. Let $Q=L^{o(1)}$ clear its coefficients. Inductively, if $W_i$ is a polynomial with coefficients in $Q^{-1}\Z$, division gives
+\[
+     f_i(x)=g_i(x)+\frac{W_i(u_i)+j_i}{x-u_i},\qquad
+     g_i(x)=\frac{W_i(x)-W_i(u_i)}{x-u_i}\in Q^{-1}\Z[x].
+\]
+The coefficients stay small uniformly through all polynomial steps. Indeed the update $W_i\mapsto W_i-r_i g_i$ preserves the leading coefficient. In each lower degree it adds a linear combination of strictly higher coefficients with multipliers bounded by a fixed power of $1+z$, by the difference of powers formula. Summing over at most $z^{1/3}$ steps and descending at most four degrees gives a uniform $L^{o(1)}$ bound. This argument applies to every initial string of polynomial steps.
+
+At $x=s$, the difference $r_i f_i(s)-r_i g_i(s)$ lies in $Q^{-1}\Z$ by integrality of the removed width. Its magnitude is at most $L^{o(1)}/s<1/Q$. Hence $W_i(u_i)+j_i=0$. This proves the induction. Every $f_i$ is a polynomial of degree $d=\deg F-1\in\{1,2,3\}$ with the same positive leading coefficient.
+
+\paragraph{The polynomials cannot continue for long.}
+Evaluating the recurrence at $u_{i+1}$ and using the polynomial identities gives
+\begin{align}
+         j_i-j_{i+1}&= b_i f_i(u_{i+1}),\label{drift}\\
+         f_{i+1}(x)&= f_i(x)+b_i\frac{f_i(x)-f_i(u_{i+1})}{x-u_{i+1}}.\label{evolve}
+\end{align}
+If $d=1$ the leading coefficient is $\gtrsim 1$, since $F(s)\approx L^2$ and $s\lesssim L$. Thus $f_i(u_{i+1})$ increases by at least that coefficient at each step by \eqref{evolve}, whereas \eqref{drift} bounds its absolute value by $4T^3$. This gives $m\lesssim 1$.
+
+If $d\ge2$ then $s\le L^{2/3+o(1)}$. The row heights are $\lesssim Ls$, and the removed widths are $O(r_i n/s)$ by \eqref{offset} since $t_i\sim s$. Both are $o(n/T^3)$. Every removed column must be a leaf, since a nonleaf needs one dimension at least $2A/D\ge n/T^3$. Two such leaves would share a row height greater than $D$. Hence $r_i=1$ and all $j_i$ are integers.
+
+The sequence $v_i=f_i(u_{i+1})$ has at most $d$ sign changes ignoring zeros. Here is a direct verification. Keep the coefficient vector of $f_i$ in ascending powers of $x-u_{i+1}$, preceded by the already recorded $v_0,\ldots,v_{i-1}$. Copy its first entry to the record. By \eqref{evolve} the next polynomial in the same basis is obtained by replacing each coefficient $c_j$ by $c_j+b_i c_{j+1}$, with last entry unchanged. This cannot increase sign changes, even including the record. Each nonzero new sign can be taken from one of the two old positions in nondecreasing order. Moving the center forward by $a\ge0$ also cannot increase sign changes. Translation on coefficient vectors is the limit of $M$ repetitions of $c_j\mapsto c_j+(a/M)(j+1)c_{j+1}$ by the finite Taylor formula. Sign changes ignoring zeros cannot increase in the limit. Initially there are at most $d$, proving the assertion.
+
+By \eqref{drift} each nonzero $v_i$ moves the bounded integer $j_i$ by at least one, so there are at most $4T^3(d+1)$ such moves. A run of zero moves has length at most $d$. Indeed if $j_i$ is constant on a string of steps, then $W_i+j_i$ evolves by multiplication by $(x-u_i-r_i)/(x-u_i)$ at each step. All resulting denominators are distinct and none cancels with any numerator factor from those multipliers. The starting polynomial has degree $d+1$ and thus admits at most $d+1$ steps with this common offset. This gives $m\lesssim 1$ as required.
+\end{proof}
+
+\section{Smaller regions and the primes in a denominator}
+Consider a block of total drop $\le z^{1/3}$ in the count range $[z,L^{0.49}]$. We prove that only $\lesssim 1$ nodes in this block can contribute. Every step in the block removes a single leaf at the vertical subdivision. Indeed by \eqref{mean} and \eqref{offset} the row height is $\lesssim L^{1.49}$ and the removed width is $O(nz^{-2/3})$, both $o(n/T^3)$. Again each removed column is a leaf, and two such leaves would share a height exceeding $D$.
+
+Index nodes in this block by $a$. Write $\lambda_a$ for height per tile at the node, a positive rational. By the exact horizontal rule,
+\[
+                 \lambda_{a+1}=\lambda_a\frac{t_a}{t_a-1}.
+\]
+Exclude the last two nodes of the block temporarily. The next node has at least one off-path row, and their total count $b_a$ satisfies $1\le b_a\le z^{1/3}$. Thus $b_a\lambda_{a+1}$ is integral. Write $\lambda_a=P_a/Q_a$ in lowest terms. It follows that
+\begin{equation}\label{divides}
+                              t_a-1\mid P_a b_a .
+\end{equation}
+If the node contributes an eligible mark of height $y$ in a row of count $r\le z^{1/3}$, write $B=r\lambda_a$ for this row's height. Then $P_a\mid B$, $B\lesssim Lz^{1/3}$ and $B_{>z}=y_{>z}$ by the factor observation. Since $y\gtrsim L$,
+\[
+                 (P_a)_{\le z}\le B_{\le z}
+                     = (B/y)y_{\le z}\lesssim z^{1/3+1/4}.
+\]
+By \eqref{divides} and $b_a\le z^{1/3}$,
+\[
+                 (t_a-1)_{>z}\gtrsim z^{1-1/3-1/4-1/3}=z^{1/12},
+\]
+so this part is at least $z^{1/13}$ for large $L$.
+
+All $t_a$ lie in an interval of length at most $z^{1/3}$ and successive values differ by at least two. No prime greater than $z$ in any $t_a-1$ divides \emph{any} $t_b$ in the block, since the difference is nonzero and smaller in magnitude than that prime. Hence the product of the large parts just counted divides the initial numerator $P_0$. Indeed multiply the successive ratios up to and including the last contributing step under consideration. The final denominator in lowest terms divides the associated $b_a\le z^{1/3}$, so all these primes must have canceled against $P_0$. Since $P_0\le n$, at most $2+13\log n/\log z\lesssim1$ nodes in this block can contribute, including the last two.
+
+\section{Crossing the threshold}
+Apply the block count in Section 3 with $R=z^{1/3}$ separately above and below $L^{0.49}$, keeping just counts at least $z$. There are $\lesssim k/z^{1/3}$ blocks. Sections 4 and 5 show that at most $\lesssim 1$ nodes per block contribute, with $\lesssim z^{1/4}$ eligible marks each in their small rows. Thus at most $\lesssim k/z^{1/12}$ eligible marks use a horizontal step directly from count $>z$ to count $\le z^{1/3}$.
+
+For the remaining eligible marks, stop at the first region of count at most $z$, considering both nodes and rows. Its count is at least $z^{1/3}$. For horizontal steps this follows from the exclusion just made. At vertical steps the count falls by at most a factor polynomial in $U$, which is smaller than $z^{2/3}$. All distinct first regions are disjoint, so there are at most $k/z^{1/3}$. Their marked descendants share a common $y_{>z}$ within each region, by Section 1. Thus each region has at most $O(T^3 z^{1/4})$ eligible marks.
+
+In all, at most $\lesssim k/z^{1/12}$ marks are eligible at this scale. The sum over the $O(\log U)$ scales is $o(k)$, since $z\ge\exp(U^{1/10})$. Yet Lemma~\ref{gap} and the multiplicity bound give at least $k/4-o(k)$ eligible at one or more scales. This contradiction proves Theorem~\ref{main}.
+
+\paragraph{Scope.}
+The argument needs a cut tree. It does not give a comparable lower bound for unrestricted Mondrian tilings. A natural question is whether $G(n)/\sqrt n$ has a polylogarithmic upper bound, even along a subsequence.
+
+\paragraph{Inputs.}
+We use the elementary Chebyshev and Mertens estimates, see for example \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{A. V. Sutherland, MIT 18.785, lecture 18}, and the usual subpower divisor bound. The sign argument and the counting on trees are included in full.
+\end{document}

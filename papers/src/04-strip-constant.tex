@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.4em}The sharp constant for Mondrian strip tilings}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+In a two-stage strip tiling, parallel cuts divide an integer square into strips. Perpendicular cuts divide each strip into rectangles. No two tiles may be congruent, even after rotation. We determine the optimal leading constant for the area spread in this model. Equal-width strips may occur several times, even with different tile counts. The constant is given by a one-variable maximum, with a short integer-arithmetic certificate enclosing its value. This is a proposed proof for review.
+\end{abstract}
+
+Write $D_{\rm str}(n)$ for the minimum difference between the largest and smallest areas in such a tiling of an $n$ by $n$ square with at least two tiles. All lengths are positive integers. A strip can be one tile. Garrison, Seiler and Semchankau \cite{GSS} give an upper bound of $10n^{5/6}$ for large $n$ by strips. The expectation that the exponent is best possible for strips appears in \cite{MSE}. The companion note \emph{Alternating cuts} gives a short order-of-magnitude proof. Here we track the constant.
+\begin{theorem}
+\[
+        D_{\rm str}(n)=(C_*+o(1))n^{5/6},
+        \qquad 1.35368<C_*<1.35369 .
+\]
+The enclosure uses the supplied computation. The formula for $C_*$ below is independent of that computation.
+\end{theorem}
+
+For $0\le z\le1$ put $u=z-z^3$, $v=2z-z^3$. For $a>0$ and integer $m\ge1$ put $l=a\sqrt m$ and
+\begin{align}
+ f_m(z,a)&=\min\left(1,\frac{2u+(m-1)\max(0,\min(2u,v-l))}{l}\right),\label{fm}\\
+ I(a)&=\sum_{m\ge1}\frac1m\int_0^1 z f_m(z,a)\,dz,
+ & C_*&=\left(\max_{a>0}(a/2)^{2/3}I(a)\right)^{-1/2}.\label{main}
+\end{align}
+Here $m$ counts strips with one particular width. The term $m=1$ corresponds to using a width at least once, $m=2$ to using it at least twice, and so on. The factor $f_m$ measures which fractional parts of an ideal tile count allow $m$ strips.
+
+\section{Where the scale comes from}
+Put $t=n^{1/6}$. Consider a window of areas
+\[
+       [A-Ct^5/2,A+Ct^5/2],\qquad A=c t^7
+\]
+for fixed $C,c>0$. The same limiting arguments apply when $c$ varies with $n$ and converges to a positive number. Write $w=x t^3$ for an integer strip width. For now restrict $x$ to a compact subinterval of $(0,\infty)$. The ideal number of tiles in a strip is
+\[
+   r_*=nw/A=(x/c)t^2,\qquad \theta=\{r_*\}.
+\]
+An actual count must have the form $r=\lfloor r_*\rfloor+j$ with $j$ bounded, by the area window. Measure tile heights $h$ in the coordinate $(h-A/w)/t^2$. The allowed interval becomes $[-H/2,H/2]$ and the required average becomes
+\[
+ \frac{n/r-A/w}{t^2}=s(\theta-j)+O(t^{-2}),
+ \qquad H=C/x,\quad s=c^2/x^2,\quad b=x/c .
+\]
+Each strip needs $(b+o(1))t^2$ heights. At one width all heights must be distinct integers, so a strip uses length $b$ of the interval in the limit.
+
+\begin{lemma}[Feasibility]\label{feas}
+For $m$ strips of the same width let $\mu_i=s(\theta-j_i)$ be their limiting means. Necessary conditions are, for all nonempty $J\subset\{1,\ldots,m\}$,
+\begin{equation}\label{conditions}
+      \left|\frac1{|J|}\sum_{i\in J}\mu_i\right|
+                   \le \frac{H-|J|b}{2}.
+\end{equation}
+If all inequalities are strict, then for all sufficiently large $t$ tending to these parameters the strips can be filled with distinct integer heights, each strip summing to $n$ exactly.
+\end{lemma}
+\begin{proof}
+The top $|J|b$ units of the interval have average $(H-|J|b)/2$, and the analogous assertion holds at the bottom. Summing the largest or smallest available consecutive integer heights and taking limits gives necessity.
+
+For sufficiency increase $b$ slightly to $b'>b$ while retaining the inequalities. We first produce, for each strip, a density between zero and one on the interval of mass $b'$ and mean $\mu_i$, with the sum of the densities at most one. To see this, consider disjoint slots of length $b'$ placed successively from the top for any first group of strips and from the bottom for the rest. The convex hull of their mean vectors contains every vector satisfying \eqref{conditions} with $b'$. Indeed, for any linear functional put the positive coefficients in decreasing order at the top, and the negative coefficients in increasing order at the bottom. The weighted sum is a nonnegative combination of the prefix sums in the two orders, using negated sums for the bottom. Each required bound on a prefix is attained by this placement. The separating hyperplane theorem proves the assertion. A convex combination of the corresponding indicator functions gives the densities.
+
+Here are details for passing to integers. Subdivide the interval into finitely many cells of length at most $\eta$. In each cell give each strip a disjoint subinterval having the integral of its density on that cell as its length. The resulting finite unions have length $b'$ and their means err by at most $\eta$. Shrink the entire picture toward zero by an arbitrarily small fixed factor to leave room at both endpoints. Each strip still has length at least $b+\delta$ for some fixed $\delta>0$ independent of $\eta$, and the errors can be made less than $\delta/8$. Take half-open intervals and use all integer heights mapping into them. For large $t$, each strip has at least $(b+\delta/2)t^2$ candidates. The average of its lowest $r$ candidates is below the required average and that of its highest $r$ is above. Indeed for $L$ distinct integers the average of the first $r$ is at most the full average minus $(L-r)/2$, by spacing. The same applies at the top.
+
+For exact sums, in one subinterval of positive length reserve $2p$ consecutive integer candidates, where $p=\lceil t^{3/2}\rceil$. Use $p$ of them. Their possible sums fill an integer interval of length $p^2$, by increasing one index by one at a time from the leftmost to the rightmost choice. The remaining $r-p$ choices outside this reserve still bracket the target after allowing for the reserve, since only $o(t^2)$ candidates were removed and all scaled values are bounded. Move these choices from the lowest to the highest in single adjacent-index steps. Each jump in sum is at most $O(t^2)<p^2$. The reserve bridges every jump, giving sum exactly $n$. All strips are independent once the disjoint sets have been assigned.
+\end{proof}
+
+\section{Counting feasible fractional parts}
+In \eqref{conditions} we may take all $j_i$ to be zero or one. Indeed if two indices differ by at least two, bring them one step closer. The new vector is a convex combination of the old vector and the same vector with those two entries swapped. Feasibility is preserved. Repeat until at most two consecutive values occur. If all indices are nonpositive or all are at least one, replacing them by zero or one respectively only decreases every absolute subset mean.
+
+Let $q$ indices be one. Put $F=H-mb$. We need $F\ge0$. The full-set constraint and the two single-type constraints are
+\begin{align*}
+ |2s\theta-2sq/m|&\le F,\\
+ 2s\theta &\le F+qb && (q<m),\\
+ 2s(1-\theta)&\le F+(m-q)b && (q>0).
+\end{align*}
+They suffice. For a given size the largest subset sum takes the largest means first. It is linear in that size on each of two pieces, whereas the bound on the sum is concave. Check just the endpoints. The smallest sums follow in reverse order.
+
+Write $d=2s-mb$. If $d\le0$, the full-set intervals alone matter. Their union in the coordinate $2s\theta\in[0,2s]$ has length $\min(2s,2mF)$. If $d>0$, the interior intervals are $[qb+d-F,qb+F]$ for $1\le q<m$, clipped to the range, together with the two end intervals of length $F$ before clipping. The gaps between nonempty successive intervals have common signed length $b+d-2F$. If the interior intervals are empty the end intervals suffice. In either case the union length is
+\[
+            \min(2s,2F+(m-1)\max(0,2F-\max(0,d))).
+\]
+Set $z=x\sqrt{m/(cC)}$ and $a=2(c/C)^{3/2}$. Then $mb/H=z^2$ and $2s/H=a\sqrt m/z$. Dividing the union length by $2s$ gives exactly \eqref{fm}. No phase works for $z>1$.
+
+\section{From capacity to an actual square}
+On compact positive $x$-intervals the pairs
+\[
+             \left(w/t^3,\{w/(ct)\}\right)
+\]
+have limiting measure $dx\,d\theta$ when counted with weight $t^{-3}$. Indeed in each period of length $ct$ the mesh in $\theta$ tends to zero and the change in $x$ is $O(t^{-2})$. This remains true for convergent positive $c$. Only boundedly many $m$ and indices are relevant on such an interval. Boundaries of the finitely many inequalities are curves of measure zero. Necessity in Lemma~\ref{feas} therefore gives an upper bound on limiting capacity, and its strict sufficiency gives the same lower bound. More explicitly, remove arbitrarily small neighborhoods of the boundaries. Both implications apply uniformly on the remaining compact pieces, by the sequential statement of the lemma. We count each width once for each attainable multiplicity $m$, since lower multiplicities are obtained by dropping strips.
+
+The normalized horizontal length available from all widths, after removing the compact restriction by the bounds below, is
+\[
+       \sum_{m\ge1}\int_0^{\sqrt{cC/m}}
+                   x f_m\big(x\sqrt{m/(cC)},a\big)\,dx
+          =cC I(a)=C^2(a/2)^{2/3} I(a).
+\]
+There is no conflict between different widths in a compact range since widths are of order $t^3$ and heights of order $t^4$. A square needs normalized length one.
+
+\paragraph{No escape to extreme scales.}
+Let $A_+$ be the true maximum area and $c_+=A_+/t^7$. For each width $w$ there are at most $1+Ct^5/w$ tiles. For a fixed count $r$ there are at most $1+Cr/t$ possible widths, since $nw/r$ lies in the area window. When $r\ge2$ we have $w\le Ct^5/(r-1)$, so a given width supplies at most $2Ct^5/r$ horizontal length at this count. If all strips have one tile the spread is at least $n$. Otherwise $A_+\le nCt^5+Ct^5$ from any multi-tile strip. A single-tile strip can occur only once, contributing $O(t^5)$. Hence all $r\le R$ supply in total
+\begin{equation}\label{smallr}
+             O_C(t^5\log(2R)+t^4R).
+\end{equation}
+
+If $c_+\to\infty$, comparison of $r(A_+-Ct^5)\le nw$ with the bound on $w$ gives $r\ll_C t^2/\sqrt{c_+}$ for $r\ge2$, which cannot supply the square by \eqref{smallr}. If $c_+\to0$, use $r\ge w/(c_+t)$ to bound the combined length at width $w$ for multi-tile strips by $2Cc_+t^6/w$. When $c_+\le1/t$ this sums to $o(n)$. Otherwise $A_+-Ct^5\sim A_+$ and $w\ll_C\sqrt{c_+}\,t^3$. The part $w\ge c_+^2 t^3$ contributes $O_C(nc_+\log(2/c_+))$, and the rest has $r\le 2 c_+t^2$, handled by \eqref{smallr}. Thus along a subsequence we can take the window midpoint divided by $t^7$ to tend to a positive finite number. In that regime widths are $O(t^3)$ for multi-tile strips and $w\le\eps t^3$ contributes $O(\eps n)+o(n)$ by \eqref{smallr}. This proves necessity of capacity at least one. For sufficiency, when capacity exceeds one, monotone convergence already gives a compact range with surplus.
+
+\paragraph{Exact total width.}
+Fix $C>C_*$ and $c$ with capacity strictly greater than one. Choose a compact range and use widths with strict feasibility leaving a fixed total surplus in normalized length. Reserve a small open rectangle of parameters on which a single strip is strictly feasible, enlarging the compact range if needed. Inside its $x$-interval take a run of $\lfloor t^2\rfloor$ successive integer widths and retain those with phase in the chosen open interval. These include $\gg t^2$ widths, gaps $O(t)$, and a run of $\gg t$ consecutive widths. Set aside this consecutive run. Choosing half of the run, rounded down, gives all sums in an interval of length $\gg t^2$. From the rest of the retained widths choose half, rounded down, moving one index at a time from the first possible set to the last. The jumps are $O(t)$ and the total change is $\gg t^4$ by integer spacing. Together the reserved single strips can give every integer in an interval of length $\gg t^4$, with endpoints $O(t^5)$. Removing all their widths from the ordinary supply costs $O(t^5)$ since multiplicity is bounded on the compact range.
+
+Add ordinary strips until the remaining width first enters or crosses the top of this interval. Each ordinary width is $O(t^3)$, so the remainder is in the interval and can be filled exactly. At each width use the corresponding selection of strips from Lemma~\ref{feas}. This gives the square and proves the asserted asymptotic formula.
+
+\section{Enclosing the constant}
+If $m>32/(27a^2)$ then $l>\max v=\sqrt{32/27}$, so $f_m=2u/l$ and the summand in \eqref{main} is $4/(15a m^{3/2})$. For $a\ge1$ this formula holds for every $m$, including $m=1$ since $2u<1$. Hence the objective decreases there. For $a\le1/20$, split at $M=\lfloor32/(27a^2)\rfloor\ge1/a^2$. Bound the first part by half a harmonic sum and the rest by the integral test to obtain
+\[
+ (a/2)^{2/3} I(a)\le (a/2)^{2/3}
+ \left(\tfrac12(1+\log(32/(27a^2)))+8/15\right)<0.34.
+\]
+The right side increases to its endpoint bound on this interval. These bounds and continuity show the maximum exists.
+
+The script \texttt{strip\_constant.py} certifies the enclosure using only integers. Here are the details to audit it. Each $f_m$ decreases weakly with $a$. Thus on each interval $[i,j]$ the objective is bounded by $(j/2)^{2/3}I(i)$. Bisect until this is smaller than $1/1.35368^2$ everywhere on $[1/20,1]$. The value at $a=0.39048$ exceeds $1/1.35369^2$. Comparisons are cubed to avoid fractional powers.
+
+For each finite summand round $l$ outward to multiples of $R^{-3}$, $R=2^{31}$. Use the left sum with mesh $1/R$. The error before the factor $1/m$ is at most $5/R$. Indeed $f_m$ is the maximum of two functions,
+\[
+ \min(1,2u/l),\qquad
+ \min(1,2mu/l,(2u+(m-1)v)/l-(m-1)).
+\]
+Clip the second from below at zero without changing the maximum. Both are unimodal in $[0,1]$ by concavity before clipping. Each has variation at most two, so $z f_m$ has variation at most five.
+
+The script sums the mesh exactly in blocks. On the integer grid it separates the comparisons $2u=l$, $v=l$, $z^3=l$, $2mu=l$, and $2u+(m-1)v=ml$. On each resulting block the expression is a fixed polynomial. Sums of the first, second and fourth powers suffice. The tail uses $m^{-3/2}$ through $100{,}000$ with integer square roots, followed by lower and upper integrals. The code rounds the scaled bounds outward. There is no numerical optimization assumption in the enclosure.
+
+\begin{thebibliography}{9}
+\bibitem{GSS} T. Garrison, C. Seiler and A. Semchankau, \href{https://arxiv.org/abs/2609.01998}{New upper bounds on the Mondrian art problem}, September 2026.
+\bibitem{MSE} E. Pegg Jr. and contributors, \href{https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect}{Mondrian art problem upper bound for defect}, 2026 answers.
+\end{thebibliography}
+\end{document}

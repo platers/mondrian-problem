@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\lcm}{lcm}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.4em}Two areas on a prime square\\[2pt]\large A 569-tile construction and the geometry forced by small spread}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+A family with just two tile areas gives infinitely many odd boards of bounded positive score with least prime factor tending to infinity. It also gives a quadratic equal-area limit that admits sublinear spread along primes. For fixed tile count we characterize the possible two-area drawings on sufficiently rough sides below the square-root exponent. They must have a single central square and four perfectly tiled rectangular arms. We supply four compatible patterns of 142 pieces each and a certified 1,032-digit prime example of spread less than the twenty-fifth root of its side. The classification and infinite arguments are proposed proofs.
+\end{abstract}
+
+A Mondrian tiling of a square of integer side $n$ uses at least two axis-parallel rectangles of positive integer sides, pairwise noncongruent even after rotation. The spread is the largest area minus the smallest, and $M(n)$ is its unrestricted minimum. A two-area tiling has exactly two distinct areas. Let $P^-(n)$ denote the least prime factor of $n>1$.
+
+\begin{theorem}\label{exist}
+There is a fixed positive integer $D_0$ with the following properties.
+\begin{enumerate}
+\item For every $m\ge1$, infinitely many odd $n\equiv1\pmod m$ have a two-area tiling of spread $D_0$. In particular, along some sequence
+\[
+                0<M(n)\le D_0,\qquad P^-(n)\gg\log\log n .
+\]
+A single positive optimum occurs infinitely often with this least-prime-factor bound.
+\item For every $\eps>0$, infinitely many primes $p$ have a two-area tiling of spread at most $p^{2/3+\eps}$. There are particular primes of 434 and 1,032 digits with spreads below $p^{1/10}$ and $p^{1/25}$ respectively.
+\end{enumerate}
+All these drawings use 569 tiles in one fixed pattern.
+\end{theorem}
+
+Part 1 rules out an explanation of all bounded positive scores by divisibility by a finite list of integers greater than one. The seven-piece families in Paper 3, for example, all have sides divisible by 105. Part 2 concerns the stringent restrictions on areas, number of pieces and pattern. The unrestricted bound in Paper 6 has a smaller exponent on every sufficiently large prime. A single finite example cannot settle an asymptotic exponent.
+
+\section{The four arms}
+Take $U>V>0$ with $U+V=n$. Put four $U$ by $V$ rectangles around a square of side $X=U-V$, rotating the arms by successive quarter turns. For example take the bottom arm to be $[0,U]\times[0,V]$. Fill each arm using a rational equal-area dissection normalized to the unit square. Use $q$ tiles per arm. Always measure the normalized width in the direction of $U$.
+\newpage
+\begin{center}
+\begin{minipage}{0.93\linewidth}
+\noindent\makebox[\linewidth][c]{\input{spiralplate.tex}\unskip}
+\end{minipage}
+\end{center}
+\noindent\textbf{The 434-digit prime board.} The four shaded rectangles are the arms. Each has 142 tiles. All 568 have exactly the same area. The center is a single square of a slightly different area. The lines are computed from the verified integer coordinates and rounded only for display. The true side ratio of the center to the whole is extremely close to $1/\sqrt{569}$.
+
+\paragraph{Conditions on the patterns.}
+Require all $4q$ normalized widths across all arms to be distinct. Denote the least common denominators of these widths and of the corresponding heights by $M,H$ respectively. The key condition is $\gcd(M,H)=1$. Widths and heights in the actual board are integral exactly when $M\mid U$, $H\mid V$. All coordinates are then integral by following generic lines from the boundary. In particular $q\mid MH$. The total tile count and spread are
+\begin{equation}\label{score}
+         K=4q+1,\qquad
+         D=\left|X^2-\frac{UV}{q}\right|=\frac{|K X^2-n^2|}{4q}.
+\end{equation}
+Suppose $K$ is nonsquare and $X/n\to1/\sqrt K$. The area difference cannot vanish. Two arm tiles cannot match in the same orientation relative to their arms, by the width condition. A rotated match would force $U/V$ to equal a quotient of fixed rational lengths. This is eventually impossible as the limit of $U/V$ is irrational.
+
+\paragraph{A finite certificate for $q=142$.}
+The source file \texttt{arm142.txt} has four expressions, one per line. The symbol \texttt{x} is a singleton, \texttt{0} the 24-piece unit pattern, and \texttt{!} transposes the following pattern. For patterns $A,B$ of sizes $a,b$, the expression $(A,B)$ joins them left to right with relative widths $a/(a+b),b/(a+b)$. This preserves the equal-area property. The four resulting denominators, with rows in file order, are
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+Arm & Width denominator & Height denominator\\
+\midrule
+1 & $95\,274\,709\,024\,768$ & $6\,824\,354\,439\,375$\\
+2 & $24\,980\,563\,951\,616$ & $999\,780\,890\,625$\\
+3 & $95\,274\,709\,024\,768$ & $5\,469\,163\,486\,875$\\
+4 & $290\,471\,673\,856$ & $26\,081\,240\,625$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Their column least common multiples are
+\[
+   M=4\,096\,812\,488\,065\,024,\quad H=143\,222\,214\,792\,580\,171\,875,
+                   \qquad \gcd(M,H)=1.
+\]
+The checker \texttt{spiral.py} starts from \texttt{24.csv}, evaluates the expressions with exact fractions, checks the grids and all widths, and verifies the integer board and its primality. I found the four patterns by joining smaller ones while retaining distinct heights, also trying transposes. For each count the search looked for four patterns compatible in the two denominator columns and disjoint in width. The search was incomplete. The existence proof requires only these four expressions.
+
+\section{Two arithmetic uses of the same picture}
+\paragraph{Avoiding small factors with bounded spread.}
+Take integers $u,v$ with $Mu+Hv=1$, using $u>0$ for convenience. The formal initial pair $(n_0,X_0)=(1,2Mu-1)$ need not be a drawing. We take $u$ in $[1,H)$, so $X_0>1$. Let
+\[
+                       D_0=(569X_0^2-1)/568 .
+\]
+The checker verifies this 72-digit constant. It is integral by \eqref{score}. Choose a positive integer Pell unit $e=a+b\sqrt{569}>1$ of norm one, with $a,b>0$. Define $n_j+X_j\sqrt{569}=(1+X_0\sqrt{569})e^j$. The norm is unchanged, $n_j$ grows exponentially, and $X_j/n_j\to1/\sqrt{569}$. In particular $0<X_j<n_j$ eventually.
+
+The multiplication matrix has determinant one. Some positive power is the identity modulo $4mMH$. Take $j$ through multiples of that order. Then $n_j$ is odd and $1\bmod m$, while $(n_j+X_j)/2$ and $(n_j-X_j)/2$ are multiples of $M$ and $H$ respectively. These are valid $U,V$ eventually. The parity argument of Paper 2 excludes perfect odd sides. This proves the first assertion.
+
+For a growing real $y$ take $m=\prod_{p\le y}p$ and $j$ equal to the order just used. There are at most $(4mMH)^4$ matrices, so $j\le \exp(O(y))$ by Chebyshev's estimate. Also $j\to\infty$, since no fixed positive power is the identity over $\Z$. Thus $P^-(n_j)>y\gg\log\log n_j$. Pigeonhole among the finitely many possible positive optima. This proves Part 1 of Theorem~\ref{exist}.
+
+\paragraph{Prime sides.}
+Let $c$ be an inverse of $M$ modulo $H$. For any prime $p$ choose $u$ congruent to $cp\bmod H$ nearest to $p(1+1/\sqrt K)/(2M)$ and put $U=Mu$, $V=p-U$. Then
+\[
+   |X-p/\sqrt K|=2MH\|p\alpha\|,\qquad
+   \alpha=\frac{(1+1/\sqrt K)/(2M)-c}{H},
+\]
+where $\|\cdot\|$ is distance to the nearest integer. This is an irrational rotation. Matomäki's theorem \cite[Theorem 1]{Mat} gives infinitely many primes with $\|p\alpha\|<p^{-1/3+\eps/2}$. The spread bound follows from \eqref{score} after absorbing the fixed constant. All these arguments work for any four patterns satisfying the stated conditions with $K$ nonsquare.
+
+\paragraph{The finite primes.}
+The file \texttt{spiral434.json} gives $u,v$ for $U=Mu,V=Hv$ and an elliptic curve certificate for $p=U+V$. The resulting spread is
+\[
+                 4\,687\,441\,026\,151\,188\,859\,515\,618\,015\,353\,538\,769.
+\]
+The file \texttt{spiral1032.json} gives a prime of 1,032 digits with spread
+\[
+                    2\,664\,230\,314\,422\,455\,031\,729\,367\,477\,028\,698\,631.
+\]
+The checker tests $D^{10}<p$ and $D^{25}<p$ respectively. I obtained the parameters by testing combinations of consecutive convergents of $(H/M)(\sqrt K+1)/(\sqrt K-1)$. The area difference is small when $u/v$ is exceptionally close to this number.
+
+The certificates were generated with PARI/GP \cite{pari}. Verification uses only Python's standard library. At each step a point reduced modulo every prime divisor of the current $N$ has a multiple of exact prime order $q>(N^{1/4}+1)^2$. All intermediate denominators are checked to be units. A divisor at most $\sqrt N$ would violate Hasse's bound. The small prime at the end is verified recursively by multiplicative orders. The geometry check uses containment, pairwise disjoint interiors, total area and distinct unordered pairs of dimensions.
+
+\section{Why a spiral is forced}
+We now prove a converse. In this result, an arm is allowed any rational equal-area dissection, subject to the common denominator and width conditions of Section 1.
+
+\begin{theorem}\label{forced}
+Fix a tile count $k$ and $\eta>0$. Along any sequence of integer sides with $P^-(n)\to\infty$, all sufficiently late two-area Mondrian tilings with $k$ tiles and
+\[
+                           D\le n^{1/2-\eta}
+\]
+are spirals of the preceding form, up to symmetry. In particular $k=4q+1$ is nonsquare. For fixed $k$ outside this form, two-area tilings on prime sides have $D\ge p^{1/2-o(1)}$ in the sense of exponents.
+\end{theorem}
+
+The threshold can be replaced by bounded spread as a special case. The assertion imposes no condition on how large the prime factors of the areas themselves are. We first give the algebra, then recover the geometry.
+
+\paragraph{Passing to linear forms.}
+If the theorem fails, take a counterexample sequence, pass to fixed incidences, a fixed division of tiles into the two area classes, and a convergent normalized limit. By Paper 3, Theorem 1, this is an equal-area noncongruent real tiling. The rational span of $1$ and all its dimensions has dimension two. Indeed rank one gives zero spread eventually, and rank at least three contradicts the exponent by the subspace theorem argument there. All rational linear identities among the limit dimensions and 1 hold exactly for the corresponding integer dimensions and $n$ eventually. This follows from the $O_k(D/n)=o(1)$ error in the unscaled approximation and a finite basis of relations.
+
+Let $\Lambda$ be the additive group generated by 1 and all limiting tile dimensions. It is free of rank two. Write $N$ for the element 1 in this group, considered as a linear form in two variables via a group basis. It is primitive. Otherwise some $g>1$ with $N/g\in\Lambda$ would divide every sufficiently late $n$. Consequently all rational elements of $\Lambda$ are integers. No tile dimension is rational. Indeed a rational one would span the board, giving the other dimension $1/k$ in the group. Corner positions also lie in $\Lambda$, by adding dimensions along generic lines.
+
+The two classes have well-defined formal product polynomials $P,Q$ of the width and height forms, with
+\begin{equation}\label{sum}
+                          rP+sQ=N^2,
+\end{equation}
+where $r,s$ are their multiplicities. To see this, the integer substitutions on the sequence give infinitely many distinct rays in the parameter plane, tending to the irrational limit ray. Every same-class product difference vanishes on these rays, hence vanishes identically. The two polynomials are distinct since the integer areas differ.
+
+\paragraph{A useful character identity.}
+Suppose a subgroup $L\subset\Lambda$ contains at least one dimension of every tile. Then
+\begin{equation}\label{group}
+                              N\in L .
+\end{equation}
+Otherwise take a multiplicative complex character $\chi$ of $\Lambda/L$ with $\chi(N)\ne1$, available by the structure theorem of finitely generated abelian groups. For a rectangle $[a,b]\times[c,d]$ sum the quantity
+\[
+                 (\chi(b)-\chi(a))(\chi(d)-\chi(c))
+\]
+over the tiling. It is additive under subdivision, so the sum is $(\chi(N)-1)^2$. Each term vanishes, a contradiction. We may subdivide on the full coordinate grid of the original drawing, whose coordinates all belong to $\Lambda$.
+
+\paragraph{Changing the parameter.}
+Normalize $N=1$ and use a second linear coordinate as variable. The two polynomials in \eqref{sum} are genuine quadratics with rational roots, since each dimension is a nonconstant rational affine form. Their leading coefficients have opposite signs. Let $rP$ be convex. The ideal point lies outside the roots of $rP$. Move toward its nearest root, where $sQ=1$, and set that root at $t=0$. In the other direction from the ideal point $rP$ increases to 1. Set that point at $t=1$. These are rational changes of parameter, since $rP=1$ means $sQ=0$. On $0<t<1$,
+\[
+ rP=t(1-\lambda+\lambda t),\qquad
+ sQ=(1-t)(1+\lambda t),\qquad 0<\lambda\le1 .
+\]
+Indeed the derivative of $rP$ at zero is nonnegative, and its leading coefficient is positive.
+
+All individual dimensions stay positive on this interval by the product formulas. They still give tilings, including when the order of some coordinates changes. To verify this latter point, first express the four-corner signed measure of the square as the sum of those of the rectangles, with signs $+,-,-,+$ on lower left, lower right, upper left and upper right. This follows by grid subdivision in the original drawing. Equalities of corner coordinates persist as equalities of forms. The signed measure identity therefore persists. Taking cumulative sums in both coordinates gives the indicator identity of the half-open rectangles. This also applies at endpoints with zero dimensions omitted.
+
+Homogenize by replacing $1$ with $N$. Denote by $X,Y,U_0,V_0$ the forms corresponding to $t,1-\lambda+\lambda t,1-t,1+\lambda t$. Write
+\[
+      X=a x,\quad Y=a' y,\quad U_0=b u,\quad V_0=c v,
+\]
+where $x,y,u,v$ are the primitive positive generators on their respective rational lines in $\Lambda$, and $a,a',b,c$ are positive rationals. If $X=Y$, use $x=y$. Each $P$ tile has dimensions that are positive integer multiples of $x$ and $y$ in some order, by unique factorization of the quadratic into linear forms. Each $Q$ tile uses $u,v$ likewise.
+
+Apply \eqref{group} to $\langle x,u\rangle$, $\langle x,v\rangle$ and $\langle y,u\rangle$ in turn. The pairs are linearly independent and
+\[
+                N=a x+b u=c v-\lambda a x=a' y+\lambda b u .
+\]
+It follows that $a,b,c,a',\lambda a,\lambda b$ are all integers. Since $N$ is primitive, $\gcd(a,b)=1$. Thus $\lambda$ is an integer, forcing $\lambda=1$. In particular
+\begin{equation}\label{double}
+            rP=t^2,\qquad sQ=1-t^2,\qquad
+                   2N=b u+c v,\quad N=a x+b u .
+\end{equation}
+
+\section{From the forms to four rectangles}
+Take a generic horizontal or vertical line through the ideal drawing. The sum of its tile lengths gives $N=l x+m u+j v$ for nonnegative integers $l,m,j$. Comparing with \eqref{double} gives
+\[
+                   1=l/a+2j/c,\qquad m/b=j/c.
+\]
+Some line uses $v$. Since $\gcd(b,c)\mid 2$ by primitivity, this is possible only if $b,c$ are both even. Every such line has $j/c=m/b=1/2$ and $l=0$. Every other line has $l=a,m=b$. These same rules hold at any rationally independent choice of $1,t$ in the interval, since the line sums there are also identities of forms.
+
+Since $b$ is even, $a$ is odd. At $t=1$ just the $P$ tiles remain and their dimensions are integer multiples of $1/a$. They remain noncongruent since they have all scaled by the same factor. Scaling to side $a$ gives a perfect odd square unless $r=1$. The parity argument forces $r=1$, so the single $P$ tile is a square of side $t$.
+
+Choose irrational $t$ sufficiently close to 1. Write $V=(1-t)/2$ and $U=(1+t)/2$. In each horizontal or vertical direction the total length in $v$-pieces along a generic line missing the square is $U$, and that in $u$-pieces is $V$. A line meeting the square has only $u$-pieces outside it. Call a $Q$ tile horizontal when its width is a multiple of $v$, vertical otherwise. Every long dimension, a multiple of $v$, exceeds $2V$ by taking $t$ close enough to 1.
+
+The left and right gaps beside the central tile have widths adding to $2V$. The top and bottom gaps likewise have heights adding to $2V$. Horizontal tiles are confined to the top and bottom bands because a horizontal line through the square uses no $v$-pieces. Vertical tiles are confined to the left and right bands for the same reason.
+
+\paragraph{Each nonempty corner belongs wholly to one orientation.}
+In the top band the set of horizontal positions occupied by vertical tiles can only grow as we move down, because such tiles have height greater than the entire band. Its total length is constantly $V$ by the line rule. Hence the set is unchanged off tile boundaries. Likewise in the bottom band, moving up. In the left band the set of vertical positions occupied by horizontal tiles is unchanged as we move right, and the same holds on the right. In each corner the orientation thus depends only on the horizontal coordinate and also only on the vertical coordinate. It must be constant there.
+
+In a nonempty top or bottom band the vertical corners have total width $V$, so both left and right gaps must have width $V$. In a left band the horizontal corners have total height $V$, so both top and bottom gaps have height $V$. Each band gives one corner of each orientation, forcing the cyclic arrangement. The square is centered, and the rest consists of four arms of dimensions $U,V$. The equal areas of the arms force equal integer counts $q=s/4$.
+
+All normalized arm dimensions are rational. In the long direction they are multiples of $2/c$, and in the short direction multiples of $2/b$. Positions follow by adding lengths from arm boundaries. These relations are linear identities, since the chosen $t$ was irrational, and so hold back at the ideal point and in every sufficiently late integer drawing. The arm denominators therefore divide $c/2$ and $b/2$, which are coprime. Equal normalized widths in different arms or within an arm would force congruence, even after rotation. Finally $t=1/\sqrt k$ at the ideal point by \eqref{double}, so $k$ is nonsquare. This proves Theorem~\ref{forced}.
+
+\section{Why these four arms cannot reach spread one}
+For the four specified patterns, the small-spread question admits a short exclusion. This applies only to these patterns and grids, including identical copies after symmetry.
+
+\begin{theorem}
+With $q=142$ and the denominators $M,H$ given in Section 1, every integer board from the spiral construction has spread greater than 280.
+\end{theorem}
+\begin{proof}
+Write $U=Mu,V=Hv$ and set $d=(U-V)^2-UV/q$. Suppose $0<|d|\le280$. The residue of $d$ must be a square, allowing zero, modulo each prime dividing $MH/q$. Testing just
+\[
+        3,5,7,11,13,17,19,23,29,37,41,43,47,113
+\]
+leaves only the 16 positive squares $d=t^2$, $1\le t\le16$. This and the other two finite loops below are verified in \texttt{spiral\_floor.py}.
+
+We have $t\mid U,V$. Indeed $t\mid MH$. For each odd prime power $p^a\Vert t$ one of $U,V$ is divisible by $p^a$ and $p\nmid q$. If the other had valuation $b<a$, the valuation of $d$ would be $2b$. At two use $2^{20}\mid M$, so $2^{19}\mid UV/q$ and $2^a\mid V$ when $2^a\Vert t$. Put $l=(U+V)/t$, $w=(U-V)/t$. Then
+\begin{equation}\label{tiny}
+         l^2-569w^2=-568,\qquad l+w\equiv0\pmod{256},\qquad
+                        l-w\equiv0\pmod 3 .
+\end{equation}
+The congruences use $2^{20}\mid M$ and $3^9\mid H$.
+
+The integer unit $E=2894863832+121359005\sqrt{569}$ has norm $-1$. Multiply $l+w\sqrt{569}$ by an integral power of $E$ so that its absolute value lies in $[\sqrt{568/E},\sqrt{568E})$. The conjugate has absolute value at most $\sqrt{568E}$ too. For the resulting pair $l',w'$ this gives $|w'|\le\sqrt{568E/569}<80000$. Testing $l'^2=569w'^2\pm568$ gives only
+\[
+               (|l'|,|w'|)=(1,1),\ (159319,6679),
+\]
+both of norm $-568$. Thus the power was even. Up to overall sign, all solutions arise by taking either pair with either sign of its first entry and multiplying by powers of $E^2$. Modulo 768 each of the four starts returns after 16 steps. None of these 64 tests satisfies both congruences of \eqref{tiny}. This proves the exclusion.
+\end{proof}
+
+\section{Consequences and limits}
+For fixed $k$, the existence of infinitely many two-area tilings of bounded spread on sides with $P^-(n)\to\infty$ is now equivalent to a finite pattern question. We need $k=4q+1$ nonsquare and four compatible rational $q$-tile dissections as in Section 1. Necessity is Theorem~\ref{forced}. Sufficiency is the Pell argument of Section 2. The list to check is finite by the equal-area rigidity argument of Paper 3, which also applies with distinct widths in place of noncongruence. A singleton arm would repeat across the four arms.
+
+The smallest possible $q$ remains open. A second question asks whether one of the corresponding binary quadratic forms can
+\[
+             (Mu-Hv)^2-\frac{MH}{q}uv
+\]
+represent $1$ or $-1$. Such a representation would give infinitely many two-area drawings of spread one by the same unit argument, taking the appropriate direction of iteration and an overall sign. If the side $Mu+Hv$ were odd, it would give infinitely many unrestricted optima equal to one. Section 5 excludes this for the four displayed arms. Paper 12 gives positive answers with different patterns at $q=1283$ and $1381$, both with odd side.
+
+\begin{thebibliography}{9}
+\bibitem{Mat} K. Matomäki, \href{https://doi.org/10.1017/S030500410900245X}{The distribution of $\alpha p$ modulo one}, Math. Proc. Cambridge Philos. Soc. 147 (2009), 267--283. \href{https://users.utu.fi/ksmato/wp-content/uploads/sites/1432/2025/04/alphapmod1.pdf}{Author's copy}, Theorem 1.
+\bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/download.html}{PARI/GP 2.19.1}, function \texttt{primecert}. The certificate format is documented under \texttt{primecert} in the user manual.
+\end{thebibliography}
+\end{document}

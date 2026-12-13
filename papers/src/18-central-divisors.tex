@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.01in,top=.88in,bottom=.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\SL}{SL}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-2.5em}Counting the divisors a tile can use\\[2pt]\large A stronger gap for the unrestricted Mondrian problem}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+A Mondrian tiling of an integer square uses at least two rectangles with positive integer dimensions, parallel to the axes and pairwise noncongruent even under rotation. The score $M(n)$ is the minimum spread between the largest and smallest areas. There are no restrictions here on the number of tiles, the aspect ratios, or how the tiles meet.
+\begin{theorem}\label{main}
+Put
+\[
+    s=0.53,\quad r=0.74,\qquad
+    \theta=2^{1+s}-2-s,\quad \psi=2^r-1-r,\qquad
+    a_*=\frac{2r(s-\theta)-\psi}{1+r}=0.1865481\ldots .
+\]
+For every fixed $0<a<a_*$, the number of integers in $[X,2X)$ admitting any tiling of strictly positive spread at most $(\log(2X))^a$ is $o(X)$. The number of primes in this set is $o(X/\log X)$.
+\end{theorem}
+
+In particular on almost all primes and almost all nonperfect boards we have $M(n)>(\log n)^{0.1865}$. This improves the exponent $3-2\sqrt 2=0.17157\ldots$ of Paper 2, \emph{Zero or growing}. That paper's density and mean consequences carry over. The gap between this estimate and any positive power of $n$ is still large.
+
+\paragraph{Why counting actual widths helps.}
+Write $L=\log X$. For a tiling with $k$ tiles, each tile of area $A$ supplies a shift $c=kA-n^2$. The difficult case is when many tiles have $c=-j^2$. Such a tile uses a divisor of $(n-j)(n+j)$, which can have many divisors in a short interval. The positive shifts have to compensate for the negative ones. Paper 2 bounds the number of widths at a positive shift $b$ by the maximum number of divisors of $n^2+b$ in a short multiplicative interval. This maximum is always at least one. Here we count divisors in a specific interval. Frequently there are none. To get the saving while keeping track of the other shift and of primality, we count positive definite integer matrices of determinant $b$ by their residue classes. We include the elementary cancellation estimate needed in that count.
+
+\section{The mixed moment}
+Fix a large constant $B$, say 100. For $1\le b,j^2\le L^B$, $1\le k\le L^B$, put
+\[
+ C_b(n)=\#\{d\mid n^2+b:X/L^B\le d\le 2X\},\qquad
+ D_j(n)=\Delta(n^2-j^2),
+\]
+where $\Delta(m)$ is the maximum number of divisors of $m$ in a multiplicative interval $(t,et]$. Let $I_0(n)=1$ and $I_1(n)$ be the prime indicator. Set $Y=X/L^u$ for $u=0,1$. All sums over sides are on $[X,2X)$. Prime counts are understood as counts among all integers with the prime indicator.
+\begin{lemma}\label{mix}
+Apart from a single set of $o(X/L)$ discarded integers, uniformly for the above choices and each residue $v\bmod k$, we have
+\[
+ \sum_{n\equiv v\bmod k} I_u(n)D_j(n)^s
+      \le \frac Yk L^{\theta+o(1)},\qquad
+ \sum_{n\equiv v\bmod k} I_u(n)D_j(n)^s C_b(n)^r
+      \le\frac Yk L^{\theta+\psi+o(1)} .
+\]
+Here and throughout, the upper estimates with $o(1)$ allow an arbitrarily small fixed loss in the exponent of $L$, with the discarded set chosen for that loss.
+\end{lemma}
+
+The first bound is the split-shift calculation of Paper 2 with exponent $s$ in place of $1/2$. For the second, let $\Omega_b$ count the distinct prime factors of $n^2+b$ in $(w,y]$, where $w=\exp(L^\eta)$, $y=X^{1/(\log L)^2}$ and $\eta>0$ is sufficiently small. Put $z=2^{r-1}$. We will prove
+\begin{align}
+ \sum_{n\equiv v\bmod k} I_u D_j^s (2z)^{\Omega_b}
+      &\le (Y/k)L^{\theta+2z-1+o(1)},\label{plain}\\
+ \sum_{n\equiv v\bmod k} I_u D_j^s C_b z^{\Omega_b}
+      &\le (Y/k)L^{\theta+2(z-1)+o(1)}.\label{weighted}
+\end{align}
+Hölder with weights $1-r,r$ gives Lemma~\ref{mix} since $(2z)^{1-r}z^r=1$. The difference between the exponents of $z$ in these two estimates comes from the two ways a prime can enter a factorization $n^2+b=dd'$.
+
+\section{Counting matrices in residue classes}
+We first prove the counting statement needed for \eqref{weighted}. Represent a divisor by
+\[
+      M=\begin{pmatrix}d&n\\ n&d'\end{pmatrix},\qquad dd'-n^2=b.
+\]
+This is positive definite. A shortest nonzero vector for its quadratic form is primitive. Complete it to an oriented integer basis and reduce the second vector by the first. Thus
+\[
+       M=U^{\mathsf t} F U,\qquad U\in\SL_2(\Z),\qquad
+       F=\begin{pmatrix}A&E\\E&C\end{pmatrix},\qquad
+       2|E|\le A\le C,\quad AC-E^2=b.
+\]
+Use $g=\gcd(A,E,C)$ for the content. The number of possible $F$ of given content $g$ is at most $(\sqrt b/g)L^{o(1)}$. Indeed divide by $g$, obtaining determinant $b'=b/g^2$. The first coefficient $a$ is $O(\sqrt{b'})$ and the middle coefficient is restricted modulo $a$ by $e^2\equiv-b'\bmod a$. For any $m$ write $\rho_c(m)$ for the number of roots of $x^2+c$ modulo $m$. The elementary Euler product in Paper 2 gives $\sum_{a\le 2\sqrt{b'}}\rho_{b'}(a)/a\le L^{o(1)}$, which suffices.
+
+For $d\in[D,2D)$ in the range being counted, write $U=\left(\begin{smallmatrix}x&z'\\ y'&t'\end{smallmatrix}\right)$. We may bound each entry in absolute value by the corresponding entry of
+\[
+    \begin{pmatrix}P&R\\ Q&S\end{pmatrix}
+   =10\begin{pmatrix}\sqrt{D/A}&X/\sqrt{DA}\\
+                       \sqrt{D/C}&X/\sqrt{DC}\end{pmatrix}.
+\]
+Indeed the reduced form is at least half its diagonal part. All four bounds are $X^{1/2+o(1)}$ and $PS=QR\asymp X/\sqrt b$. Denote the set of determinant-one matrices in this box by $\mathcal U$.
+
+\begin{lemma}\label{box}
+There is a nonnegative number $M_0\ll X/\sqrt b$ depending on the box alone such that for $q\le X^{1/10000}$ and any $U_0\in\SL_2(\Z/q\Z)$, the count in $\mathcal U$ with $U\equiv U_0\bmod q$ is
+\[
+                \frac{M_0}{|\SL_2(\Z/q\Z)|}+O(X^{1-1/250}).
+\]
+\end{lemma}
+It is important that the same main factor works for all moduli. An upper bound for each class alone would not justify sieve subtraction.
+
+\begin{proof}
+Subdivide the box as follows. For a nonzero first entry $x$ take it as pivot when $|x|/P\ge |y'|/Q$. The complementary part is treated by exchanging the two rows and changing one sign. For the first part, when $|x|$ is fixed, the variable $y'$ lies in the centered interval of radius $Q|x|/P$, and $z'$ in the centered interval of radius $R$. The value $t'=(1+y'z')/x$ must satisfy $|t'|\le S$. The product of the radii is $S|x|$, so the latter condition can fail only at $y'z'=\lfloor S|x|\rfloor$ with $y'z'>S|x|-1$. These endpoints contribute $X^{1/2+o(1)}$ in all by the divisor bound. Endpoint choices for the two intervals likewise cost $X^{1/2+o(1)}$, since fixing one factor gives one class for the other modulo $|x|$, or no solutions. For the $y'$ endpoint this uses $\sum_{x\le P}(1+R/x)\ll P+R\log(2P)$. The two pivot cases together cover the box.
+
+Consider $x>0$ first. The negative case follows by changing both column signs. Write the prescribed entries as $x_0,y_0,z_0,t_0$ in their corresponding positions. For $x\equiv x_0\bmod q$ set $y'=y_0+qa$, $z'=z_0+qe$. The determinant equation and the requirement on $t'$ give the single congruence
+\[
+           qae+z_0 a+y_0 e\equiv
+              (x t_0-1-y_0 z_0)/q\pmod x.
+\]
+For a prime power $p^j\Vert x$ with $p\mid q$, $y_0$ and $z_0$ are units at $p$, so there are $p^j$ solutions modulo $p^j$. If $p\nmid q$, invert the affine changes to obtain $y'z'\equiv-1\bmod p^j$, giving $\varphi(p^j)$ choices. The total number of residue pairs modulo $x$ is
+\[
+                        x f_q(x),\qquad
+           f_q(x)=\prod_{p\mid x,\ p\nmid q}(1-1/p).
+\]
+We show that the interval count is equal to the product of the two real interval lengths in $a,e$ times $f_q(x)/x$, up to a summable error.
+
+\paragraph{Completion of the two intervals.}
+The number of pairs satisfying the determinant before any residue restrictions for fixed $x$ is $O(X^{1/2+o(1)})$, by summing over $y'$ and using the single class for $z'$ modulo $x$. Thus discard $x<X^{0.48}$. Also discard $x$ for which the product $d$ of all its full prime powers at primes dividing $q$ or occurring to exponent at least two exceeds $X^{0.04}$. There are at most $X^{0.49+o(1)}$ such $x$. In fact the sum of $d^{-3/4}$ over integers supported in this fashion is $X^{o(1)}$, by the convergent product off $q$ and $\prod_{p\mid q}(1-p^{-3/4})^{-1}=X^{o(1)}$. Summing $P/d$ proves the assertion. The proposed main terms for these discards satisfy the same bounds.
+
+For remaining $x$ write $x=dm$ with $m$ squarefree, coprime to $dq$ and $m\ge X^{0.44}$. The complete exponential sum over the allowed residue pairs at frequencies $h,l\bmod x$ is bounded by
+\[
+           X^{o(1)}d\,m^{3/4}\gcd(h,l,m)^{1/4}.
+\]
+Indeed use trivial bounds at $d$ and the Chinese remainder theorem at $m$. At each prime $p\mid m$ the sum is, apart from a constant phase,
+$\sum_{u\ne0}\exp(2\pi i(\alpha u+\beta/u)/p)$ with both coefficients zero only if $p\mid h,l$. When at least one is nonzero this is $O(p^{3/4})$. To see it, sum the fourth powers of the absolute values over $\alpha,\beta$. Orthogonality gives $p^2$ times the number of nonzero quadruples with equal pair sums and equal reciprocal pair sums. This count is $O(p^2)$ since a nonzero sum determines the product together with the reciprocal sum, and zero sums contribute at most $p^2$. Each nontrivial value occurs in magnitude at least $p-1$ times by scaling the coefficients inversely.
+
+Complete each interval by discrete Fourier expansion modulo $x$. Its coefficients including the divisor $x$ are $O(X^{0.02+o(1)})$ at zero and $O(1/|h|)$ for $0<|h|\le x/2$. Over pairs other than $(0,0)$ the sum of products of absolute coefficients times $\gcd(h,l,m)^{1/4}$ is $O(X^{0.02+o(1)})$. Indeed sum over common divisors $a\mid m$ with weight $a^{1/4}$, gaining $O((\log x)/a)$ on each nonzero frequency. Thus the total error for each remaining $x$ is at most
+\[
+        X^{0.02+o(1)}x m^{-1/4}\le X^{0.41+o(1)}.
+\]
+The zero term has the asserted form with integer counts for the two intervals. Replacing them by the real lengths costs $O(X^{0.02+o(1)})$ per remaining pivot.
+
+\paragraph{Summing the main term.}
+For this pivot and sign the main term is
+\[
+       \frac{4 QR}{Pq^2}
+          \sum_{\substack{1\le x\le P\\ x\equiv x_0\bmod q}} f_q(x).
+\]
+Expanding $f_q(x)=\sum_{a\mid x,(a,q)=1}\mu(a)/a$ gives the sum as
+\[
+          \frac{P}{q\zeta(2)}\prod_{p\mid q}(1-p^{-2})^{-1}
+                      +O(1+\log(2P)).
+\]
+Here $\mu$ is the Möbius function. Counting a primitive first column and then the choices for a second of determinant one gives $|\SL_2(\Z/q\Z)|=q^3\prod_{p\mid q}(1-p^{-2})$. Thus the main numerator is $4QR/\zeta(2)$, independent of $q$. Adding the signs and pivot cases proves the result, with room in the error exponent.
+\end{proof}
+
+\section{The local probabilities for matrices}
+In the uniform distribution on determinant-one matrices modulo a prime power, let $n$ denote the off-diagonal entry of $U^{\mathsf t}FU$ in the residue ring. These distributions are compatible under reduction, since a primitive column has equally many lifts, and the second column with prescribed determinant does too.
+
+\paragraph{All primes.}
+For any prime $p$ and integer $\nu\ge1$,
+\begin{equation}\label{local}
+ \Pr(n\equiv v\bmod p^\nu)
+      \ll (\nu+1)p^{\min(\nu,v_p(g))-\nu}.
+\end{equation}
+First take $F$ primitive at $p$. The number of pairs of diagonal entries with product $b+v^2\bmod p^\nu$ is at most $(\nu+1)p^\nu$ by grouping the first by valuation. Each resulting form has at most the order of the stabilizer of $F$ as its number of preimages. This order is $O(p^\nu)$, as we now check.
+
+For odd $p$ choose an oriented basis in which the first diagonal entry is a unit, possible by primitivity. The first column of a stabilizer element must have that unit as its norm. There are at most $2p$ choices modulo $p$ by completing the square, and at most $p$ lifts per level since its gradient is nonzero modulo $p$. The second column is then unique by the determinant and the prescribed bilinear pairing with the first. At $p=2$, if a diagonal entry is odd, take that one first. Otherwise the off-diagonal entry is odd and the form matrix is invertible modulo two. In both cases one component of $Fv$ is odd for every possible first column $v$. Fix the other coordinate of $v$ and the corresponding variable coordinate modulo four. For two choices differing by $h$ divisible by four, the norm difference is $h$ times an integer of valuation exactly one, by expanding the quadratic form. Thus each such choice leaves at most two solutions modulo $2^\nu$ for the variable coordinate (with the small moduli immediate). There are $O(2^\nu)$ first columns. The second columns differ by multiples $t v$. Keeping the pairing and norm forces $tA=0$ and $2tE=0$ modulo $2^\nu$ in this basis. There are at most two choices. This proves the stabilizer bound. Dividing out the content at $p$ gives \eqref{local}.
+
+\paragraph{Primes above $w$.}
+For $p>w$ we have $p\nmid 2b j(b+j^2)k$. For a fixed $v$ with $v^2+b\ne0\bmod p$, the probability of $n=v$ is $1/p+O(1/p^2)$. Indeed any nonzero first norm determines the second column uniquely given the first column and this pairing. All first columns except $O(p)$ have nonzero norm, and the determinant condition alone gives $p$ choices of second column. The norm-zero first columns can only produce $v^2+b=0$. It follows that
+\begin{align*}
+ \Pr(p\mid n^2-j^2)&=2/p+O(1/p^2),&
+ \Pr(p\mid n)&=1/p+O(1/p^2),\\
+ \Pr(p\mid n^2+b)&=2\rho_b(p)/p+O(1/p^2).
+\end{align*}
+For the last equality one of the two columns must have zero norm. Such nonzero vectors lie on $\rho_b(p)$ lines, by the discriminant of the binary quadratic, and both columns have zero norm with probability $O(1/p^2)$, by fixing the first and then intersecting a determinant-one line with the two lines through zero. The three events are disjoint. For ordinary counting of sides on a progression the same statements hold with $\rho_b(p)$ in place of $2\rho_b(p)$ and no error.
+
+\section{Proof of the mixed moment}
+We detail the use of the sieve in the appendix of Paper 2 because \eqref{weighted} needs uniformity with the new matrix measure. With $Q_1=n^2-j^2$, $Q_2=n^2+b$, discard the exceptional sets (i)--(iii) of that appendix for both shifts, taking its loss parameter $H$ larger than $10B+100$. These are exceptional sets of \emph{sides}, before counting any matrices. The union for all shifts, progressions and moduli is $o(X/L)$. Their estimates use just congruence counting for sides and apply with $w,y$ as here. Thus the part of $Q_i$ supported on primes at most $y$ has size at most $X^{1/10}$, the part in $(w,y]$ is squarefree and there are at most $\gamma\log L$ prime factors above $y$ with multiplicity. We need the first bound with $X^{1/1000000}$ instead. This follows from exactly the same proof, crossing this smaller threshold by multiplying prime factors up to $y$. The probability bound has the factor $\exp(-(\log L)^2/1000000)$, sufficient for every fixed $H$.
+
+Write $U_1$ for the part of $Q_1$ at primes at most $w$, and $S_i$ for the parts in $(w,y]$. With $\tau$ the number of divisors we have
+\[
+      D_j^s\le L^{\gamma\log 2}\tau(U_1)\Delta(S_1)^s,
+               \qquad \Omega_b=\omega(S_2),
+\]
+where $\omega$ counts distinct primes. Use $\tau(U_1)=\sum_{d\mid U_1}1$. All the expansions by $d$ and exact $S_i$ here have nonnegative weights.
+
+\paragraph{Counting with specified divisors.}
+For ordinary counting take $e=1$, for the matrix count take $e=2$. The small-prime conditions are $n\equiv v\bmod k$ and $d\mid Q_1$ with $d$ supported up to $w$. Let $G(d)$ denote their complete residue probability, using uniform integers or uniform determinant-one matrices as appropriate. For either measure the primes are independent in this residue calculation. For all primes in $(w,y]$ prescribe exactly the two disjoint prime sets of $S_1,S_2$, and for $u=1$ exclude multiples of the prime in the side variable. When $n$ is prime this exclusion is necessary. In the matrix count we enlarge the set to the boxes in Section 2 \emph{after} prescribing these conditions. Positivity allows us to ignore all other good-set restrictions for this upper bound.
+
+For either measure the main-term probability of these prescriptions is at most
+\begin{equation}\label{prob}
+    G(d)\,L^{-(2+e+u)(1-\eta)+o(1)}
+            \frac{2^{\omega(S_1)}}{S_1}
+                 \frac{e^{\omega(S_2)}\rho_b(S_2)}{S_2}.
+\end{equation}
+Indeed the complementary primes give the product of
+$1-(2+e\rho_b(p)+u)/p+O(1/p^2)$. Its bound follows by Mertens' estimate and the uniform prime sum in Paper 2 for $\rho_b$ since $b>0$. The selected primes alter the product by a relative $o(1)$ because all exceed $w$ and there are $O(L)$ of them. If $\rho_b(p)=0$ a selected $p$ for $S_2$ is impossible.
+
+To justify using these probabilities, apply upper inclusion-exclusion through even order $2\lfloor(\log L)^{3/2}\rfloor$ at the complementary primes. The total of their excluded probabilities is $O(\log L)$. The exponential-series tail is smaller than every inverse power of $L$, whereas the product is at least a fixed inverse power. The period main term for each intersection is its complete probability times $X$ for sides or $M_0$ for one matrix box. The modulus is bounded by
+\[
+    k d S_1 S_2\,y^{2(\log L)^{3/2}}
+                          \le X^{4/1000000}
+\]
+for large $X$. Thus the use of Lemma~\ref{box} is legitimate, summing its error over at most the fourth power of this modulus in residue matrices. Ordinary interval counts have error at most the modulus. The number of terms from $d,S_1,S_2$ and the squarefree products in inclusion-exclusion is at most $X^{3/1000000+o(1)}$, with weights $X^{o(1)}$ by the divisor bound. Even after summing all forms and dyadic boxes, total error is $O(X^{0.998})$. We may therefore use \eqref{prob} with an absolute constant factor in the upper bound for each main term.
+
+\paragraph{The small primes.}
+With $g=1$ for ordinary counting, both measures satisfy
+\[
+          \sum_{d:\ p\mid d\Rightarrow p\le w} G(d)
+                     \le\frac{g}{k}L^{O(\eta)+o(1)} .
+\]
+For detail, at $p^\nu\Vert k$ with $\nu\ge1$ sum over $a=v_p(d)$. Up to $a=\nu$ use \eqref{local} for the one required residue. For $a>\nu$ there are at most $\min(p^{a-\nu},4p^{a/2})$ residues modulo $p^a$ by the prime-power bound of Paper 2. Use the first estimate through $2\nu$, then the second, and \eqref{local}. The local sum is $\ll (\nu+1)^3 p^{v_p(g)-\nu}$. For $p\nmid k$ the term for $a=0$ is one. The $a=1$ term costs $O(p^{v_p(g)}/p)$ since there are at most two roots, and the terms $a\ge2$ together cost the same using $4p^{a/2}$. Thus the local sum is at most $p^{v_p(g)}(1+O(1/p))$. The same inequalities hold for plain sides by direct residue counts. Multiplication gives the result by the divisor bound at $k$ and Mertens' estimate through $w$. In the matrix case the factor $g$ cancels in summing $M_0 g$ over forms of a given content by Section 2. Summing all contents and $O(\log L)$ dyadic ranges gives at most $X L^{o(1)}$.
+
+\paragraph{The middle primes.}
+The harmonic estimate for the split part is
+\[
+ \sum_{\substack{l\le X\\ l\ {\rm squarefree}}}
+         \frac{2^{\omega(l)}\Delta(l)^s}{l}
+                 \le L^{2^{1+s}-s+o(1)}.
+\]
+Indeed for $v'=2^s$ the convolution estimate of Paper 2 gives
+$\sum^* (v')^{\omega(l)}\Delta(l)/l\le L^{2v'-1+o(1)}$
+using the mean bound of \href{https://arxiv.org/abs/2306.08615}{Koukoulopoulos and Tao, Theorem 1}. The star denotes the same range. Apply Hölder with powers $s,1-s$, using $(2v')^{\omega(l)}$ in the second sum. The base weights combine to $2^{\omega(l)}$, proving the display.
+
+For $S_2$ with multiplier $v''$ raised to $\omega(S_2)$, use the product of $1+e v''\rho_b(p)/p$ in $(w,y]$. This costs at most $L^{e v''+o(1)}$. Dropping disjointness is harmless in both sums. Combined with \eqref{prob}, the final bound is
+\[
+       \frac{Y}{k} L^{\theta+e(v''-1)+O(\eta+\gamma)+o(1)} .
+\]
+Here $e=1,v''=1$ gives the first bound in Lemma~\ref{mix}, $e=1,v''=2z$ gives \eqref{plain}, and $e=2,v''=z$ gives \eqref{weighted}. Take $\eta,\gamma$ arbitrarily small. This proves the lemma.
+
+\section{Paying for the negative shifts}
+Use the proof in Sections 2 and 3 of Paper 2 with $D=(\log(2X))^a$ and $a<a_*$. Its small-count and very-large-count arguments work unchanged. In the remaining dyadic groups
+\[
+                 L^{1-\eps}\le K\le L^{20},\qquad K\le k<2K ,
+\]
+the cases of many zero shifts, many ordinary negative shifts, or many positive shifts are also unchanged. In fact the two estimates with losses $D^3/K$ and $\sqrt{KD}\,D/K$ both save a fixed power of $L$ since $a<1/3$ and $\eps$ can be taken sufficiently small. We may work outside all discarded sets, of total size $o(Y)$.
+
+It remains to treat boards on which at least $k/4$ tiles have a split shift $-j^2$. For a witnessing tiling choose a dyadic range $J\le j<2J$ accounting for at least $k/L^{o(1)}$ such tiles. Here $1\le J\le\sqrt{2KD}$ and there are only $O(\log L)$ ranges. All relevant $j$ satisfy $j^2\equiv n^2\bmod k$. They occupy at most $L^{o(1)}$ classes modulo a common divisor of $k$ at least $\sqrt k$. Indeed at $p^\nu\Vert k$ a zero square leaves one class modulo $p^{\lceil\nu/2\rceil}$. If $2v_p(n)<\nu$, dividing out that square leaves at most four classes modulo $p^{\nu-v_p(n)}$ for $j$. Multiply the counts using the divisor bound.
+
+Consequently with $R=1+J/\sqrt K$ some $j$ has multiplicity
+\[
+            m_j\ge K/(R L^{o(1)}).
+\]
+Every dimension is between $X/L^B$ and $2X$ by the count and area bounds. Widths at any given area are distinct. Thus $m_j\le L^{o(1)}D_j$. Write $P$ for the number of tiles with positive shifts. Total area gives
+\[
+      m_j j^2\le kDP,\qquad
+       \frac{J^2}{R D L^{o(1)}}\le P
+              \le\sum_{\substack{1\le b\le kD\\ b\equiv-j^2\bmod k}} C_b .
+\]
+
+Fix $j,k$. On the progressions $n^2\equiv j^2\bmod k$ apply Lemma~\ref{mix} first with $D_j^s$ alone, then also with $P^r\le\sum C_b^r$. There are $O(D)$ possible $b$ and
+$\sum_{K\le k<2K}\rho_{-j^2}(k)/k\le L^{o(1)}$ by Paper 2. Summing over $k$ and $j$ in the group bounds the count divided by $Y$ by
+\begin{equation}\label{finish}
+     L^{\theta+o(1)}K^{-s} J R^s
+               \min\left(1,\frac{D^{1+r}L^\psi R^r}{J^{2r}}\right).
+\end{equation}
+Set $J_*=(D^{1+r} L^\psi)^{1/(2r)}$. For $J\le\sqrt K$ the last factors beginning with $J$ are $O(J_*)$ since $2r>1$. The exponent of $L$ in \eqref{finish} is then at most
+\[
+             \theta-s+s\eps+\frac{a(1+r)+\psi}{2r}+o(1),
+\]
+strictly negative for small enough $\eps$ by the choice of $a_*$. For $J>\sqrt K$ use the second term in the minimum. Relative to the bound using $J_*$ the additional factor is at most
+\[
+         O\!\left((\sqrt K/J_*)^{1-2r}
+                            D^{(1+s-r)/2}\right).
+\]
+Its exponent is below $-0.08$ for small enough $\eps$, since $a_*<0.187$ and $J_*\le L^{0.173}$ for large $X$. Both cases save a fixed power of $L$, enough to sum over all the dyadic groups. This proves Theorem~\ref{main}.
+
+\paragraph{Perspective.}
+The main loss is still the possibility that one below-mean area supplies almost all tiles and a comparatively small group of higher areas compensates it. The argument uses no geometric information about the arrangement of these groups after the initial rigidity bound. A useful next step would be a lower bound on how many tiles must differ from the most frequent area in a low-spread tiling on typical prime boards.
+\paragraph{Finite checks.}
+The accompanying \texttt{central.py} uses integer powers to certify
+$0.18654812781<a_*<0.18654812782$ and the two numerical inequalities after \eqref{finish}. It also enumerates 132 examples of distributions for binary forms and 5,609 pivot congruences. These examples test the formulas in Sections 2 and 3. They do not test the asymptotic estimates.
+\end{document}

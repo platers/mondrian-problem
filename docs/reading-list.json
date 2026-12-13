@@ -1,0 +1,212 @@
+[
+  {
+    "id": "2609.01998",
+    "title": "New Upper bounds on the Mondrian Art Problem",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2609.01998",
+    "reviewed": "Sections 1, 2, 4",
+    "evidence": "Theorem 2.2. Strip construction with eventual uniform exponent 5/6. End section raises better algorithms and shared faces.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2610.19193",
+    "title": "A Bounded-Defect Construction for the Mondrian Art Problem",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2610.19193",
+    "reviewed": "Full argument, equations (1)-(5), Theorem 1 and Conjecture 1",
+    "evidence": "Seven-tile Pell construction. Proposition 2 only treats the stated family. The conjecture text specifies seven even though the displayed symbol is unrestricted.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2007.09643",
+    "title": "Decompositions of a rectangle into non-congruent rectangles of equal area",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2007.09643",
+    "reviewed": "Sections 2 to 5, especially Tables 2, 4, 5 and 6 and propositions 4.1 and 4.2",
+    "evidence": "Seven and eight real layouts. Theorem 5.1 gives real examples at all larger counts.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "1505.05785",
+    "title": "Fixed-energy harmonic functions",
+    "version": "arXiv PDF",
+    "url": "https://arxiv.org/abs/1505.05785",
+    "reviewed": "Selected sections, Theorems 1 and 3",
+    "evidence": "Network method and algebraicity. The drafts give a direct stability proof.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "0805.4180",
+    "title": "Baxter permutations and plane bipolar orientations",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/0805.4180",
+    "reviewed": "Sections 1 to 3 and Theorem 2",
+    "evidence": "Count by Baxter permutations, exponential upper bound. The density proof uses the weaker elementary bound.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2306.08615",
+    "title": "An upper bound on the mean value of the Erdős-Hooley Delta function",
+    "version": "v4",
+    "url": "https://arxiv.org/abs/2306.08615",
+    "reviewed": "Theorem 1 and Corollary 7.2",
+    "evidence": "Unweighted first moment and squarefree harmonic estimate. Only the first moment is needed for the current version.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2512.05652",
+    "title": "On moments of the Erdős–Hooley Delta-function",
+    "version": "v2",
+    "url": "https://arxiv.org/abs/2512.05652",
+    "reviewed": "Theorem 1.1, hypotheses and (1.5), corollary 1.2",
+    "evidence": "Explored the three-halves moment for the first version of the gap argument. The final paired-shift proof needs only the unweighted first moment of Koukoulopoulos and Tao.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://tenenb.perso.math.cnrs.fr/PPP/Mondrian.pdf",
+    "title": "On solutions to the Mondrian Puzzle",
+    "version": "22 October 2026",
+    "url": "https://tenenb.perso.math.cnrs.fr/PPP/Mondrian.pdf",
+    "reviewed": "Sections 1–4, especially Theorems 1.2, 2.1, 3.1",
+    "evidence": "Upper natural density below one and concentration of divisors in the equal-area case. HAL page blocked. Author PDF directly retrieved and inspected.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://www.numdam.org/item/SB_1971-1972__14__1_0/",
+    "title": "Simultaneous approximations of algebraic numbers",
+    "version": "Bourbaki 1971–72",
+    "url": "https://www.numdam.org/item/SB_1971-1972__14__1_0/",
+    "reviewed": "Page 2, Schmidt theorem 1",
+    "evidence": "Simultaneous approximation lower bound.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://personal.science.psu.edu/rcv4/Bombieri.pdf",
+    "title": "Notes on Bombieri's theorem",
+    "version": "course notes",
+    "url": "https://personal.science.psu.edu/rcv4/Bombieri.pdf",
+    "reviewed": "Siegel-Walfisz theorem page 2",
+    "evidence": "Uniform character estimate for logarithmic moduli.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect",
+    "title": "Mondrian Art Problem Upper Bound for defect",
+    "version": "thread accessed 13 December 2026",
+    "url": "https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect",
+    "reviewed": "Question and relevant answers",
+    "evidence": "Pegg's exact conjecture. Empirical exponent 2/3 and expectation regarding strips.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://github.com/PhoenixSmaug/mondrian-heuristic",
+    "title": "An Heuristic Solver for the Mondrian Art Problem",
+    "version": "main, HEAD observed 7769a787de67fbca3de56ae885cfe27973261201",
+    "url": "https://github.com/PhoenixSmaug/mondrian-heuristic",
+    "reviewed": "README, values.txt, solutions.json, data/import/oeis_solutions.txt",
+    "evidence": "The strict-bound archive uses 1,857 coordinate records and 78 OEIS grids from this source. Every drawing is checked independently.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2311.02385",
+    "title": "There is no perfect Mondrian partition for squares of side lengths less than 1001",
+    "version": "arXiv PDF",
+    "url": "https://arxiv.org/abs/2311.02385",
+    "reviewed": "Introduction and abstract",
+    "evidence": "Computational zero-case exclusions. Not used for new proofs.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "https://mathworld.wolfram.com/MondrianArtProblem.html",
+    "title": "Mondrian Art Problem",
+    "version": "live reference",
+    "url": "https://mathworld.wolfram.com/MondrianArtProblem.html",
+    "reviewed": "Entry and reference list",
+    "evidence": "Background and primary paper discovery. The no-known-zero statement predates local witnesses.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "Mertens",
+    "title": "MIT 18.785, Number Theory I. Lecture 18",
+    "version": "Fall 2019",
+    "url": "https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf",
+    "reviewed": "Theorem 18.3, page 1",
+    "evidence": "The reciprocal-prime asymptotic gives the limiting density in the compatible-rows lemma. No shifted smooth-number conjecture is required.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "Pila",
+    "url": "https://www.numdam.org/article/AST_1995__228__183_0.pdf",
+    "version": "Astérisque 228 (1995)",
+    "title": "Density of integral and rational points on varieties",
+    "reviewed": "Theorem A",
+    "evidence": "Uniform bound for the number of integral points on a fixed-degree curve in affine four-space, used after constructing auxiliary curves.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "2505.07803",
+    "title": "Log-free bounds on exponential sums over primes",
+    "version": "v2",
+    "url": "https://arxiv.org/abs/2505.07803",
+    "reviewed": "Introduction, equation (1.1), page 2",
+    "evidence": "The classical estimate from Vaughan’s identity is sufficient for the prime counting result. The logarithm-free refinement is not needed.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "HoustonWeHaveABug/MondrianPuzzle",
+    "url": "https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/master/mondrian_achievements.txt",
+    "title": "Mondrian Puzzle, achievements",
+    "version": "SHA256 e8fe27ac1e3367f88fe89fd957d567bc7c1f3fdb347501fd253a47440a91f866",
+    "reviewed": "Entries for square sides 71 through 101, rotation flag on",
+    "evidence": "Converted and independently checked side 97 with 17 tiles and spread 21.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "Pegg-demo",
+    "url": "https://demonstrations.wolfram.com/MondrianArtProblem/",
+    "title": "Mondrian Art Problem",
+    "version": "Wolfram Demonstration 1.0.0",
+    "reviewed": "Selected standard records for 71, 76, 87, 93, 96, 97, 100, 112",
+    "evidence": "Compared some individual upper bounds. No data from the demonstration are used in the certificate.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "Matomaki2009",
+    "title": "The distribution of alpha p modulo one",
+    "version": "Cambridge 147 (2009) 267-283",
+    "url": "https://users.utu.fi/ksmato/wp-content/uploads/sites/1432/2025/04/alphapmod1.pdf",
+    "reviewed": "Theorem 1 on page 267",
+    "evidence": "Every irrational alpha has infinitely many primes with ||alpha p|| below p^(-1/3+epsilon). Applied in Paper 11.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "id": "PARI",
+    "title": "User manual of PARI/GP",
+    "version": "2.19.1",
+    "url": "https://pari.math.u-bordeaux.fr/download.html",
+    "reviewed": "primecert documentation in the downloaded 2.19.1 source",
+    "evidence": "Certificate field order for the two prime examples in Paper 11. Standalone checker supplied.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "title": "Krick, Pardo and Sombra, Sharp estimates for the arithmetic Nullstellensatz",
+    "url": "https://mate.dm.uba.ar/~krick/KrPaSo00.pdf#page=13",
+    "reviewed": "Section 1, degree bounds",
+    "evidence": "Projection and intersection bounds used in Paper 19.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "title": "The Stacks Project, Chevalley’s Theorem",
+    "url": "https://stacks.math.columbia.edu/tag/00FE",
+    "reviewed": "Theorem 10.29.10",
+    "evidence": "Constructibility of the image used in Paper 19.",
+    "accessed": "2026-12-13"
+  },
+  {
+    "title": "CMPUT 675, Gomory–Hu trees",
+    "url": "https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec6-Gomory-Hu.pdf",
+    "reviewed": "Definition 1 and cut tree property",
+    "evidence": "Minimum cuts on a common tree, used in Paper 20.",
+    "accessed": "2026-12-13"
+  }
+]

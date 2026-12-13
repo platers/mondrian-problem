@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.99in,top=.87in,bottom=.89in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-2.5em}How close to the square root?\\[2pt]\large Quantitative upper bounds for the Mondrian problem}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+Divide an $n$ by $n$ square into at least two axis-parallel rectangles with positive integer dimensions, all distinct up to rotation. Write $M(n)$ for the smallest area spread, $G(n)$ for the minimum using guillotine cuts. Each such cut spans a current rectangle. In one stage we allow any number of parallel cuts in each current region, with a common direction for the stage.
+\begin{theorem}
+For every sufficiently large $n$,
+\[
+      M(n)\le G(n)\le\sqrt n\,\exp\!\left(O\!\left(\sqrt{\log n\log\log n}\right)\right).
+\]
+For $n$ the square of a product of consecutive odd primes starting at three,
+\[
+                 G(n)\le\sqrt n\,\exp\!\left(O((\log\log n)^2)\right).
+\]
+In both constructions at most $2\log_2\log n+O(1)$ stages suffice.
+\end{theorem}
+The second estimate leaves a gap between $(\log n)^c$ and $(\log n)^{O(\log\log n)}$ in the multiplier, by Paper 10. Can one achieve $(\log n)^{O(1)}$ on some sequence? The results here make the $o(1)$ in the exponent of Paper 6 quantitative. We give a separate proof. Its new ingredients are counts with few possible labels at each height, a different size of prime at each depth, and one growing sum of random rows to close both integer totals. All bounds are asymptotic.
+
+\section{The cutting rule}
+Put $L=\log n$. Use one of the following numbers $F$ to measure allowed losses. Fixed powers of $F$ are harmless in the respective estimates.
+\[
+   E=\exp(20\sqrt{L\log L}),\qquad F=E\text{ in general},
+   \qquad F=\exp((\log L)^2)\text{ on the stated sequence}.
+\]
+A row of width $W$, height $H$, count $s$ is to be cut into $s$ tiles, initially with target mean $WH/s$. There are two steps. Only the widths will be rounded.
+
+\paragraph{Choose horizontal row counts.}
+Any large integer $d$ is a sum of integers between 2 and $\sqrt d\,L^2$ for $d\le n$, each an odd prime or a power of two and each used at most twice in this one sum. In fact take consecutive odd primes until the next one would leave less than two. The next prime is $O(\sqrt d\log(2d))$, since the primes up to this scale sum to more than $d$ with a sufficiently large constant, by the prime number theorem. If the remainder is odd take a 3 out of it. Write the remaining even number, possibly zero, in binary. This proves the claim uniformly for large $n$, increasing the lower threshold on $d$ if needed.
+
+\paragraph{Split a row vertically using primes.}
+At this depth we have available a product of distinct primes dividing $H$, each at most $P$, with product at least $s/(2L)$. We perform the step only if
+\[
+                         s>32 L^2 P^2.
+\]
+Multiply available primes until the product $Q$ first exceeds $s/(2LP)$, so $Q\le s/(2L)$. For each $p\mid Q$ choose $0\le a_p<p$ with $a_p Q/p\equiv s\pmod p$. Then $\sum a_p Q/p\equiv s\pmod Q$ and this sum is less than $s$ because $Q$ has at most $\log_2 n<2L$ prime factors. Add copies of $Q$ to reach $s$. We get a sum of integers $d$ with
+\begin{equation}\label{ratio}
+             d\mid Q,\qquad 1\le s/d\le 2LP^2=:R.
+\end{equation}
+In particular there are at most $R$ summands and $d$ is large. Discard all the primes of $Q$ from the supply on this path.
+
+For each summand give a panel integer width within one of $Wd/s$, preserving the sum by raising some floors. The mean changes by at most $H/d$. Use the horizontal rule to split $d$ into counts $s'$. Give each child a horizontal row of height $Hs'/d$, an integer. Its mean is precisely the panel mean. Available primes from the original row that were never discarded still divide the new height since their product divides $H/Q$.
+
+\paragraph{Accounting along a path.}
+Starting from initial counts at most $n$, at step $i$ we have
+\[
+        \log s_{i+1}\le\tfrac12\log s_i+2\log L,\qquad
+        H_{i+1}/s_{i+1}=(H_i/s_i)(s_i/d_i).
+\]
+We shall use at most $\log_2 L+O(1)$ steps, with $\prod R_i\le F^{O(1)}$, and stop at counts $2\le s\le F^{O(1)}$. The initial ratios $H_1/s_1$ are at most $\sqrt n F^{O(1)}$. Consequently each change of mean costs at most $\sqrt n F^{O(1)}$ and the total has the same bound. Every last height $H$ is at most $\sqrt n F^{O(1)}$. All widths are at least $n/F^{O(1)}$ by \eqref{ratio}, losing at worst one extra unit at each step. Thus the integer rounding always gives positive widths.
+
+\paragraph{Avoid equal shapes.}
+We will have at most $F^{O(1)}$ choices of initial row for each final height, even on the special sequence with many initial rows. Consider a path from such a row. Its final height satisfies
+\[
+                H=\frac{H_1}{\prod_i d_i}\prod_{i\ge2}s_i,
+\]
+where the denominator divides $H_1$ since the $d_i$ use disjoint prime sets in $H_1$. Thus every later count divides $H$. The number of primes and powers of two dividing $H\le n$ is $O(L)$. Knowing the count at one depth, the panel index has at most $R_i$ options and a specified child count occurs at most twice in it. Multiplying along a path, including the possible stopping depths, costs at most
+\[
+        \exp(O((\log L)^2))\prod R_i\le F^{O(1)}.
+\]
+Counting even all the tiles in each last row, there are at most $J=F^{O(1)}$ tiles at any height. This argument is why the restricted list of counts matters when the depth grows.
+
+Finish each last row with vertical cuts into $s$ tiles. Choose the internal cuts successively within $4J$ of their evenly spaced positions, avoiding previous widths at this height. At the last cut also avoid previous widths for the remaining tile and equality of the two new widths. At most $2J+1$ positions are forbidden. All spacings are $n/F^{O(1)}$, much larger than $J$ and than any last height. Thus rotated collisions are impossible and the area error relative to the row mean is $O(JH)$. Stopped branches may wait until the common final stage.
+
+\section{Squares of odd primorials}
+Let $Z$ be the product of successive odd primes from three, $n=Z^2$, and plan $Z$ tiles. Use the horizontal rule on $Z$ for initial counts $s_1$ and assign heights $Zs_1$. All initial means are $nZ$. Each initial count divides the final height since the panel divisors are drawn only from $Z$. There are at most $O(L)$ initial rows per final height by the same prime and power-of-two argument.
+
+All primes in $Z$ are at most $P=O(L)$ by the prime number theorem. Stop at $s_i\le L^{12}$ and otherwise apply the vertical and horizontal split with the following adjustment. For all $i$ reached,
+\[
+           s_i\le Z^{1/2^i} L^4,\qquad
+           \prod_{j\le i}s_j\le Z L^{4i}.
+\]
+For the supply, use the slightly smaller threshold $s_i/L^8$ in place of $s_i/(2L)$ when selecting $Q$. Thus $s_i/(L^8P)<Q_i\le s_i/L^8$ and $R_i=L^8P^2$. The previous choices consumed at most $\prod_{j<i}s_j/L^{8(i-1)}$, leaving at least $s_i/L^8$ as required. The same congruences work and all $d_i$ tend to infinity whenever this step is used. We reach the stopping rule in at most $\log_2 L+O(1)$ steps, giving the stated second bound by the accounting above.
+
+\section{The prime supply for arbitrary sides}
+Return to $F=E$. Put
+\[
+ m=\lceil E^{20}\rceil,\quad X=n/m,\quad N=\sqrt n,\quad
+        \Delta=E^{150}/N,\quad V=X\Delta .
+\]
+Use $m$ initial rows across the whole board. We will prove that for some integer $K\in[N,2N]$ there are $m$ pairs of positive integers $(Y,k)$, repetitions allowed, such that
+\begin{equation}\label{goals}
+ \sum Y=n,\quad \sum k=K,\quad
+ |Y/X-1|\le1/2,\quad |KY/n-k|\le\Delta/2.
+\end{equation}
+The heights $Y$ will also admit a specified list of prime factors. A row starts with $H_1=Y$ and $s_1=k$. Then $k\asymp N/E^{20}$, $Y/k\ll N$ and
+\[
+           |nY/k-n^2/K|\le\frac{n^2\Delta}{2Kk}\ll N E^{170}.
+\]
+There are only $m$ initial rows so their multiplicity is harmless.
+
+\paragraph{One block per depth.}
+Let $A_0=\log(4N/E^{20})$. For $i\ge1$ put
+\[
+       a_i=2^{1-i}A_0+4\log L,\qquad
+       P_i=E^{2^{(1-i)/2}}.
+\]
+Continue while $2^{1-i}A_0\ge\log E$. In block $i$ require
+\[
+                   r_i=\left\lceil a_i/\log P_i\right\rceil
+\]
+distinct prime divisors of $Y$ between $P_i$ and $2P_i$. These intervals are disjoint for large $n$ and their least endpoint grows faster than any power of $L$. At depth $i$ the count satisfies $\log s_i\le a_i$ by induction, so this block alone suffices to apply the cutting rule with $P=2P_i$. Stop a branch when below the threshold in that rule or after all blocks. Every stopped count is $E^{O(1)}$. Since
+\[
+             \sum_i\log P_i\le(2+\sqrt2)\log E,
+\]
+we have $\prod_i (8LP_i^2)\le E^{O(1)}$. The number of blocks is at most $\log_2 L+O(1)$. Thus \eqref{goals} with this prime supply implies the first bound of the theorem.
+
+\paragraph{How many heights are available?}
+Write $B$ for any product of one set of the prescribed primes, and put
+\[
+          w_y=\#\{B:B\mid y\},\quad
+          \alpha=\sum_B B^{-1},\quad r=\sum_i r_i .
+\]
+For large $n$ we have
+\begin{equation}\label{density}
+    B\le X E^{-16},\qquad
+    E^{-1/20}\le\alpha\le 1,\qquad
+    \max_{1\le y\le 2X}w_y\le E^{o(1)}.
+\end{equation}
+Indeed $r\le 2L/\log E$ since $\sum_i a_i/\log P_i\le (2+\sqrt2)A_0/\log E+o(L/\log E)$ and there are $O(\log L)$ ceilings. Hence
+\[
+        \log B\le 2 A_0+(2+\sqrt2)\log E+o(\log E)
+                      \le \log X-16\log E.
+\]
+Also $\log B\ge2A_0-O(\log E)$ by the geometric sum. For $B\mid y\le2X$ the cofactor is therefore $E^{O(1)}$. It contains $o(\log E)$ primes from the intervals even with multiplicity. Together with $r=o(\log E)$ this proves the bound on $w_y$ by counting subsets. In each block the prime reciprocal sum is between $c/\log P_i$ and $C/\log P_i$ for absolute positive constants, by the prime number theorem. Removing up to $r$ primes still leaves at least $c/(2\log P_i)$. Counting ordered choices then dividing by $r_i!$ gives $1\ge\alpha\ge L^{-3r}\ge E^{-1/20}$.
+
+One further observation will prevent concentration in sublattices. Uniformly for $q\le E$, the proportion by weight $1/B$ of products $B$ sharing any prime with $q$ is $o(1)$. In a block a given prime $p$ is selected with weighted probability $O(r_i\log P_i/p)$, by replacing it with each unchosen prime and counting the at most $r_i$ reverse choices. The least possible $p$ dominates every power of $L$, whereas $q$ has at most $O(\log E)$ prime divisors.
+
+\section{A choice of the total count}
+Let $f$ be a nonnegative even smooth function supported on $[-1/2,1/2]$, positive in the interior and of integral one. Write $\ee(t)=\exp(2\pi i t)$. For an integer $K\in[N,2N]$ use the linear coordinate change
+\[
+           T(y,k)=\left(y/X,\ (Ky/n-k)/\Delta\right),
+       \qquad (u,v)=T(y,k)-(1,0).
+\]
+Put mass $w_y f(u)f(v)$ at each integer pair $(y,k)$, taking $w_y=0$ outside $1\le y\le2X$. We show that some $K$ has both of the following properties.
+\begin{enumerate}
+\item The total mass is $\alpha V(1+O(E^{-14}))$. After normalization the joint moments of $u,v$ through degree two differ by $O(E^{-14})$ from those of the density $f(u)f(v)$.
+\item For every $1\le q\le E$ and every nontrivial character $\ee((a y+b k)/q)$ the normalized average is $o(1)$ uniformly.
+\end{enumerate}
+
+Use $f_1(t),f_2(t)$ each of the form $t^j f(t)$, $0\le j\le2$. For $0\le a,b<q$, apply Fourier expansion in $k$ to the mass sum with these factors and character, divided by $V$. With $\widehat f_2(\xi)=\int f_2(v)\ee(-v\xi)\,dv$ the result is
+\begin{equation}\label{expansion}
+      \frac1X\sum_{j\in\Z}\widehat f_2(\Delta(j+b/q))
+                S((qj+b)K+an),\qquad
+ S(t)=\sum_y w_y f_1(y/X-1)\ee(ty/(qn)).
+\end{equation}
+If $qj+b=0$ and $a=0$, summing on multiples of each $B$ gives the main term
+\[
+          \alpha\!\int f_1\int f_2+O(\alpha E^{-16}).
+\]
+The total error uses $O(1)$ per product and $\#\{B\}\le\alpha X E^{-16}$. For $a\ne0$ and $qj+b=0$ the coprime products instead cost $O(q)$ each by summing a geometric progression and partial summation. All other products have total weight $o(\alpha)$ by the observation after \eqref{density}. Thus the contribution in this case is $o(\alpha)$.
+
+\paragraph{The nonzero frequencies.}
+Parseval gives $\sum_{t\bmod qn}|S(t)|^2\le qn X E^{o(1)}$ since $2X<n$. For $J\ge1$ the average over $K$ of the absolute sum of the terms with $|j|\le J$, $qj+b\ne0$, taking absolute values term by term and omitting the Fourier factors, is at most
+\begin{equation}\label{dyad}
+      O\!\left(E^{o(1)}(1+\log(4qJN))^2
+                   q\sqrt{\frac{J(n+JN)}{NX}}\right).
+\end{equation}
+To verify this, group the integer products $t=(qj+b)K$ before reducing modulo $qn$. Each nonzero product occurs at most $\tau(|t|)$ times. In $|t|\le4qJN$ the sum of squared multiplicities is $O(qJN(1+\log(4qJN))^3)$. Indeed $\tau^2$ is bounded by the ordered four-factor divisor function by comparing prime powers, and summing three of the factors by the harmonic bound gives the estimate. Each residue is repeated $O(1+JN/n)$ times in the whole integer interval. Cauchy--Schwarz and the preceding Parseval estimate, with the divisor $NX$ from averaging and \eqref{expansion}, give \eqref{dyad}.
+
+Start with $J=\lceil1/\Delta\rceil$ and then use dyadic blocks up to infinity. Decay $\widehat f_2(t)\ll(1+|t|)^{-4}$ makes the first bound dominate the sum up to an absolute factor. At this $J$ the square root in \eqref{dyad} is $O(E^{-65})$. Even after summing over all $O(E^3)$ character tests and moments, the average error is $O(E^{-59})$. Choose one $K$ with total error at most this much. The claimed two properties follow.
+
+\section{Closing the two sums in one step}
+Normalize the masses to a probability distribution. Let
+\[
+        \phi(t)=\E\,\ee(t\cdot(u,v)),\qquad
+          \Lambda=T\Z^2,\qquad \Lambda^*=T^{-\mathsf t}\Z^2 .
+\]
+The lattice $\Lambda$ has covolume $1/V$, its dual has covolume $V$, and $|\phi|$ is periodic modulo the dual. Write $\mathcal F$ for its centered Voronoi cell. We have
+\begin{equation}\label{parseval}
+             \int_{\mathcal F}|\phi(t)|^2\,dt
+              = V\sum_{y,k}\Pr(y,k)^2\le E^{1/10}
+\end{equation}
+for large $n$, by the maximum mass bound in \eqref{density}. The first two moments in Section 4 and bounded support give $|\phi(t)|\le 1-c|t|^2$ for $|t|\le r_0$ with fixed $c,r_0>0$. Indeed expand the squared modulus using two independent copies and the positive definite limiting covariance. In particular the dual has no nonzero vector of length at most $r_0$.
+
+\paragraph{Away from the origin.}
+For large $n$ we claim
+\[
+                 |\phi(t)|\le1-E^{-1}
+             \qquad(t\in\mathcal F,\ |t|\ge r_0/3).
+\]
+Otherwise, for every $1\le j\le E^{1/4}$ the mean squared distance of the phases at $t$ from their mean direction is at most $2/E$, so $|\phi(jt)|\ge1-j\sqrt{2/E}$. By the absolute Lipschitz bound from bounded support, disks of a fixed sufficiently small radius $\rho<\min(r_0/20,1/1000)$ around these multiples have $|\phi|>1/2$. They embed individually in the torus. By \eqref{parseval} two overlap there, giving
+\[
+                qt=T^{-\mathsf t}(a,b)+w,\qquad
+              1\le q\le E^{1/4},\quad |w|\le 2\rho,
+\]
+for integers $a,b$. If $q$ divides both then $t$ is within $2\rho$ of a dual vector, contrary to the choice of $t$. Otherwise up to a constant phase, $\phi(t)$ is the expectation of the nontrivial character from Section 4 multiplied by $\ee((w/q)\cdot(u,v))$. This factor differs from one by at most $4\pi\rho$, a contradiction.
+
+\paragraph{At the origin.}
+For $m$ independent samples, the target is $T(n,K)=m(1,0)\in\Lambda$. Orthogonality gives
+\[
+       V\Pr\left(\sum (y,k)=(n,K)\right)
+                              =\int_{\mathcal F}\phi(t)^m\,dt .
+\]
+Outside the disk of radius $r_0/3$ the absolute contribution is at most $E^{1/10}(1-E^{-1})^{m-2}=o(1/m)$. Inside put $t=z/\sqrt m$. The mean of $(u,v)$ is $O(E^{-14})=o(1/\sqrt m)$ and the covariance tends to the positive definite matrix $\Sigma$ of $f(u)f(v)$. Taylor expansion gives pointwise convergence of $\phi(z/\sqrt m)^m$ to $\exp(-2\pi^2 z^{\mathsf t}\Sigma z)$. The integrable majorant $\exp(-c|z|^2)$ follows from the bound near zero. The disk is contained in $\mathcal F$, so its integral is asymptotic to a positive constant divided by $m$.
+
+The target has positive probability. These samples give exactly \eqref{goals} with the required divisibility of every row height. Sections 1 and 3 now prove the uniform estimate.
+
+\section*{Checking the cutting rule on a finite square}
+Take $Z=3\cdot5\cdot7\cdot11\cdot13\cdot17=255{,}255$. Start with the horizontal rule of Section 1. It gives 297 rows on the board of side $65{,}155{,}115{,}025$. To exercise several depths at this scale, use smaller cutoffs than in the asymptotic proof. For a starting count above 442 take $Q=13\cdot17$. At the next step, or in a starting row with count at most 442, take $Q=3\cdot5$ if the count exceeds 30. Finish any remaining row by vertical cuts. The totals by path length are
+\[
+\begin{array}{c|rrr}
+\text{Vertical panel splits before finishing}&0&1&2\\ \hline
+\text{Tiles}&150&196{,}013&59{,}092 .
+\end{array}
+\]
+The accompanying \texttt{primorial.py} checks the integer dimensions at every split, the total area, and distinctness of all unordered pairs of dimensions. This last check handles rotations even though some widths in this example are smaller than their heights. It finds at most 232 tiles of any one height. The spread is $27{,}772{,}006{,}185$. This tests the mechanics of cutting and stopping early. The asymptotic bounds and the existence of suitable rows for arbitrary sides rely on the proofs above.
+\end{document}

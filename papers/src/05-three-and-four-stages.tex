@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.4em}Three and four stages of Mondrian cuts\\[2pt]\large The exponents $10/13$ and $2/3$}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+First make vertical strips. Divide each strip into horizontal bands, then each band into tiles by vertical cuts. We prove a matching upper and lower bound on the smallest possible spread of the areas of the tiles. The key parameter is the fraction of a strip's tiles that lie in one of its bands. Reduced fractions make the construction possible, while the count of fractions limits the capacity of any such drawing. We give a four-stage example on an infinite sequence. These are proposed proofs for review.
+\end{abstract}
+
+No two tiles may be congruent, even after rotation. The board is an $n$ by $n$ square, all coordinates are integers, and at least two tiles are required. Any stage can leave a region uncut. A common rotation of the entire construction is allowed.
+\begin{theorem}
+The minimum spread in this three-stage model is $\Theta(n^{10/13})$.
+\end{theorem}
+Two stages give exponent $5/6$, as proved in the companion notes on strip tilings. With arbitrarily many stages, the exponent is $1/2$ by the companion paper on thin rectangles. These geometric restrictions matter. No corresponding power lower bound for the unrestricted problem is assumed.
+
+\section{An explicit construction}
+Put $t=n^{1/13}$. The following scales describe the design, up to constant factors.
+\[
+\begin{array}{l|cc|r}
+ &\text{width}&\text{height}&\text{tiles per region}\\ \hline
+ \text{square}&t^{13}&t^{13}&t^{10}\\
+ \text{strip}&t^8&t^{13}&t^5\\
+ \text{band}&t^8&t^9&t\\
+ \text{tile}&t^7&t^9&1
+\end{array}
+\]
+For each strip we choose its number of tiles $s$. In that strip a band of $r$ tiles has ideal height $nr/s$. We want all heights to be different, including those in different strips.
+
+\paragraph{Choose the counts.}
+Use every odd integer $s$ in $[t^5/20,t^5/10]$ for which at least $60\%$ of the integers $r\in[t,2t]$ are coprime to $s$. There are $\asymp t^5$ such $s$. Indeed the proportion of bad pairs among all odd $s$ and all $r$ in the indicated intervals is at most
+\[
+ \sum_{\substack{3\le d\le2t\\d\text{ odd}}}
+       (1/d+O(t^{-5}))(1/d+O(t^{-1}))
+ \le \pi^2/8-1+o(1)<1/4 .
+\]
+So a positive proportion of the $s$ pass. For each of them let $R_s$ consist of its good integers $r$ and $B_s=\sum_{r\in R_s} r$. There are two consecutive integers $a,a+1$ in $R_s$.
+
+Write $s$ as a sum of members of $R_s$ with each multiplicity at most $t^3$. To do so take $\lfloor(s-5t^2)/B_s\rfloor$ complete copies of $R_s$. The remainder $b$ lies between $5t^2$ and $5t^2+B_s$, so $b=O(t^2)$ and $b\ge a^2$. Write it using $a$ and $a+1$ by starting with $\lfloor b/a\rfloor$ copies of $a$ and adding one to $b\bmod a$ of them. The complete sets contribute at most $t^3/4$ copies of any value for large $t$, and the remainder adds $O(t)$. Each summand now describes one band.
+
+\paragraph{Choose integer dimensions.}
+Put $k=\sum_s s\asymp t^{10}$. Round the ideal strip widths $ns/k$ to integers $W_s$ with errors at most one, preserving total $n$. This is done by taking floors and raising enough of them by one. Apply the same procedure within each strip to the ideal band heights $nr/s$, with the following extra condition. For any repeated $r$, first round the total height of its group within one of its ideal sum, preserving the strip total across groups. Then split that integer among the copies using consecutive distinct heights, raising a suffix by one if necessary. For $m$ copies with total $L$, start at $\lfloor L/m-(m-1)/2\rfloor$ and raise the largest values by one to meet the sum. Each height differs from $nr/s$ by at most $t^3+2$.
+
+Different reduced fractions $r/s$ yield ideal heights separated by at least $n/(t^5/10)^2=100t^3$. Thus \emph{all} heights are distinct across bands. Within each band use the same consecutive-integer rule to choose $r$ distinct widths summing to $W_s$. All dimensions are positive for large $t$. The heights $\asymp t^9$ exceed every tile width $\asymp t^7$, so rotations pose no problem. Finally each tile has
+\[
+   w=\frac{ns}{kr}+O(t),\qquad h=\frac{nr}s+O(t^3),\qquad
+   wh=\frac{n^2}k+O(t^{10}).
+\]
+This gives the upper bound.
+
+\section{Three constraints on the same bands}
+Let $D$ be the actual spread, $A$ the minimum tile area, and $k$ the tile count. We may suppose $D\le n^{10/13}$ throughout. Some pair shares a whole side of both tiles, by taking the last cut. Hence $D\ge1$. Each area has at most $n^{o(1)}$ possible shapes by the elementary divisor bound. Thus
+\[
+ k\le (D+1)n^{o(1)},\qquad A\ge n^2/k-D\gg n^{2-o(1)}/D,\qquad A\gg D.
+\]
+In particular all areas are between $A$ and $2A$ for large $n$. For a strip of width $W$ containing $s$ tiles, a band of height $H$ containing $r$ tiles satisfies
+\begin{equation}\label{basic}
+           sA\le nW\le s(A+D),\qquad rA\le HW\le r(A+D).
+\end{equation}
+
+\paragraph{Set aside bands with one tile.}
+Such a band has height at most $2A/W$. At any one width $W$ all singleton heights across the entire board are distinct, so there are at most $1+D/W$ of them. For $W>D$ a strip containing a singleton has exactly one such band. If the strip has any other band, that band has height at most $D$ and average tile width at most $W/2$. Thus $A\le DW/2$ and the singleton occupies at most $D/n$ of the strip. If the singleton fills the strip, there is at most one such strip on the board because $D<n$ and its shape must be unique. It covers at most $1/2+o(1)$ of the board since $k\ge2$.
+
+For $W\le D$ the singleton fraction in a strip is at most $4AD/(nW^2)$. Let $U=n^{1/50}\sqrt{AD/n}$. Widths $W>U$ in this range give a negligible fraction. For $W\le\min(U,D)$ we have $s\le nU/A$, and each $s$ allows at most $1+sD/n$ integer widths by \eqref{basic}. To count singleton tiles with one such width use $W\ge sA/n$ and $1+D/W\le 2Dn/(sA)$. The total area fraction of all these tiles is therefore
+\[
+ \ll\frac Dn \sum_{s\le nU/A}\left(\frac1s+\frac Dn\right)
+ \ll \frac{D\log n}n+\frac{D^2 U}{n A}
+ \ll o(1)+\frac{n^{1/50+o(1)}D^3}{n^{5/2}}=o(1).
+\]
+Consequently bands with $r\ge2$ cover at least $1/2-o(1)$ of the square.
+
+\paragraph{Sort by mean tile width.}
+Group the remaining bands by a dyadic scale $u\le W/r<2u$. Let $F_u$ be their area as a fraction of the board. We will use three estimates. Since the $r$ tile widths in one band are distinct, $r\le 1+D/H$, hence $rH\le 2D$ and $H\le D$. Also $H\asymp A/u$.
+
+First, count possible shapes by height $H$. There are $O(A/u)$ heights in this range and at most $1+D/H\ll Du/A$ tiles on the entire board at each height. Thus
+\begin{equation}\label{shapes}
+                          F_u\ll AD/n^2 .
+\end{equation}
+
+Second, count bands in a fixed strip. For each $r$ there are at most $1+rD/W$ possible heights. At any such height at most $2D/(Hr)$ bands of this count fit, since all their widths must be different. Summing their heights over $W/(2u)<r\le W/u$ gives $O(D+D^2/u)$ by the bounded harmonic sum on this interval. Summing over strips gives
+\begin{equation}\label{height}
+                     F_u\ll D/n+D^2/(nu).
+\end{equation}
+All scales $u>D$ therefore have combined fraction $o(1)$.
+
+Third, count fractions. Since $rH\le 2D$, we have
+\[
+ r\ll Du/A,\qquad W\ll D u^2/A,\qquad s\ll nD u^2/A^2 .
+\]
+For any fixed pair $r,s$, divide the two inequalities in \eqref{basic}. Uniformly across different strips,
+\[
+           H=\frac{nr}{s}\left(1+O(D/A)\right)
+             =\frac{nr}s+O(D/u).
+\]
+When $u\le D$ this allows $O(D/u)$ heights per pair. Each height permits $O(Du/A)$ tiles on the entire board. Multiplying the four bounds for counts $r,s$, heights and tiles, and converting to area, gives
+\begin{equation}\label{frac}
+                       F_u\ll D^4 u^3/(n A^3).
+\end{equation}
+
+\paragraph{Balance the estimates.}
+Write $\lambda=un/D^2$ and $Y=D^{13}/n^{10}$. The fourth root of the product of three copies of \eqref{shapes} and one of \eqref{frac} eliminates $A$. Combine with \eqref{height} for $u\le D$ to obtain
+\[
+              F_u\ll\min\{\lambda^{-1},(Y\lambda^3)^{1/4}\}.
+\]
+The sum over dyadic $\lambda$, split at $Y^{-1/7}$, is $O(Y^{1/7})$ by two geometric series. Since these bands cover a fixed positive fraction, $Y\gg1$. This proves the lower bound without losing a logarithm.
+\section{What a fourth stage buys on a subsequence}
+The exponents for two and three do not continue to decrease in small steps on every subsequence. With four stages one can already attain the following bound.
+\begin{theorem}
+For infinitely many $n$ there is a four-stage tiling of spread $O(n^{2/3}(\log n)^{2/3})$.
+\end{theorem}
+\begin{proof}
+Take $Z=2^m$ large. Use every prime $s\in[Z/4,Z/2)$ and put $n=Z\sum_s s$. Thus $n\asymp Z^3/\log Z$ by the prime number theorem. Our target area is $nZ$.
+
+First make a horizontal row of height $sZ$ for each prime $s$. In that row write $s$ as the sum of its binary place values $b=2^j$ with $j\ge2$, together with one final $b=1$ or $3$ for the low two bits. Cut the row into panels of integer widths $W_b$ within four of $nb/s$, preserving total width $n$. Require that none of the $W_b$ be divisible by four. Indeed there are at least two panels. Assign nonzero residues summing to zero modulo four by using pairs $(1,3)$ and if necessary one triple $(1,1,2)$. Round down in these residues, then restore the total by raising some widths by four.
+
+For $b=1,3$ use a single band with count $r=b$. For $b=2^j\ge4$ express $b$ as a sum of distinct odd counts $r=O(\sqrt b)$. Indeed take the largest even $h\le\sqrt b$. The first $h$ positive odd integers sum to $h^2$. Increase the last one by $b-h^2$, even and less than $4h+4$. For each summand make a band of height
+\[
+                         H=Zsr/b .
+\]
+This is a multiple of four because $4b\mid Z$ for the binary places, and $r=b$ for the low bits. The heights in a panel sum to $sZ$.
+
+Finally split that band into $r$ distinct widths summing to $W_b$ by the consecutive-integer rule applied in a single nonzero residue modulo four. This is possible since $r$ is odd. Choose $d\in\{1,2,3\}$ with $rd\equiv W_b\pmod4$ and use widths $4u+d$ where the $u$ sum to $(W_b-rd)/4$. Their target size $nb/(sr)$ is $\gg (n/Z)\sqrt b$, much larger than $r$. Each area differs from $nZ$ by at most
+\[
+                      O(rH)=O(Zs r^2/b)=O(Z^2).
+\]
+
+All band heights are different. Indeed the reduced denominator of $H/Z$ identifies $j$ for the binary places, while the low bits give denominator one. Equality at a binary place would require $sr=s'r'$ and $r,r'=O(\sqrt Z)$, so the large prime factors force $s=s'$ and then $r=r'$. Within a band the widths differ. Rotation is impossible because all heights are divisible by four and no width is. The bound follows from $Z^2\asymp n^{2/3}(\log n)^{2/3}$.
+\end{proof}
+
+The companion note \emph{A square-root exponent for the Mondrian problem} gives a matching lower exponent for four and five stages, a different four-stage construction on odd sides, and the full hierarchy for any fixed number of stages.
+\end{document}

@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,top=.91in,bottom=.93in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.5em}A low score forces long walls\\[2pt]\large Varying prime factors in the original Mondrian problem}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+In an integer Mondrian tiling the rectangles covering an $n$ by $n$ square are axis-parallel, have positive integer sides and are all different up to rotation. There are $k\ge2$ tiles. The spread $D$ is the difference between the greatest and least tile areas. A seam is a straight interior wall, continued through T-junctions and stopped at crossings and endpoints. Its size counts the tile sides along it, on both sides together. It need not be a cut across the board.
+\begin{theorem}\label{main}
+Let $0<a<1$ and $\epsilon>0$ be fixed. There is a constant $c>0$ such that, on almost every prime side $n$, every tiling with $D\le (\log n)^a$ has the following properties.
+\begin{enumerate}
+\item At least $k/(\log n)^\epsilon$ interior seams have size at least $(\log n)^c$.
+\item At least $k/(\log n)^\epsilon$ seams have size three, all three adjacent tiles of equal area, and the three lengths proportional to one and the same triple $(x,y,x+y)$ of integers. We can take $x+y\le (\log n)^{200}$.
+\end{enumerate}
+Here almost every prime means that the exceptional primes in $[X,2X)$ number $o(X/\log X)$. In these conclusions $k\ge(\log n)^{1-o(1)}$ outside the same type of exceptional set.
+\end{theorem}
+Thus for layouts with an arbitrary fixed bound on seam sizes, the spread on almost all prime sides exceeds $(\log n)^{1-\delta}$ for every fixed $\delta>0$. The same holds if the maximum size is $(\log n)^{o(1)}$. A repeated primitive triple means a common ratio of lengths. Its scale can change at each occurrence. It also gives a lower bound for layouts in which all primitive three-term ratios are different. Neither restriction is assumed for the theorem.
+
+The proof first shows that almost all tiles must lie in a small collection of area classes. We vary some prime factors of the areas while preserving the equations for short seams. The resulting widths and heights would require many independent directions of variation. The seam equations limit their number. This argument uses neither a cut tree nor an aspect bound.
+
+\section{How many areas must be retained?}
+Throughout put $L=\log X$ and $n\in[X,2X)$. We allow $D\le(\log(2X))^a$. For any tile of area $A$ put $b=kA-n^2$. Different areas give different shifts. Every $|b|\le kD$ and $n^2+b=kA$. We first need the following consequence of Paper 2, \emph{Zero or growing}.
+\begin{lemma}\label{retain}
+Except on $o(X/L)$ prime sides, every such tiling satisfies $L^{1-\delta}\le k\le L^{20}$ for every fixed sufficiently small $\delta>0$, with the exceptional set allowed to depend on $\delta$. For some $\delta_0>0$ depending only on $a$, one can retain a set of at most
+\begin{equation}\label{ncol}
+           R=\exp\!\left(C_a\frac{\log L}{\log\log L}\right)=L^{o(1)}
+\end{equation}
+different areas, losing at most $k/L^{\delta_0}$ tiles. All their shifts are nonzero.
+\end{lemma}
+\begin{proof}
+For the count bounds use the fixed-network estimate and the very-many-tiles estimate of Sections 2 and 3 of Paper 2. To spell out the dependence on $a$, each network occurs at $O(k^{3/2}D)$ sides, and for $k<L^{1-\delta}$ there are at most $(2k+2)^{2k+2}$ networks at count $k$. For $K\le k<2K$ above $L^{20}$, the bound from a most frequent nonzero shift is $X D^{5/2}K^{-1/2} L^{4+o(1)}$, summable with total $o(X/L)$. The elementary divisor bound gives $k\le (D+1)X^{o(1)}=X^{o(1)}$ in all cases. Since $n$ is prime, $k\nmid n^2$. Thus the spread is positive and no shift vanishes.
+
+Retain all split shifts $b=-j^2$. Here $j\le\sqrt{kD}< k$ for small $\delta$, and $j^2\equiv n^2\bmod k$. These are unit roots, so there are at most $2^{\omega(k)+1}$ choices, within \eqref{ncol} by the elementary bound on the number of distinct prime factors.
+
+For every other shift $b$ put $D_b=\Delta(n^2+b)$, with $\Delta(m)$ the largest number of divisors in any interval $(t,et]$. Each such shift has multiplicity $O(D_b\log L)$ since widths are distinct and lie between $X/L^{22}$ and $2X$. We use the following extension of the sieve in the appendix of Paper 2. For any fixed integer $j\ge1$ and distinct nonzero nonsplit $b_1,\ldots,b_j$ of absolute value at most $L^{25}$, outside a common discarded set of $o(X/L)$ sides,
+\begin{equation}\label{moment}
+     \sum_{\substack{n\equiv v\bmod k\\ n\ {\rm prime}}}
+                  D_{b_1}\cdots D_{b_j}
+                \le (X/(kL))L^{o(1)}
+\end{equation}
+uniformly in $k\le L^{20}$ and $v$. Sums over sides are on $[X,2X)$.
+
+Here are the changes to that proof for $j$ factors. In its progression lemma replace the cutoff $X^{1/10}$ for each small-prime part by $X^{1/(10j)}$, with the same exponential-series and Rankin estimates. Choose its failure exponent larger than $100(j+1)$ so the exceptional sets can be united. The combined divisors still have product at most $X^{1/10}$. Above $w=\exp(L^\eta)$, all $j$ root sets are disjoint and avoid zero. Replace $5/p$ in the sieve tail by $(2j+1)/p$. The sieve exponent is now $-(1+j)(1-\eta)$ and the $j$ separate harmonic sums each cost $L^{1+o(1)}$ by the ordinary-shift estimate there. Below $w$, at primes off the shifts, their differences and $2k$, at most one exponent can be positive, giving $1+O_j(1/p)$ per prime. At the exceptional primes group exponent tuples by maximum $h$. There are $O_j((1+h)^{j-1})$ of them, with probability at most $2/p$ at $h=1$ off $k$, and at most $\min(1,4p^{v_p(k)-h/2})$ otherwise. This costs $L^{O_j(\eta)+o(1)}$ altogether, since the local bound at $p^\nu\Vert k$ is $O_j((1+\nu)^j)$. Sending the losses for the smallest and largest primes to zero gives \eqref{moment}. Only an arbitrarily small fixed exponent loss is needed here.
+
+Retain the $j-1$ most frequent nonsplit shifts as well, or all if fewer occur. If at least $k/L^{\delta_0}$ tiles remain outside the retained set, the sum over ordered lists of $j$ distinct nonsplit shifts of the product of their multiplicities is at least $(k/L^{\delta_0})^j$. Indeed at every choice of the next shift at least this many tiles are still available. For each fixed $k,v$ there are $O(D+1)$ possible shifts in the residue $-v^2\bmod k$. Summing \eqref{moment} over lists, residue classes and the counts $K\le k<2K$ bounds the number of such boards by
+\[
+        (X/L)L^{o(1)} K\left(\frac{L^{a+\delta_0}}{K}\right)^j .
+\]
+Take $\delta,\delta_0<(1-a)/4$ and $j$ large enough in terms of $a$. This saves a fixed power of $L$ even at $K\asymp L^{1-\delta}$. Summing over dyadic ranges proves the lemma.
+\end{proof}
+
+\section{The seam equations and a rank bound}
+Assign formal complex widths to the tiles. Each horizontal seam gives a homogeneous linear equation saying that the widths on the two sides sum to the same value. Impose the analogous equations on formal heights at vertical seams. Let $U,V$ be the respective spaces of solutions. On them the pairing
+\begin{equation}\label{pair}
+                       (w,h)\longmapsto \sum_i w_i h_i
+\end{equation}
+has rank at most one.
+
+Indeed take a generic horizontal line through the tiling, summing the formal widths from the left. When the line passes the height of a horizontal seam the row it traverses changes, but all partial sums at surviving vertical edges are unchanged by the equation on the seam. If several seams lie at this height, apply this argument on each interval separately. Thus the widths are differences of formal horizontal coordinates on the vertical walls and the total width is constant. Summing these differences against the heights cancels at all interior walls, leaving total width times the sum of the heights on the right edge. The argument also works when a crossing ends two seams on one line.
+
+Deleting $d$ seam equations increases the rank by at most $d$ since each adds at most one dimension to one space. We can omit $q$ tiles entirely by deleting all seams incident to them, at most $4q$, and setting their coordinates in the two tile vectors to zero. In particular if we use only the retained tiles and ignore $d$ other seams, the rank on any resulting spaces is at most
+\begin{equation}\label{budget}
+                            1+4q+d .
+\end{equation}
+
+\paragraph{How we will vary the dimensions.}
+In a retained area separate its prime factors into small, middle and large. Prime factors in the middle occur once and are distinct across areas. Regard them as variables. The small factors keep their integer values. The large factors will become additional complex variables that we can adjust. A dimension now has the form
+\[
+                       a\,P^e Z^f ,
+\]
+with $a$ an integer, $P$ the vector of middle primes and $Z$ that of large primes, using one coordinate per large prime copy. The exponents are zero or one. For each tile the height uses the complementary copies in its area. Products of widths and heights in one area class are therefore identical as polynomials. In addition to the seam equations we impose the equations keeping the \emph{differences} of these area polynomials at their actual integer values, and one equation making all $Z$ nonzero by adjoining an inverse of their product.
+
+\section{Varying the middle factors}
+The following lemma also applies to a selected set of dimensions without seam equations. We give the details to ensure that the exceptional set of sides is independent of the tiling.
+\begin{lemma}\label{vary}
+Fix $\sigma>0$ arbitrarily small. For some fixed $\eta>0$ and any fixed $0<\beta<\eta/2$, the following statements hold outside $o(X/L)$ sides. Use any $k\le L^{20}$ and at most $R$ distinct nonzero shifts $b$ of magnitude at most $L^{25}$ such that $A_b=(n^2+b)/k$ is integral. Split the primes at
+\[
+ w=\exp(L^\eta),\qquad
+ y=X^{1/F},\qquad F=\exp\!\left(\frac{\log L}{\sqrt{\log\log L}}\right).
+\]
+Each area has at most $L^\sigma$ divisors of its part supported up to $w$. Its middle primes in $(w,y]$ occur only once, and its number of large prime copies above $y$ is $o(\log L)$. Consider any collection of true equations between sums of dimensions of the form just described, with at most $L^\beta$ terms per equation. Include the area differences and nonvanishing condition of Section 2. The system, with variables $P,Z$ in place of their actual values, has complex solutions above a Zariski dense set of values of $P$. In fact the set of attainable $P$ contains a nonempty Zariski open set.
+\end{lemma}
+
+\begin{proof}
+First we record the elementary factor estimates. They hold at once for all $0<|b|\le L^{25}$, with failure probability $o(L^{-1})$ for uniform $n$ in the interval. Write $\rho_b(d)$ for the number of solutions of $x^2+b=0\bmod d$. For $d\le X$ the probability of divisibility by $d$ is at most $2\rho_b(d)/d$. We use $\rho_b(p)\le2$, $\rho_b(p^a)\le4p^{a/2}$ for $a\ge2$, as in Paper 2.
+
+\paragraph{Number of prime factors.}
+The number of copies over $w$ is at most $C\log L$ and the number over $y$ is at most $C\log L/\log\log\log L$, for a sufficiently large fixed $C$. Here and below the estimates apply for all sufficiently large $X$. To verify either tail, suppose there are at least $m$ such copies in $n^2+b<X^3$. The smallest $\lfloor m/4\rfloor$ have product at most $X^{3/4}$. For a cutoff $u=w$ or $y$ and $1<z<\sqrt u/2$, summing the probabilities of these divisors gives an upper bound
+\[
+         2z^{-\lfloor m/4\rfloor}
+           \prod_{u<p<X^3}\left(1+\sum_{h\ge1}2z^h/p^h\right).
+\]
+At $w$ use $z=2$. At $y$ take $z=(\log\log L)^{1/4}$. By Mertens' estimate the logarithm of the latter product is
+$O(z(1+\log F)+z^2/y)=o(\log L)$. Both failure probabilities are below $L^{-100}$ for suitable $C$. No middle prime has a square dividing $n^2+b$, by summing $O(1/p^2)$ over $p>w$ up to $y$. Middle primes across distinct shifts are disjoint since the differences are smaller than $w$. Also $k<w$.
+
+\paragraph{Small factors.}
+Let $U$ be the part of $n^2+b$ supported on primes at most $w$. Outside probability $O(L^{-100})$ we have $U\le\exp(L^{2\eta})$. Indeed multiply prime copies until crossing this threshold, giving a divisor at most $\exp(L^{2\eta}+L^\eta)$. Sum the divisibility bound with Rankin weight $d^{1/\log w}$ and divide by $\exp(L^\eta)$. The product of the local sums is $L^{O(1)}$ by the prime-power bounds, using $(p^h)^{1/\log w}\le e^h$ at large primes and the actual exponent tending to zero at the bounded primes. Take $2\eta<1$.
+For any fixed positive integer $J$, the expectation of $\tau(U)^J$ on this truncated range is $\le L^{O_J(\eta)+o(1)}$. In fact upper bound it by summing $\tau(d)^J$ over $w$-smooth divisors $d\le\exp(L^{2\eta})$. The resulting Euler factors are $1+O_J(1/p)$ by the same estimates. Take $J>200/\sigma$, then $\eta$ sufficiently small, and use Markov's inequality. This proves the small-factor assertion even after uniting the exceptions over all shifts.
+
+\paragraph{How many systems?}
+Fix the list of shifts and their small parts $U$, as well as $k$, and index their middle and large prime copies in any fixed order within each class. The small part of each $A_b$ is then known. There are $L^{o(1)}$ total variables, by \eqref{ncol}. For each area at most $2^{o(\log L)}=L^{o(1)}$ monomials in the large variables occur in dimensions. The same bound holds after summing over all classes. Take a basis of the short equations viewed as linear forms in these large monomials over the field $\C(P)$. The basis is a subset of at most $L^{o(1)}$ of the original equations. At any value of $P$ off a proper algebraic set, satisfying the basis satisfies the full list. At the actual numeric values the basis certainly holds.
+
+For fixed small parts the total number of possible basis lists is at most
+\[
+                        \exp(L^{\beta+o(1)}).
+\]
+Indeed one term specifies a class, sign, one of at most $L^\sigma$ small divisors, and subsets of $O(\log L)$ prime copies. The number of terms across the basis is at most $L^{\beta+o(1)}$. Choices of classes, $k$, copy counts and shifts cost $\exp(L^{o(1)})$ more. No counting of the full set of layouts is involved.
+
+\paragraph{An algebraic test.}
+For any such basis with the extra equations, either its projection to $P$ contains a nonempty Zariski open set, or every projected point satisfies one nonzero polynomial of degree at most $\exp(L^{o(1)})$ in $P$. This polynomial can be chosen before specifying the numerical middle primes.
+
+Here are details of this standard degree argument. The number of equations, number of variables and degrees are all $L^{o(1)}$. Successively intersect with the hypersurfaces, retaining any components already contained. The sum of the degrees of the components is bounded by the product of the degree bounds by Bézout's inequality. Projection of an irreducible component has closure of no greater degree. For both facts see the degree estimates collected by \href{https://mate.dm.uba.ar/~krick/KrPaSo00.pdf\#page=13}{Krick, Pardo and Sombra, Section 1}. A proper image closure of dimension $d$ in the space of $P$ can itself be projected generically to $d+1$ coordinates by linear forms, giving a hypersurface of no greater degree. Pull its defining equation back. Multiplying over components gives the test polynomial, unless some projection is dense. In the dense case \href{https://stacks.math.columbia.edu/tag/00FE}{Chevalley’s constructibility theorem} gives a nonempty open subset, and removing the exceptional set for the basis still leaves such a subset.
+
+\paragraph{Why a false generic system is rare.}
+The product of all small parts and middle primes used, even over all $R$ classes, is bounded by
+\[
+                \exp(RL^{2\eta})\, y^{C R\log L}=X^{o(1)}.
+\]
+This uses $\log F\gg\log R+\log\log L$ with the ratio tending to infinity. Thus we can count all these divisibilities by the Chinese remainder theorem, ignoring the large factors. The cost for the middle primes, with their order fixed as variables, is at most the product of $2/p$. For one nonzero test polynomial of degree $D_0$, sum this weight over tuples where it vanishes. With $m$ variables the result is at most
+\[
+               m\, (1+C'\log L)^m\, 2D_0/w .
+\]
+To see this, view it as a polynomial in the last variable. Where the leading coefficient is nonzero at most $D_0$ primes are possible. Where it vanishes apply induction to that coefficient. This proves the bound, allowing repetitions in the enlarged numerical sum after the divisibility estimate.
+
+The sum over small parts costs at most $\exp(L^{o(1)})$. At a prime $p\le w$ the exponent tuple for the small parts of $n^2+b$ is largely forced. Fix an index having the maximal exponent $h\ge1$. The exponent at every other index equals the minimum of $h$ and the valuation of the shift difference, by subtraction. Thus there are at most $R$ possibilities for the whole tuple at this $h$, with complete residue mass at most $\rho_b(p^h)/p^h$ for the chosen maximal index. Consequently the local sum including $h=0$ is $\le1+O(R/p)$. Multiplication gives the asserted cost. The moduli are $X^{o(1)}$, so the interval count uses at most twice the complete residue probability for each tuple. Combining all costs including the possible basis lists gives
+\[
+                  \exp(L^{\beta+o(1)}-L^\eta)=o(L^{-1}).
+\]
+This excludes all systems that hold numerically and fail generically. It proves Lemma~\ref{vary}.
+\end{proof}
+
+\section{Many independent rates of growth}
+Fix a tiling as in Lemma~\ref{retain} and retain the indicated area classes, omitting $q$ tiles. Drop the $d$ seams with size exceeding $L^\beta$, and all equations touching omitted tiles. Apply Lemma~\ref{vary} to all the remaining equations. We will prove
+\begin{equation}\label{rankresult}
+                    k-q\le L^{2\sigma+o(1)}(1+4q+d).
+\end{equation}
+The exponent loss is independent of how large the excluded seams are.
+
+\paragraph{A sequence of solutions.}
+Number the middle primes from zero. In the open set supplied by Lemma~\ref{vary}, take $P_i=(1+o(1))t^{2^i}$ as $t$ tends through a sequence to infinity. This is possible since the complement of a proper complex algebraic set is dense in the usual topology. Choose a solution in the other variables at each step. None of the widths or heights vanishes. All limits in this section are for the fixed numerical tiling, with the parameter $t$ independent of the board size.
+
+Take a subsequence on which all ratios of pairs of widths have limits in the extended complex plane and all area products have limits there. Write $w_i(t),h_i(t)$ for the resulting dimensions. Group tiles according to whether the width ratio has a finite nonzero limit. These groups are totally ordered from slow to fast, the ratio of an earlier width to a later one tending to zero.
+
+There are $L^{o(1)}$ choices of an area class and a subset of its large prime copies. Call this pair a label. For any fixed label each group uses just one middle subset, since different subsets have distinct powers of $t$. The total number of tiles in one group is therefore at most $L^{\sigma+o(1)}$, by the small divisor bound and distinctness of the original widths at any one area. Moreover only $L^{o(1)}$ groups can contain more than one area. In fact take two labels from different classes. Their middle sets lie on disjoint coordinates. If the corresponding widths are comparable, the ratio of the two large monomials has magnitude comparable to a power of $t$ with exponent the difference of the two middle subset sums. That difference determines the two subsets uniquely, by disjointness and binary expansion. Hence this pair of labels can be together in only one group.
+
+\paragraph{The rank calculation.}
+Let $U',V'$ be the complex spans of the vectors $w(t),h(t)$ of retained dimensions on the sequence. Their pairing has rank at most $b_0=1+4q+d$ by \eqref{budget}. As the differences of the area products have been kept fixed, there is a common scaling $C(t)$ for which all $w_i(t)h_i(t)/C(t)$ tend to finite limits, nonzero except possibly for a single area class. Indeed if one product tends to infinity use it as $C(t)$, giving all limits one. Otherwise take $C(t)=1$. Distinct area classes have distinct limits in this case.
+
+For each group $G$ choose a width $s_G(t)$ in that group. Project $w(t)/s_G(t)$ onto the coordinates in $G$ and all slower groups. It converges there to a vector zero on slower groups and nonzero in every coordinate of $G$. The projected vector space is closed, so there is a vector $u_G\in U'$ with precisely this restriction. Likewise project $s_G(t)h(t)/C(t)$ onto $G$ and all faster groups. It converges to zero on faster groups and on $G$ has entries equal to the area limits divided by the corresponding entries of $u_G$. Lift this limit to $v_G\in V'$.
+
+Now $\langle u_G,v_H\rangle=0$ if $G$ is faster than $H$, since their supports are disjoint. On the diagonal the pairing is the sum of the scaled area limits in $G$. Hence for the groups having a single area with nonzero limit we get a triangular matrix with nonzero diagonal. Their number is at most $b_0$. Including the mixed groups, at most $L^{\sigma+o(1)} b_0$ tiles belong to classes with nonzero limit.
+
+If a class has limit zero, restrict the pairing to its coordinates alone. Its rank is at most $b_0$ plus the number of other tiles, since each removed coordinate contributes a matrix of rank at most one. On this class alone take its own nonzero product at each $t$ as the scale. The same triangular argument now counts all its groups. Each again has at most $L^{\sigma+o(1)}$ tiles. Combining the two bounds proves \eqref{rankresult}. This use of the fixed area differences prevents repeated rank losses when many classes are present.
+
+\paragraph{Consequence for walls.}
+Choose $\sigma$ so small that $10\sigma<\min(\epsilon,\delta_0,1/4)$. We may take the initial count bound with $\delta<1/4$. Pick $\eta,\beta$ according to Lemma~\ref{vary}. Since $q\le k/L^{\delta_0}$, \eqref{rankresult} implies $d\ge k/L^{3\sigma}$ for all sufficiently large sides. This proves the first claim of Theorem~\ref{main}, for example with $c=\beta/2$.
+
+\section{The many short seams}
+Every dimension exceeds $D$ since $k\le L^{20}$. Two tiles with the same dimension would either be congruent or have area difference at least that dimension. Thus no seam has size two. Let $m_i$ count seams of size $i$, let $b$ count tile sides on the boundary, and let $s$ be the number of interior crossings. Counting the four corners of every tile gives $4k=4+2t+4s$, where $t$ counts T-junctions including those at the outer boundary. Each T-junction gives one endpoint of a seam, and each crossing gives four. Thus there are $(t+4s)/2=k-1+s$ seams. Their sizes sum to $4k-b$, so
+\[
+                  m_3=b-4+4s+\sum_{i\ge5}(i-4)m_i .
+\]
+In particular there are at least $k/L^{3\sigma}$ three-sided seams, and at most $4q$ of them meet omitted tiles. We next bound the number of different primitive triples among those left.
+
+\begin{lemma}\label{patterns}
+For the retained tiles the number of different primitive triples in three-sided seams is at most $L^{3\sigma+o(1)}$. A primitive triple is obtained by dividing the three lengths by their common gcd.
+\end{lemma}
+\begin{proof}
+Represent the three lengths in order, added terms first, as
+\[
+                   Z^{f_i} a_i P^{e_i}\qquad(1\le i\le3).
+\]
+The representations are for the dimensions along the seam, using widths or heights as appropriate. Group the equations according to the three labels, now taken for these dimensions. There are $L^{o(1)}$ label triples. For fixed labels the rows
+\[
+             \big(a_1P^{e_1},\ a_2P^{e_2},\ -a_3P^{e_3}\big)
+\]
+have rank at most two over $\C(P)$. Indeed above an open set they annihilate the same vector $(Z^{f_1},Z^{f_2},Z^{f_3})$ with all entries nonzero. We may impose all the three-term equations in Lemma~\ref{vary} regardless of any other equations.
+
+Rank one gives just one ratio triple, by the vanishing of all minors. In rank two take the cross product $H=(H_1,H_2,H_3)$ of two independent rows. Each $H_i$ is a nonzero polynomial with at most two monomials since the null vector is generically nonzero in every coordinate. For any row,
+\[
+          a_1 P^{e_1}H_1+a_2P^{e_2}H_2-a_3P^{e_3}H_3=0 .
+\]
+Join two of the three summands if they share a monomial after like terms are combined within each summand. There is no isolated vertex, since each summand is nonzero. Hence this graph is connected. Each edge fixes the difference $e_i-e_j$ to one of at most four possibilities from the supports of $H_i,H_j$. A spanning tree gives only boundedly many lists of exponent differences. These differences, the three labels, and the three small divisors determine the ratios at the original integer primes. The bound follows.
+\end{proof}
+
+A mixed triple has scale, meaning the common gcd, at most $D$ since the gcd divides two distinct areas. Given the three labels its areas are known, so the scale has only $L^{o(1)}$ choices, being a divisor of the nonzero difference of two areas of magnitude at most $L$. A specified triple of actual lengths has bounded multiplicity because a length occurs on only one tile, with two parallel sides. By the proof of Lemma~\ref{patterns} the total number of retained mixed seams of size three is therefore at most $L^{3\sigma+o(1)}$.
+
+\paragraph{Removing large primitive triples.}
+For clarity we give a small refinement of the single-triple count in Section 6 of Paper 8. Consider equal-area lengths $gx,gy,gz$ where $z=x+y$ and $x,y$ are coprime. The common area is
+\[
+                   A=g v xyz,\qquad v\in\Z_{>0},
+\]
+since $x,y,z$ are pairwise coprime. The other dimensions are $vxy,vxz,vyz$. Consequently $v z^2\le4X$ and $z\le2\sqrt X$. Also $x,y\ge z/L^{24}$ by the bounds on dimensions. We show that outside $o(X/L)$ sides one has
+\[
+                z\le L^{190}\quad\text{or}\quad z\ge \sqrt X/L^{190}.
+\]
+In a dyadic range $U\le z<2U$, for fixed $b=kA-n^2$, each $x,y$ gives at most
+\[
+             (1+XL^{48}/U^3)\rho_b(xyz)
+\]
+possible sides by divisibility. For any nonzero $|b|\le L^{25}$ the elementary prime-power root count gives
+\[
+                \rho_b(m)\le 2\sqrt{|b|}\,2^{\omega(m)} .
+\]
+Indeed at a prime with $p^a\Vert m$ divide out the square part forced by $v_p(b)$, using at most two unit roots at odd primes and four at two. If $p^a\mid b$, use the count of roots of zero. By Hölder,
+\[
+      \sum_{x,y\le2U} 2^{\omega(x)+\omega(y)+\omega(x+y)}
+                             \ll U^2 L^8 .
+\]
+For each of $x,y,x+y$ use $\sum_{j\le4U}8^{\omega(j)}\ll U L^8$ from the harmonic Euler product. Summing over the shifts now costs at most
+$O(L^{47}(U^2+XL^{48}/U))$ for the dyadic group. This proves the assertion on summation in the indicated intermediate range.
+
+For $z\ge\sqrt X/L^{190}$ there are at most $4L^{380}$ choices of $v$ by size, and only $L^\sigma$ or fewer among divisors of any retained $A$, since every such divisor is in the small part of Lemma~\ref{vary}. Each $v$ determines $g$ for fixed area and primitive triple. Thus these large triples account for at most $L^{4\sigma+o(1)}$ three-sided seams on retained tiles.
+
+After all deletions at least $k/(2L^{3\sigma})$ seams remain. By Lemma~\ref{patterns} one primitive triple with $x+y\le L^{190}$ occurs on at least $k/L^{6\sigma+o(1)}$ of them. This proves the second claim of Theorem~\ref{main}. One can even prescribe the common area of all the selected triples, at a further factor $L^{o(1)}$ in the bound.
+
+\paragraph{Where the proof stops.}
+A tiling might contain large numbers of both kinds of seams. The proof does not exclude this. A concrete next question is whether many repeated proportional triples can coexist with the long seams, when the three lengths must all divide the same area. Any proof that the answer is negative at these scales would give the nearly logarithmic bound without a restriction on the walls.
+\paragraph{A check of the linear algebra.}
+The script \texttt{seams.py} constructs both systems of seam equations from 116 stored layouts and seven square grids. Exact rational elimination checks the corner count, the rank one pairing and its bounds after deleting seams and tiles. This finite check does not address the generic variation or the asymptotic arithmetic.
+\end{document}

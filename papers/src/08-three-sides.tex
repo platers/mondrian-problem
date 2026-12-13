@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.4em}Three sides on a wall\\[2pt]\large A power saving for a local obstruction in Mondrian tilings}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+A seam where one side equals the sum of two others gives two quadrics and an unexpectedly restrictive alternative. On almost all boards, if the spread is smaller than a certain small power of the side length, every such seam with unequal areas has an explicit linear parametrization. All three errors from the mean have the same sign or are zero. The proof uses a determinant near the curve at infinity, followed by a count on auxiliary curves. A simpler conic argument gives the explicit exponent $1/6$ if each of two adjacent boundary edges has only two tiles. For equal areas we prove a gap in the possible ratios and exclude overlapping large triples in either fixed direction. A power lower bound on the unrestricted score remains open.
+\end{abstract}
+
+Consider an integer Mondrian tiling of a square of side $n$ by $k\ge2$ rectangles, pairwise noncongruent even under rotation, with area spread $D$. Take three distinct tiles whose dimensions, in either orientation for each, are
+\[
+                       (a,c),\quad (b,d),\quad (a+b,e).
+\]
+Let $A_1=ac,A_2=bd,A_3=(a+b)e$ and $C_i=kA_i-n^2$.
+\begin{theorem}\label{main}
+There is an absolute $\eps>0$ such that, outside $O(N^{19/20})$ integers $n\in[N,2N)$, the following holds for \emph{every} such tiling with $D\le n^\eps$ and \emph{every} such triple. Either $A_1=A_2=A_3$, or there are integers $t_1<t_3<t_2$ and $q\ge1$, after possibly exchanging tiles one and two, such that
+\begin{align}
+ C_i&=-t_i^2,\qquad (c-e)(d-e)-e^2=-q^2,\label{shifts}\\
+ a&=\frac{(t_2-t_3)(n+t_1)}{kq},&
+ b&=\frac{(t_3-t_1)(n+t_2)}{kq},\label{widths}\\
+ c&=\frac{q(n-t_1)}{t_2-t_3},&
+ d&=\frac{q(n-t_2)}{t_3-t_1},\qquad
+ e=\frac{q(n-t_3)}{t_2-t_1}.\label{heights}
+\end{align}
+In particular $A_3>\min(A_1,A_2)$ in the second case. For prime sides the three $C_i$ in this case are strictly negative.
+\end{theorem}
+
+\paragraph{Why this applies to the original problem.}
+The statements concern all layouts. A seam is an interior straight wall continued through T-junctions and stopped at crossings. With $s$ crossings and $t$ T-junctions including boundary ones, corner counting gives $4k=4+2t+4s$. Counting endpoints gives $(t+4s)/2=k-1+s$ seams. Each internal tile side is on one seam. More than four sides are on the boundary, so some seam has fewer than four sides. At spread $n^{o(1)}$ every dimension is $n^{1-o(1)}$ by the divisor bound on $k$ below. Two tiles with an equal dimension would differ in area by at least that dimension. Thus a three-sided seam is forced. The same reasoning applies for sufficiently small fixed exponents by decreasing $\eps$. On a prime side $k\mid n^2$ is impossible in this range since $2\le k<n$.
+
+For example, on almost every prime side a tiling that has a three-sided seam with unequal areas and at least one tile above the mean must pay at least a fixed power of the side in spread. In another direction, if $D=1$ then a mixed triple must include a tile above the mean. Consequently on the boards in the theorem every three-sided seam of such a tiling is monochromatic in area. This common area must be even, since one of $a,b,a+b$ is even. Neither conclusion excludes tilings whose short seams all have equal areas.
+
+\section{Two quadratic equations}
+It suffices to show that for $D\le N^{o(1)}$ the number of exceptional sides is at most $N^{14/15+o(1)}$. Indeed if the theorem failed for every fixed exponent, for exponents $1/j$ we could choose successively larger $N$ violating the bound $N^{19/20}$. This would contradict the subpower assertion along that sequence. All $o(1)$ estimates that follow are uniform for any fixed choice of a subpower bound tending as slowly or as rapidly as desired.
+
+The divisor bound gives $k\le(D+1)\max_{m\le4N^2}\tau(m)=N^{o(1)}$. Therefore all dimensions are $N^{1+o(1)}$ and $|C_i|\le kD$. Put
+\[
+ U=c-e,\qquad V=d-e,\qquad H=UV-e^2,\qquad
+ x=A_1-A_3,\quad y=A_2-A_3 .
+\]
+Assume $(x,y)\ne(0,0)$. From
+\[
+           Ua-eb=x,\quad -ea+Vb=y,\qquad
+           Ha=Vx+ey,\quad Hb=ex+Uy
+\]
+we see that $U,V$ are positive of size $N^{1+o(1)}$ and $|H|\le N^{o(1)}$. If $H=0$, then $x,y$ are nonzero and $V/e=-y/x$, so $\gcd(V,e)=N^{1+o(1)}$. This gcd divides $y$, a contradiction. Fix $k,x,y,H,C_3$ at a cost of $N^{o(1)}$ choices. In the four variables $(U,V,e,n)$ we have
+\begin{equation}\label{surface}
+ Q_1=UV-e^2=H,\qquad
+ Q_2=n^2-\frac{k}{H} e\big(xV+yU+(x+y)e\big)=-C_3 .
+\end{equation}
+The six dimensions are linear functions of these variables, and the three product equations hold identically on \eqref{surface}.
+
+\paragraph{The surface and its monomials.}
+Write $t=U/e$, $z=1/e$. On $eU\ne0$ the equations give
+\begin{align}
+ V/e&=(1+Hz^2)/t,\qquad
+ n/e=\sqrt{F(t)+G(t)z^2},\label{chart}\\
+ F(t)&=(k/H)(1+t)(x/t+y),\qquad G(t)=kx/t-C_3 .\notag
+\end{align}
+Take the positive square root for the real points of interest. Over $\C(t)$ the function $F$ is not a square. It has an odd pole at zero if $x\ne0$, and otherwise an odd pole at infinity. Thus $F+Gz^2$ is not a square in $\C(t,z)$ either, by reduction at $z=0$. The open surface is irreducible. Its closure has degree at most four by B\'ezout's theorem.
+
+For any fixed $d_0$, the monomials in the four variables of total degree at most $d_0$ that contain neither $UV$ nor $n^2$ as a factor are linearly independent on this surface. First separate the powers zero and one of $n$ by the nonsquare property. Next, over $\C(e)$ the nonnegative powers of $U$ and positive powers of $(e^2+H)/U$ are independent as Laurent monomials. There are
+\[
+                        m=(d_0+1)^2+d_0^2
+\]
+such monomials. These observations avoid assumptions of smoothness of the projective completion.
+
+\section{Covering the points by curves}
+Put $\alpha=3/5$. Cover the positive range of $t=N^{o(1)}$ by $N^{\alpha+o(1)}$ intervals of length $N^{-\alpha}$. We show that the points in each interval lie on a bounded number of algebraic curves of bounded degree on \eqref{surface}. All degree bounds are absolute.
+
+Form the determinant evaluating the $m$ monomials at any $m$ such points from one interval. It is an integer. Divide each row by $e^{d_0}$. Its entries are analytic functions of $(t,z)$ from \eqref{chart}, with a factor $z^{d_0-j}$ for a monomial of degree $j$. At a sample $t_0$ in the interval one has $F(t_0)\gg1$, because $n/e\ge1$ and $G(t_0)z^2=N^{-2+o(1)}$ or smaller in absolute value. Both $t_0$ and its reciprocal are $N^{o(1)}$. On the entire rectangle $|t-t_0|\le N^{-\alpha}$, $|z|\le N^{-1+o(1)}$ covering the samples, $F+Gz^2$ stays bounded away from zero. Every derivative up to any fixed order is $N^{o(1)}$ in magnitude or smaller.
+
+Let $S_m$ be the sum of the $m$ smallest weights $\alpha i+j$ for nonnegative integer pairs $(i,j)$, including multiplicities. Taylor expansion at $(t_0,0)$ bounds the normalized determinant by $N^{-S_m+o(1)}$. Indeed a repeated monomial $(t-t_0)^i z^j$ in two columns contributes zero. Expand to any fixed total order with the remainder smaller than $N^{-S_m-1}$. Each surviving product pays at least the sum of the $m$ least weights. The number of weights at most $R$ is $R^2/(2\alpha)+O(R+1)$, whence
+\[
+        S_m=\tfrac23\sqrt{2\alpha}\,m^{3/2}+O(m),\qquad
+        \lim_{d_0\to\infty}\frac{S_m}{m d_0}
+                     =\frac43\sqrt{\alpha}>1.
+\]
+Choose $d_0$ large and fixed. Restoring the row factors still leaves absolute determinant less than one for large $N$. Hence it vanishes. The evaluation matrix has deficient rank, even if there are fewer than $m$ points. A nonzero linear combination of the monomials vanishes on them. It is nonzero on the surface by independence. Intersecting with it gives the claimed curves by B\'ezout, passing to irreducible components over $\C$.
+
+Pila's uniform estimate \cite[Theorem A]{Pila} bounds the integer points in a box of side $O(N)$ on an irreducible curve of fixed degree $d$ in four variables by $N^{1/d+o(1)}$. Components not defined over the rationals can also be intersected with a distinct conjugate for a bounded number of rational points. For $d\ge3$ summing over intervals costs at most $N^{3/5+1/3+o(1)}=N^{14/15+o(1)}$. The conics require more care.
+
+\section{Conics and lines}
+\paragraph{Conics with two distinct points at infinity.}
+Each irreducible conic lies in a plane. Project onto two coordinates giving an affine isomorphism on that plane, preserving its points at infinity. With fewer than five integer points there is nothing to prove. Otherwise their images determine a unique conic by B\'ezout, and minors give integer coefficients of size $N^{O(1)}$. Its homogeneous quadratic part is nonsingular. Completing the square gives an injective map into an equation
+\[
+                         r^2-\ell s^2=m_0
+\]
+with $r,s,\ell,m_0$ integers of size $N^{O(1)}$, $\ell m_0\ne0$. For detail, choose a bounded integral change of axes to give nonzero first square coefficient, translate to the rational center and clear denominators. For the resulting binary form $aX^2+bXY+cY^2$ multiply by $4a$ and use $(2aX+bY)^2-(b^2-4ac)Y^2$. The centered constant cannot vanish by irreducibility.
+
+There are $N^{o(1)}$ solutions in the stated box. For square $\ell$ factor the equation over $\Z$. Otherwise use the ring of integers of $\Q(\sqrt\ell)$. The ideal generated by $r+s\sqrt\ell$ divides $(m_0)$, with at most $\tau(|m_0|)^2$ possibilities by unique ideal factorization. Each ideal yields at most $O(\log N)$ elements in the box. Indeed both embeddings have magnitude between $N^{-O(1)}$ and $N^{O(1)}$ by the nonzero norm. Ratios are units. Imaginary quadratic fields have at most six units, and distinct absolute values of real quadratic units are separated by a fixed multiplicative factor, by integer trace and norm $\pm1$. This proves the required estimate uniformly even for varying fields.
+
+\paragraph{Conics tangent to infinity.}
+There are only boundedly many such conics on the entire surface for the fixed parameters. We give details over $\C$. For a quadratic form $Q$ write $B_Q$ for its polar form normalized by $B_Q(v,v)=Q(v)$. Each nonzero form in the pencil spanned by $Q_1,Q_2$ has rank at least three. This holds for $Q_1$ directly, and for $Q_2$ because $(x,y)\ne(0,0)$. For $Q_2+\lambda Q_1$ with $\lambda\ne0$ restrict to $e=0$ to see rank at least three. Only boundedly many pencil members have rank three, since for this last form the determinant has nonzero cubic coefficient from $Q_1$ on $(U,V,e)$.
+
+Let $p+W$ be the affine plane of a conic, with $W$ its two-dimensional direction space. The restrictions of the two equations to this plane are scalar multiples of the same irreducible quadratic, allowing a zero multiple. Both cannot vanish identically, since that would give a plane in the irreducible open surface under consideration. Thus some pencil member $Q$ is constant on $p+W$. In particular $Q|_W=0$ and $p\in W^\perp$ for $B_Q$. If $p\in W$, the conic has no linear terms in coordinates centered at zero. A rank-one leading part then makes it reducible. A conic tangent to infinity has just such a rank-one leading part, so $p\notin W$. Consequently $Q$ has rank three, since in rank four $W^\perp=W$.
+
+Write $v$ for a generator of the radical of this rank-three form. We have $v\in W$, since in the nondegenerate three-dimensional quotient a totally isotropic subspace has dimension at most one. For an independent pencil member $R$ the restriction $R|_W$ has rank one. Write $W=\langle v,u\rangle$. In the projective plane of quotient directions, $Q(u)=0$ is a nonsingular conic. There are only boundedly many choices for the class of $u$ as follows.
+\begin{itemize}
+\item If $R(v)\ne0$, choose representatives in $B_R(v,u)=0$. This identifies the quotient with a complement to $v$. Rank one requires $R(u)=0$. On that complement $R$ is not proportional to $Q$, since subtracting a multiple of $Q$ would then give rank at most one on the full space. B\'ezout gives at most four directions.
+\item If $R(v)=0$, rank one implies $B_R(v,u)=0$. This is a nonzero linear condition on the quotient, since $Q_1,Q_2$ have no common radical vector. It gives at most two directions.
+\end{itemize}
+Finally $W^\perp/W$ is one-dimensional with nonzero induced quadratic form, as is seen in the nondegenerate three-dimensional quotient. The prescribed value of $Q(p)$ leaves at most two plane translates per direction space. Each plane gives at most one conic. Hence Pila's $N^{1/2+o(1)}$ estimate is paid only a bounded number of times in total for these parabolas.
+
+\paragraph{Lines and the explicit exceptions.}
+On a line through a point of interest $n$ cannot be constant, since the three nonzero products would be constant and therefore so would all six affine dimensions. Each line with at most one rational point contributes at most one. Every other line is rational. Use $n$ as parameter. From $kac=n^2+C_1$ and its analogues the factors must be linear, so for some rational slopes $\lambda_i$ the dimensions have the form
+\[
+ w_i=\lambda_i(n+t_i),\qquad
+ h_i=\frac{n-t_i}{k\lambda_i},\qquad
+ C_i=-t_i^2,\qquad t_i\in\Z .
+\]
+Here a rational square root of an integer is integral, and the slopes are positive since $|t_i|=N^{o(1)}$. Comparing coefficients of $w_1+w_2=w_3$ gives
+\[
+ \lambda_3=\lambda_1+\lambda_2,\qquad
+ \lambda_3 t_3=\lambda_1t_1+\lambda_2t_2 .
+\]
+The $t_i$ cannot all coincide, so $t_1<t_3<t_2$ after interchanging the first two tiles. Substitution gives
+\[
+ H=cd-e(c+d)=-\left(\frac{t_2-t_1}{k\lambda_3}\right)^2.
+\]
+The positive square root $q$ of $-H$ is integral. Solving for the slopes gives \eqref{widths} and \eqref{heights}. This accounts for every surviving line. The conic estimates, higher-degree bound and $N^{o(1)}$ parameter choices prove Theorem~\ref{main}.
+
+\section{From one triple to a layout}
+Join tiles in a graph if they occur together in any triple of the theorem. We can use just the triples at three-sided seams, or include accidental length sums. A connected component is called constant here if all its tiles have the same area.
+
+\begin{corollary}
+On the boards in Theorem~\ref{main}, in a tiling of spread $D\le n^\eps$, every component containing an above-mean tile is constant. In particular on almost every prime side, every tiling with a connected graph has spread $>n^\eps$. This applies, for example, if every interior seam uses at most three tile sides.
+\end{corollary}
+\begin{proof}
+Every triple containing an above-mean tile must be constant. Continue along any path. If the graph is connected this contradicts the existence of a below-mean tile. The prime board cannot be perfect for sufficiently large $n$ by the tile-count argument on page one. In the stated example two-sided seams are impossible at this spread, and the ordinary graph of adjacency across positive lengths is connected by a generic path through the square. Each such adjacency is covered by a three-sided seam.
+\end{proof}
+
+\paragraph{A restriction when all tile areas are different.}
+Suppose $n$ is prime outside the exceptional set. Write $b_0$ for the number of tile sides on the board boundary and $m_i$ for the number of seams with $i$ incident sides. In a tiling as above with all areas distinct,
+\[
+ b_0-4+4s+\sum_{i\ge5}(i-4)m_i
+       =m_3\ll \tau(k)(1+\sqrt{D/k}),
+\]
+where $s$ is the number of crossings. The equality follows by subtracting the total internal side count $4k-b_0$ from four times the number of seams. For the inequality, every tile at a three-sided seam must have $C_i=-t_i^2$. For prime $n>k$ there are at most $2^{\omega(k)+1}$ roots of $t^2\equiv n^2\bmod k$, by the Chinese remainder theorem, using at most four roots at a power of two. The interval $|t|\le\sqrt{kD}$ therefore gives $O(\tau(k)(1+\sqrt{D/k}))$ possible areas. Each can occur only once and touches at most four seams. In particular, if $k$ grows and $D=O(k)$, all but $k^{o(1)}$ seams must have exactly four incident sides. This last conclusion uses the distinct-area hypothesis.
+
+\paragraph{Why the linear exceptions matter.}
+The local alternative is possible even with no equal dimensions. For $k=21$ and $n=1237$, a prime, take $(t_1,t_3,t_2)=(-5,2,5)$ and $q=2$. The three shapes are
+\[
+                     (88,828),\quad (207,352),\quad (295,247).
+\]
+Their shifts are $-25,-25,-4$, respectively. The first two fit side by side above the third. This is a local configuration only. It demonstrates why showing that linear families cannot occur even locally would be too strong.
+
+\section{Two tiles on the boundary}\label{boundary}
+For the outer edges of the square, the side length itself supplies an extra equation. A much simpler argument gives a larger explicit exponent here. An edge is covered by two tiles if their sides partition that edge into two positive lengths. Say that two edges are adjacent if they meet at a corner of the square.
+
+\begin{theorem}\label{edge}
+Let $0<\eta<1/6$. For all but $O_\eta(N^{1-6\eta+o(1)})$ integers $n\in[N,2N)$, the following holds simultaneously for all tilings with $\gcd(k,n)=1$ and $D\le N^{1/6-\eta}$.
+\begin{enumerate}
+\item If two tiles cover an edge, both have area below the mean. Their shifts are $-r^2,-s^2$ for positive integers $r,s$ with $k\mid 2(r+s)$. In particular $k\le16D$, improved to $k\le4D$ when $k$ is odd.
+\item No two adjacent edges can each be covered by two tiles. The board has at least ten tile sides on its boundary.
+\end{enumerate}
+Thus on almost every prime board, requiring two neighboring edges with just two tiles each forces spread at least $n^{1/6-o(1)}$ in the sense of exponents. Requiring only one such edge suffices for the same conclusion if the tile count exceeds $16D$. These are restrictions on geometry in the original problem. They require no hypothesis on the internal seams.
+\end{theorem}
+
+\begin{proof}
+Put $B=N^{1/6-\eta}$. As before $k\le B N^{o(1)}$ by the divisor bound. Each dimension is at least $n/(2k)>B$ for large $N$, so no two tiles share a dimension. In particular a spanning tile is impossible, since $k$ times its area minus $n^2$ would be divisible by $n$, nonzero by coprimality and at most $kB<n$ in magnitude. By the lower bound for fixed counts through four in Paper 3 we can also assume $k>4$.
+
+Let the two tiles have boundary lengths $a,b$ and perpendicular dimensions $c,d$. Then $a+b=n$. Write $C_1=kac-n^2$, $C_2=kbd-n^2$, both nonzero. Put $H=kcd-n(c+d)$, an integer. Multiplying by $kab$ gives the exact conic
+\[
+            -C_1 a^2+(kH-C_1-C_2)ab-C_2 b^2=C_1C_2 .
+\]
+Since $ab\ge n^2/(4k)$, its equivalent identity $kHab=n(C_1a+C_2 b)+C_1C_2$ gives $H=O(kB)$. For fixed $k$ there are $O(kB)$ choices of $C_1$, only $O(B)$ choices of $C_2$ because $C_2\equiv C_1\bmod k$, and $O(kB)$ choices of $H$. Summing costs $B^6 N^{o(1)}$. When the discriminant is nonzero each conic contributes at most $N^{o(1)}$ integer pairs in the box by the elementary norm argument of Section 3. This is the entire exceptional set.
+
+At zero discriminant the product $C_1 C_2$ is positive. Both signs must be negative for the equation to have a solution. Write $-C_1=u r^2,\ -C_2=u s^2$ with $u$ positive and squarefree. The equation becomes $(ra\pm sb)^2=u r^2s^2$, so $u=1$. The plus sign is impossible since $a,b\gg n/k$ and $r,s\le\sqrt{kB}$. Hence $kH=-(r+s)^2$, and
+\[
+          a=\frac{s(n\pm r)}{r+s},\qquad
+          c=\frac{(r+s)(n\mp r)}{ks}.
+\]
+We have $k\mid(r+s)^2$ and $k\mid(r+s)(r-s)$. Subtract to get $k\mid2s(r+s)$. Since $s$ is coprime to $k$ this gives the divisibility in the theorem. The two bounds on $k$ follow from $r+s\le2\sqrt{kD}$.
+
+Now suppose the adjacent edge through that same corner consists of two tiles too. The common corner tile has shift $-r^2$. Write $-t^2$ for the shift of its other neighbor. The second edge gives $c=t(n\pm r)/(r+t)$. Comparing the two expressions for $c$ and clearing denominators yields
+\[
+                         (r+s)(r+t)=kst .
+\]
+Indeed the integer difference times $n$ has magnitude at most $r((r+s)(r+t)+kst)\ll B^{4}N^{o(1)}=o(n)$, regardless of the signs. But $k$ divides both $2(r+s)$ and $2(r+t)$, so $k^2\mid4kst$. Since $s,t$ are units modulo $k$, this forces $k\mid4$, a contradiction. Thus at most two opposite edges have two tiles, and each remaining edge has at least three. This proves the theorem. For prime $n$ the coprimality condition is automatic for these spreads, since $k<n$.
+\end{proof}
+
+At spread one, on the same good boards, even a single two-tile boundary edge is impossible. All below-mean tiles would have the same area, giving $r=s$ and $k\mid4r$ with $\gcd(r,k)=1$. Each edge must therefore have at least three tiles.
+
+
+\section{The gap and overlap restriction for equal areas}
+Here we study the other case of Theorem~\ref{main}. This argument is independent of its determinant calculation. Three equal-area rectangles have a dimension each in the relation $L_1+L_2=L_3$. Divide by their common gcd. Call the largest of the resulting three integers the \emph{size} of the relation. The height of a positive rational number is the larger of its reduced numerator and denominator.
+
+\begin{theorem}\label{equal}
+Fix $0<\delta\le1/10000$ and put $T=N^\delta$. Apart from $O_\delta(N/T)$ primes $n\in[N,2N)$, the following hold simultaneously in every tiling of spread at most $T^{1/3}$.
+\begin{enumerate}
+\item Every equal-area relation as above has size at most $T^5$ or between $\sqrt N/T^5$ and $2\sqrt N$. Call the latter relations large.
+\item Suppose one length in a large relation divided by one length in another large relation has height at most $T^{20}$. Then the two lists of three lengths are proportional, with those two lengths corresponding.
+\end{enumerate}
+In particular two distinct parallel three-sided seams giving large equal-area relations cannot have a common tile.
+\end{theorem}
+The statements include accidental sums between dimensions of arbitrarily oriented rectangles. The two triples in the second claim need not initially be assumed to have the same area as each other.
+
+\begin{proof}
+Write $n^2+C=kA$ for the area $A$ on the first triple. As before the divisor bound gives $kD\le T$ and $k\le T$ for large $N$, so $|C|\le T$. Every dimension is between $N/(3T)$ and $2N$. Two dimensions with ratio of height at most $T^{20}$ have gcd at least $N/(3T^{21})$. The gcd divides both areas, which differ by at most $T^{1/3}$, so these areas agree.
+
+\paragraph{The gap.}
+Write the lengths $g x,g y,g z$ where the primitive entries are pairwise coprime, with largest entry $X$ the sum of the other two. Then
+\[
+      A=g v xyz,\qquad \text{the other dimensions are}\quad v yz,\;v xz,\;v xy
+\]
+for a positive integer $v$. The two largest primitive entries have product at least $X^2/2$, so $v X^2\le4N$. The smallest entry is at least $X/(6T)$. In a dyadic range $R\le X<2R$ there are $O(R^2)$ triples, each with $xyz\gg R^3/T^2$. For fixed $C$ each leaves at most
+\[
+                  N^{o(1)}(1+NT^2/R^3)
+\]
+prime sides. Indeed $n^2\equiv-C\bmod xyz$ has at most $N^{o(1)}$ unit roots and $n$ is prime larger than each entry. Summing over $|C|\le T$ and the ranges between $T^5$ and $\sqrt N/T^5$ costs at most $N^{o(1)}(N/T^9+N/T^2)$. This proves the first claim.
+
+\paragraph{How two triples could overlap.}
+Label the primitive entries $x,y,z$ and $r,s,t$ with $x,r$ corresponding to the two lengths $L,L'$ under comparison. Every entry lies in $[\sqrt N/T^6,2\sqrt N]$ and $v,v'\le4T^{10}$. Write $L/L'=h/j$ with $h,j\le T^{20}$. Then
+\[
+        x=|y\pm z|,\quad r=|s\pm t|,\quad
+        A=L v yz=L'v'st,\qquad hv yz=jv'st .
+\]
+The common product allows a decomposition
+\[
+        y=\alpha ab,\quad z=\beta cd,\quad
+        s=\gamma ac,\quad t=\lambda bd ,
+\]
+where $\alpha,\beta$ divide $jv'$ and $\gamma,\lambda$ divide $hv$. Indeed cancel the gcd of $jv',hv$, remove the remaining factors from $yz,st$ respectively, then split the equal products into their four pairwise gcds across the two lists. We have $(a,d)=(b,c)=1$ and $abcd\le4N$. Each Greek coefficient is at most $4T^{30}$. The number of choices of $k,C,h,j,v,v'$ and the Greek coefficients and signs is $O(T^{62}N^{o(1)})$.
+
+Since $ab\ge \sqrt N/(4T^{36})$, we may arrange $b\ge N^{1/4}/T^{19}$ by exchanging $a,b$ and $c,d$ simultaneously and relabeling $s,t$ if needed. Put
+\[
+       G=(x,r),\qquad
+       \begin{pmatrix}\pm x\\ \pm r\end{pmatrix}
+          =\begin{pmatrix}\alpha a&\sigma\beta d\\
+                           \tau\lambda d&\gamma a\end{pmatrix}
+             \begin{pmatrix}b\\c\end{pmatrix},\qquad
+                  \sigma,\tau\in\{1,-1\}.
+\]
+If the determinant vanishes, $\sigma=\tau$ and the two rows are proportional up to sign. Hence $(x,y,z)$ is proportional to $(r,t,s)$, which gives the required conclusion. Suppose the determinant is nonzero.
+
+\paragraph{Large common factor.}
+If $G>T^{200}$, fix $a,d$. Since $(b,c)=1$, the integer $G$ divides the determinant and has $N^{o(1)}$ possibilities. For fixed $c$ the two linear congruences restrict $b$ to at most one class modulo
+\[
+                 G/\gcd(G,\alpha a,\lambda d)\ge G/(\alpha\lambda)>T^{139}.
+\]
+Here we used $(a,d)=1$. In dyadic boxes for $a,b,c,d$ this saves a factor $T^{139}$ in counting tuples since $b\ge N^{1/4}/T^{19}\gg T^{139}$. The product of the box sizes is $O(N)$. Each tuple fixes $x,y,z$, which give only $N^{o(1)}$ prime sides since $xyz\ge N^{3/2}/T^{18}>N$. Including the parameter choices still costs $O(N/T)$.
+
+\paragraph{Small common factor.}
+Suppose $G\le T^{200}$. Since $x\mid L$ and $r\mid L'$, we have
+\[
+                   jL=hL'=q xr/G,\qquad 1\le q\le 2T^{232}
+\]
+for an integer $q$. Consequently
+\[
+           jG(n^2+C)= k q v \alpha\beta\,abcd\,x r.
+\]
+Fix $a,c,d$ and the parameters, including $q,G$ and the signs. Both $x$ and $r$ are affine functions of $b$ with nonzero slope, so $n^2=P(b)$ for a rational cubic of nonzero leading coefficient. The coefficients have polynomially bounded heights.
+
+In a dyadic range $B\le b<2B$ there are $O(B^{3/5})$ possibilities for $(b,n)$. To see this, choose a prime $p\asymp B^{3/5}$ avoiding the denominators. This is possible since $B\gg N^{1/4}/T^{19}$ and only boundedly many primes of this size are excluded. We have $p<n$ since $b\le2\sqrt N$. There are at most $2p$ residue pairs on $n^2=P(b)$ and $2n$ is a unit modulo $p$. Within one such class, take monomials $b^i,n b^i$, $0\le i\le l$, with $l$ a sufficiently large fixed integer. With $m=2(l+1)$ the determinant on any $m$ pairs is divisible by $p^{m(m-1)/2}$. Indeed $n$ has a $p$-integral power series expansion about one solution in the increments of $b$, solving successively by division by $2n$. Equal powers repeat columns, so at least $0+1+\cdots+(m-1)$ factors of $p$ occur. The determinant is bounded by $m!(2B)^{l(l+1)}(2N)^{l+1}$, strictly smaller for large fixed $l$ since $N\le B^5$. It vanishes. A nonzero equation $F(b)+nH(b)=0$ of these degrees cuts out boundedly many pairs since $P$ has odd degree and is not a rational function square.
+
+Thus the box count saves a factor $B^{2/5}\gg T^{990}$, more than the $O(T^{494} N^{o(1)})$ choices of parameters including $G,q$. This proves the second claim.
+
+Finally, parallel seams sharing a tile use the same side length there. The two triples would be identical since equal dimensions and equal areas force the same tile. Two distinct parallel seams cannot separate the same pair of adjacent rectangles. This proves the last assertion.
+\end{proof}
+
+\paragraph{A consequence for two areas.}
+On the typical prime boards with small spread in Paper 14 let $s$ be the number of crossings. If every three-sided seam is large, each tile on one has the even area and can participate at most once in each orientation. Since there are at least $8+4s$ such seams, at least $12+6s$ tiles have the even area. This strengthens the $9+3s$ bound there under the extra size hypothesis.
+
+\section*{What remains}
+A mixed triple in the exceptional family must satisfy $t_i^2\equiv n^2\bmod k$ for all three distinct $t_i$ in $[-\sqrt{kD},\sqrt{kD}]$. For example, if an odd prime power $P\mid k$ is coprime to $n$ and $P>2\sqrt{kD}$, there are at most two such integers. Indeed the only roots modulo $P$ are $\pm n$, and each residue occurs at most once. All three-sided seams must then have a common area within each seam. The obstruction to a global lower bound is that equal-area triples are allowed, and above-mean tiles might participate only in longer wall relations. The theorem makes no assertion that these possibilities are rare.
+
+\begin{thebibliography}{9}
+\bibitem{Pila} J. Pila, \href{https://www.numdam.org/article/AST_1995__228__183_0.pdf}{Density of integral and rational points on varieties}, Ast\'erisque 228 (1995), 183--187, Theorem A.
+\end{thebibliography}
+\end{document}

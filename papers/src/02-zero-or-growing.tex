@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor,enumitem}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pp}{\mathbb P}
+\newcommand{\ee}{\mathbb E}
+\newcommand{\bb}{\mathbf 1}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Z}{\mathbb Z}
+\DeclareMathOperator{\rad}{rad}
+\setlist{nosep}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.4em}Zero or growing\\[2pt]\large A density gap for the Mondrian art problem}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+\begin{abstract}
+An integer square is cut into at least two axis-parallel integer rectangles, no two congruent even after rotation. Its score $M(n)$ is the least possible spread of tile areas. We give an argument that the set of sides admitting \emph{any} tiling with positive spread at most $(\log n)^a$ has density zero for every $0<a<3-2\sqrt2$. The analogous exceptional set among primes has relative density zero. In particular $M$ is unbounded even on prime sides. Together with an explicit perfect example, this gives two sets of positive natural density, one of score zero and one on which the scores tend to infinity. We also give a short proof of the seven-tile conjecture of O'Kuhn and Slaughter. These are proposed proofs for review. No claim of priority or formal verification is intended.
+\end{abstract}
+
+\section{What changes when perfect tilings exist?}
+For a tiling $P$ put $d(P)=\max_i A_i-\min_i A_i$, where $A_i$ are its tile areas. Use $M_k(n)$ for the minimum with exactly $k$ tiles, with value $+\infty$ for an empty class. Write $M(n)=\min_{k\ge2} M_k(n)$ for $n\ge3$. All logarithms are natural.
+
+\begin{theorem}[Gap]\label{gap}
+For any fixed $0<a<3-2\sqrt2$, as $X\to\infty$, the number of $n\in[X,2X)$ admitting a tiling $P$ with
+\[
+             0<d(P)\le (\log(2X))^a
+\]
+is $o(X)$. This also holds for the union of these exceptions up to $X$, using the threshold $(\log n)^a$ at each $n$. Among primes in $[X,2X)$ the number of exceptions is $o(X/\log X)$. Thus $M(p)>(\log p)^a$ for a relative density one set of primes, since a prime side cannot be perfect by the argument of Section~\ref{zeros} (or directly from $k\mid p^2$ and the number of shapes).
+\end{theorem}
+\begin{theorem}[Two populations]\label{pop}
+The set $Z=\{n:M(n)=0\}$ has natural density $1/1{,}601{,}600\le\delta< 1/2$, using the accompanying witnesses. If $N$ is any perfect side, then $\delta\ge1/N$. For any fixed integer $b\ge0$, the set $\{n:M(n)\le b\}$ has the same density $\delta$. In particular
+\[
+\liminf_{n\to\infty}M(n)=0,\qquad \limsup_{n\to\infty}M(n)=+\infty
+\]
+using the accompanying witnesses. For every $a$ as in Theorem~\ref{gap}, the mean of $M(n)$ up to $X$ is $\gg(\log X)^a$.
+\end{theorem}
+Lebowitz-Lockard and Tenenbaum \cite[Thm.~1.2]{LLT} already proved upper density less than one for perfect sides. Section~\ref{zeros} gives a direct proof of natural density using a divisibility observation from the companion construction. The inclusion of positive defects is the central issue here. A positive spread can occur even on a board with $M(n)=0$.
+
+\paragraph{Plan.}
+An almost equal-area tiling with few pieces is rigid. One layout gives very few possible side lengths in a dyadic interval. With many pieces, writing $kA=n^2+c$ makes each dimension of a tile of area $A$ a divisor of a small shift of $n^2$. Counting a single shift loses too much. Instead we use conservation of area, which forces positive and negative shifts to compensate each other. After conditioning on $n$ modulo $k$, their divisor counts can be estimated together. The shifts $-j^2$ need special treatment because $n^2-j^2$ factors. Appendix~\ref{analytic} derives all the estimates from the unweighted first moment of the Erdős--Hooley function, Siegel--Walfisz, and elementary tools.
+
+\section{A quantitative form of rigidity}\label{rigid}
+For a tiling of the unit square use the vertical walls as vertices, including the left and right boundaries. A wall is a maximal connected vertical segment of tile boundaries. Each tile is a directed edge from its left wall to its right wall. Its width $x_i$ is a potential difference and its height $y_i$ is a flow. Incoming heights and outgoing heights sum to the same wall length at every interior vertex. At the two boundary vertices the total flow is one. This description works also at four-way junctions. It is the network description of rectangle tilings, cf.~\cite{AK}.
+
+\begin{lemma}\label{stability}
+For two realizations of the same network in the unit square, write $a_i=x_i y_i$ and $a'_i=x'_i y'_i$. If every area is at least $1/(2k)$, then
+\[
+ \max_i\max\{|x_i-x'_i|,|y_i-y'_i|\}
+       \le 2k^{3/2}\max_i |a_i-a'_i|.
+\]
+\end{lemma}
+\begin{proof}
+Write $u=x-x'$, $v=y-y'$, $s=x+x'$, $t=y+y'$. Then $\sum u_i v_i=0$ by summing the potential differences against a flow of zero divergence. Since $t_i u_i+s_i v_i=2(a_i-a'_i)$,
+\[
+ \sum_i\frac{t_i}{s_i}u_i^2=2\sum_i \frac{u_i(a_i-a'_i)}{s_i}
+ \ \Longrightarrow\
+ \sum_i\frac{t_i}{s_i}u_i^2\le4\sum_i\frac{(a_i-a'_i)^2}{s_i t_i}.
+\]
+Now $s_i t_i\ge(\sqrt{a_i}+\sqrt{a'_i})^2\ge 2/k$ and $s_i\le2$. Interchanging the two axes proves the other estimate.
+\end{proof}
+
+\begin{lemma}\label{small}
+For $kD\le X^2/2$ and $D\ge1$, a fixed network with $k$ edges occurs with $0<d(P)\le D$ at $O(k^{3/2}D)$ distinct integral sides in $[X,2X)$.
+\end{lemma}
+\begin{proof}
+Fix one side $n$ and one tile of width $w$ and area $A\ne n^2/k$ in that realization. Then $g=(w,n)$ divides the nonzero integer $kA-n^2$, hence $g\le kD$. At any other side $m$ with corresponding width $w'$, normalized areas differ from $1/k$ by at most $D/X^2$. Lemma~\ref{stability} gives $|mw-nw'|\le16 k^{3/2}D$. The determinant is a multiple of $g$. For each such value, $m$ belongs to one residue class modulo $n/g$ and hence has at most $1+g$ choices. Multiplication gives the result.
+\end{proof}
+
+For fixed $k,D$ the number of such sides up to $X$ is therefore $O_{k,D}(\log X)$. In fact the graphs are plane bipolar orientations (draw each edge through its tile and contract the walls). The source and sink are on the outside face. They number at most $8^{k+o(k)}$ by the Baxter enumeration \cite[Thm.~2 and (1)]{Bax}, and the standard Baxter number formula giving the same exponential rate. Thus almost every $n$ requires at least $(1-\alpha-o(1))\log n/\log 8$ tiles for any strictly positive defect at most $n^\alpha$, for each fixed $0\le\alpha<1$. For Theorem~\ref{gap} fix a sufficiently small $\epsilon>0$ with $a+\epsilon<3-2\sqrt2$. We need only the elementary bound $(2k+2)^{2k+2}$ obtained by labeling endpoints, including the poles. It gives $X^{o(1)}$ exceptional sides in total for $k<(\log X)^{1-\epsilon}$ and $D=(\log(2X))^a$.
+
+\section{The count with unrestricted tile number}\label{count}
+Put $L=\log X$, $D=(\log(2X))^a$. Group the remaining tile counts in dyadic intervals $K\le k<2K$ starting at $L^{1-\epsilon}$. For any tile area $A$ let
+\[
+ c=kA-n^2,\qquad |c|\le 2KD.
+\]
+There are at most $D+1$ areas. If an area occurs $m$ times, it gives $m$ distinct widths and $m$ distinct heights. Every dimension divides $n^2+c$. In particular
+\[
+ k\le (D+1)\max_{a\le4X^2}\tau(a)=X^{o(1)}
+\]
+by the elementary divisor bound. Consequently every dimension lies in $[X/(4K),2X]$, since $A\ge n^2/k-D$. Let
+\[
+ \Delta(b)=\sup_{u\in\mathbb R}\#\{d\mid b:e^u<d\le e^{u+1}\}.
+\]
+The widths belong to $O(\log(2K))$ intervals of this form. Thus
+\begin{equation}\label{mult}
+ m\ll \log(2K)\Delta(A),\quad
+ \Delta(ab)\le\tau(a)\Delta(b),\quad
+ \Delta(A)\le\Delta(n^2+c).
+\end{equation}
+Indeed each divisor of $ab$ is a product of one divisor from each factor, even without coprimality.
+
+\subsection{Very many tiles}
+For $K>L^{20}$, select a most frequent area, so $m\ge K/(D+1)$. At least one dimension of each of these $m$ tiles satisfies $\tau(d)\ge\sqrt{K/(D+1)}$, because $\tau(A)\le\tau(w)\tau(h)$. These chosen dimensions have multiplicity at most two. Set $\rho_c(d)=\#\{r\bmod d:r^2+c\equiv0\bmod d\}$. For $d\le 2X$, the number of $n\in[X,2X)$ with $d\mid n^2+c$ is at most $3X\rho_c(d)/d$. For $0<|c|\le X$ one has
+\begin{equation}\label{crud}
+ \sum_{d\le2X}\frac{\rho_c(d)\tau(d)}d\le L^{4+o(1)}
+\end{equation}
+by the Euler product bound in Appendix~\ref{analytic}. Summing over the $O(KD)$ nonzero shifts and dividing by $m/2$ bounds the number of boards by
+\[
+ O\left(XD^{5/2}K^{-1/2}L^{4+o(1)}\right).
+\]
+This is summable over these dyadic $K$ with total $o(X/L)$. If $c=0$, then $m\le\tau(n)^2$ and $\sum_{n<2X}\tau(n)\ll XL$ disposes of all such $K$ at once.
+
+\subsection{The two signs of the error}
+Suppose $L^{1-\epsilon}\le K\le L^{20}$, so only $O(\log L)$ intervals remain. Write $u=0$ for all integers and $u=1$ for primes. Put $Y=X/L^u$. Abbreviate $D_c=\Delta(n^2+c)$. Call a nonzero shift \emph{split} if $c=-j^2$ for some integer $j$ and \emph{ordinary} otherwise. Positive shifts are always ordinary.
+
+We record what Appendix~\ref{analytic} gives. Let $c,b$ be distinct nonzero shifts, with $b$ ordinary. For a fixed $k$ and a fixed residue class of $n$ modulo $k$, sum over the boards of the required type in that progression. With negligible exceptions,
+\begin{align}
+ \sum D_b &\le (Y/k)L^{o(1)},&
+ \sum D_c D_b &\le (Y/k)L^{o(1)} &&(c\text{ ordinary}),\label{pair}\\
+ \sum \sqrt{D_c},\quad \sum \sqrt{D_c}\,D_b
+ &\le (Y/k)L^{\theta+o(1)},&&\qquad
+ \theta=2\sqrt2-5/2 &&(c\text{ split}).\label{split}
+\end{align}
+Here $L^{o(1)}$ allows any fixed positive exponent. Use Lemma~\ref{poly} with $H=120$. Even after summing over $k$ and both shifts, with $O(L^{63})$ choices and disjoint residue classes for each choice, all discarded sets together cost $o(X/L)$. Use the common good set throughout.
+
+For any fixed nonzero shift $c$ in range, the admissible residue classes satisfy $k\mid n^2+c$. Summing over $k$ and classes thus costs only
+\begin{equation}\label{rootav}
+ \sum_{K\le k<2K}\frac{\rho_c(k)}k\le L^{o(1)}
+\end{equation}
+by the elementary Euler product at $2K$ in Appendix~\ref{analytic}. This also holds for any nonzero representative $c$ of the same residue that is fixed while summing.
+
+Let $P,N,S,Z_0$ count tiles with positive shift, ordinary negative shift, split shift, and zero shift, respectively. We have both signs since the sum of all shifts is zero and the spread is positive. Some group has size at least $k/4$.
+
+\paragraph{Zero shift.}
+If $Z_0\ge k/4$, then $K\ll (\log L)\Delta(n^2)$. But $\Delta(n^2)\le\tau(n)\Delta(n)$. For prime $n$ this is bounded. For general $n$, we have $\tau(n)\le L^{0.9}$ and $\Delta(n)\le L^{0.05}$ outside a set of $o(X)$ integers, by the normal order of the divisor function and \cite[Thm.~1]{KT}. Take $\epsilon<0.01$. Alternatively the first estimate follows by summing $\sqrt{\tau(n)}$: its harmonic sum to $2X$ is $\le L^{\sqrt2+o(1)}$ by Euler products, and expanding $\log n$ over exact prime powers gives an ordinary sum $\ll XL^{\sqrt2-1+o(1)}$ by Chebyshev's bound.
+
+\paragraph{An ordinary group and its compensation.}
+Suppose $N\ge k/4$, or $P\ge k/4$ with $S=0$. In the first case let $1\le r\le k$ be the smallest positive representative of $n^2\bmod k$. All negative shifts have magnitude at least $r$. Every positive shift is at most $kD$, so $P\ge r/(4D)$ and $NP\ge kr/(16D)$. In the second case take $r$ representing $-n^2\bmod k$ and exchange signs. Then $NP$ has the same lower bound because $S=0$.
+
+Fix the sign and $r$. For each $k$, there are $O(D)$ shifts of each sign in the prescribed residue class and range. By \eqref{mult}, $NP$ is at most $O((\log L)^2)$ times a sum of $O(D^2)$ products $D_cD_b$ with both shifts ordinary. Sum using \eqref{pair} and \eqref{rootav} with the representative $\pm r$. Dividing by $Kr/(16D)$ and summing over $r\le 2K$ bounds the board count by
+\[
+         Y L^{o(1)}\frac{D^3}{K}\sum_{r\le 2K}\frac1r=o(Y/\log L).
+\]
+
+\paragraph{Many positives in the presence of a split shift.}
+If $P\ge k/4$ and $S>0$, choose a split shift $-j^2$ with $1\le j\le\sqrt{2KD}$. Fix $j$. For each $k$ there are $O(D)$ possible positive shifts, all congruent to $-j^2$ modulo $k$. Sum $P$ using \eqref{mult}, \eqref{pair} and \eqref{rootav} with $c=-j^2$. The board count after summing over $j$ is at most
+\[
+                 Y L^{o(1)}\sqrt{KD}\,D/K=o(Y/\log L).
+\]
+
+\paragraph{Many split tiles.}
+Suppose $S\ge k/4$. Write $m_j$ for the number of tiles with shift $-j^2$. For a fixed $j$ and $k$, put $B_j=\sum_b D_b$, where $0<b\le kD$ and $b\equiv-j^2\pmod k$. When $m_j>0$ we have both
+\[
+ m_j\ll (\log L)D_{-j^2},\qquad
+ m_j j^2\le kD P\ll kD(\log L) B_j .
+\]
+The second inequality comes from total area. Taking a geometric mean gives
+\[
+ \frac{m_j}k\ll \frac{\log L}j\sqrt{D/K}\,\sqrt{D_{-j^2}}\sqrt{B_j}.
+\]
+On each relevant progression apply Cauchy--Schwarz with weight $W=\sqrt{D_{-j^2}}$. By \eqref{split},
+\[
+ \sum W\sqrt{B_j}\le (\sum W)^{1/2}(\sum W B_j)^{1/2}
+ \le (Y/k)L^{\theta+o(1)}D^{1/2}.
+\]
+Sum over classes and $k$ by \eqref{rootav}, then over $j$. Each board in this case contributes at least $1/4$ to the sum of the fractions $m_j/k$ for a witnessing tiling. Thus their number is at most
+\[
+        Y L^{\theta+o(1)}\frac D{\sqrt K}
+                   \sum_{1\le j\le\sqrt{2KD}}\frac1j
+       \le Y L^{a-(3-2\sqrt2)+\epsilon/2+o(1)}=o(Y/\log L).
+\]
+This finishes Theorem~\ref{gap} on summing the dyadic intervals. Passing to initial intervals uses a geometric sum.
+
+\section{The density of zero scores}\label{zeros}
+Call a perfect side primitive if no proper divisor is a perfect side. Let $P^+(n)$ denote the largest prime factor of $n$. The key elementary fact is
+\[
+ n\text{ primitive}\ \Longrightarrow\ P^+(n)\le k\le\tau(n^2).
+\]
+For the left inequality take a prime $p\mid n$. Suppose $p>k$. Since $kA=n^2$, writing $p^a\Vert n$ gives $p^{2a}\Vert A$. Weight each unit row numbered $1,\ldots,n$ by $p$ if its index is divisible by $p$, and by zero otherwise. The weighted area of the board is $n^2$. A tile whose height is divisible by $p$ contributes exactly $A$. Any other tile has width divisible by $p^{2a}$ and contributes a multiple of $p^{2a+1}$. Reducing modulo $p^{2a+1}$ gives $\#\{i:p\mid h_i\}\equiv k\pmod p$. Thus every height is divisible by $p$. The same holds for widths. All coordinates are integers, and indeed divisible by $p$, by adding side lengths from the boundary on generic lines. Dividing by $p$ contradicts primitivity. The right inequality follows from distinct widths dividing $n^2$.
+
+This criterion gives a convergent series. Writing $n=pm$ with $p=P^+(n)$, submultiplicativity gives
+\[
+ \sum_{n\ {\rm primitive}}\frac1n
+ \le 3\sum_p\frac1{p^2}
+ \prod_{q\le p,\ q\ {\rm prime}}\left(\sum_{a\ge0}\frac{2a+1}{q^a}\right)
+ \ll \sum_p\frac{(\log(2p))^3}{p^2}<\infty.
+\]
+The finite unions of multiples of primitive sides approximate $Z$ in upper density by the tail of this series. Thus the natural density exists. The files \texttt{24.csv} and \texttt{26.csv} give perfect sides $4{,}435{,}200$ and $2{,}402{,}400$, verified by \texttt{check.py}. The density of their combined multiples is the sum of their reciprocals minus the reciprocal of their least common multiple, giving $1/1{,}601{,}600$.
+
+For the opposite direction, the following parity argument comes from the companion work on perfect tilings. Count tile corners as $4k=4+2t+4s$, where $t$ is the number of T-junctions (including the outer boundary), and $s$ the number of crossings. Stop straight interior seams at crossings but continue straight through T-junctions. The number of seams is $(t+4s)/2=k-1+s$. Every internal tile side belongs to exactly one seam. Since more than four tile sides are on the outer boundary, some seam uses fewer than four sides. Two would force congruence by equality of area. Thus one length is the sum of two others. At least one of the three is even, so $A$ and $n$ are even. This gives $\delta\le 1/2$. Strictness follows below. The mean estimate follows by Theorem~\ref{gap} on $[X/2,X)$.
+
+\begin{corollary}[Every arithmetic progression]\label{ap}
+Fix $m\ge1$ and a residue $a\bmod m$, and put $d=\gcd(a,m)$. If $d$ is perfect then every side in this progression is perfect. Otherwise a positive proportion of the progression has scores above $(\log n)^b$ for each prescribed $0<b<3-2\sqrt2$. In particular $\delta<1/2$ by taking the even progression.
+\end{corollary}
+\begin{proof}
+For a nonperfect $d$ (including 1 and 2), take $n=dv$ with $v\equiv a/d\pmod{m/d}$ and require that $v$ have no prime factor $\le y$. For fixed large $y$ these sides have density $\gg_m1/\log y$ by the Chinese remainder theorem and Mertens' product estimate. Any primitive perfect divisor of such an $n$ must have a prime factor exceeding $y$, since it cannot divide $d$. By the convergent-series estimate above these multiples have upper density $O((\log y)^3/y)$. Fix $y$ large enough. A positive proportion remains, and Theorem~\ref{gap} removes only a zero-density subset. The same series proof gives existence of relative densities in every progression.
+\end{proof}
+
+The density $\delta$ is computable in principle. Even the tail over large primes can be bounded effectively by the displayed elementary Euler product, or by explicit partial products plus elementary prime estimates. For each remaining finite set of primes, very high prime powers divide a set of arbitrarily small upper density by the geometric series. This leaves a finite list of sides, each testable by exhaustive enumeration, followed by a finite union of residue classes. This argument gives no practical runtime estimate.
+
+\paragraph{A consequence for neighboring boards.}
+The sides one below and one above each perfect side are odd, so both have positive score when they are at least three. Theorem~\ref{gap} implies that apart from a zero-density set of exceptions, these two neighbors each have score above $(\log(n\pm1))^a$. In particular the absolute first differences are unbounded, even on a set of positive density. The conclusion also holds for almost every multiple of either verified side $N$, in relative density.
+
+\section{Exactly seven rectangles}\label{seven}
+\begin{theorem}\label{sevenThm}
+If $n\to\infty$ through any sequence of seven-tile Mondrian tilings with $d(P)=o(n)$, all sufficiently late tilings are, up to a symmetry, members of the two-parameter family of O'Kuhn and Slaughter \cite[(1)--(3)]{OS}. Consequently
+\[
+                \liminf_{n\to\infty} M_7(n)=280.
+\]
+The same liminf holds for the minimum over $2\le k\le7$.
+\end{theorem}
+\begin{proof}
+Suppose there is an infinite sequence outside the family. Normalize to the unit square. Pass to a subsequence with fixed wall incidences and convergent positions and dimensions, using compactness. All limiting areas are $1/7$, so no tile degenerates. Disjoint interiors and full area persist. Even if wall segments join in the limit, the original network potential and flow equations hold by continuity. Lemma~\ref{stability} gives errors $O(d(P)/n^2)$ for normalized dimensions compared with their limits. The unscaled errors are therefore $o(1)$. Two congruent limit tiles would give two congruent integer tiles eventually, even if rotation is needed. Thus the limit is a real perfect Mondrian tiling.
+
+Dalfó, Fiol, López and Martínez-Pérez \cite[Secs.~2, 4.1, Table~2]{DFLM} exclude two through six tiles on any rectangle and classify the seven-tile real square up to symmetry. It is proper, since a rectangular block would be a smaller example. In their orientation, put $q=n/105$ and $p=\sqrt{19}\,q$. The limiting dimensions scaled by $n$ are given by this table:
+\[
+\begin{array}{c|cc}
+ i&w_i&h_i\\ \hline
+1&7(8q+p)&5(8q-p)\\
+2&7(7q-p)&15(7q+p)/2\\
+3&7(7q+p)&15(7q-p)/2\\
+4&7(8q-p)&5(8q+p)\\
+5&63q&25q\\
+6&7(p-q)&25(p+q)/2\\
+7&7(p+q)&25(p-q)/2
+\end{array}
+\]
+Every rational linear relation on the displayed two-dimensional space holds \emph{exactly} for the integer dimension vector eventually. Indeed clear denominators in a finite basis of relations and use that the resulting integers tend to zero. Include $n=105q$ as a coordinate. Hence the actual dimensions have this form for some real $p,q$. Since $63q,25q$ are integers, $q$ is an integer. The first row gives $7p,5p$ integral, hence $p$ integral. The second row forces $p\equiv q\bmod 2$. The limiting ratio gives $q<p<7q$ for large $n$. Positions agree as well, since each coordinate is a sum along a fixed wall path, or by following a line through an interior point of the limiting tile avoiding all vertices. The limit in Table~2 has only T-junctions, so those line orders persist. This contradicts exclusion from the family.
+
+Writing $E=p^2-19q^2$, the areas differ from $1575q^2$ by $-35E,-105E/2,0,175E/2$ with multiplicities $2,2,1,2$. Hence $d=140|E|$. The integer $E$ is even and nonzero. Equality $d=280$ occurs infinitely often by taking $p+q\sqrt{19}=(13+3\sqrt{19})(170+39\sqrt{19})^s$ for $s\ge0$. The norm is $-2$, the ratio tends to $\sqrt{19}$, and distinct limiting shapes guarantee noncongruence eventually. The layouts are those in \cite[Thm.~1]{OS}. The same compactness argument rules out $o(n)$ spreads for any fixed $2\le k\le6$.
+\end{proof}
+Here we interpret \cite[Conjecture~1]{OS} with the seven-tile restriction in its text. The unrestricted formula using $M(n)$ has liminf zero. Both parameters in the displayed recurrence are odd by induction. Thus every side $105q$ there is odd. The parity argument above rules out a zero optimum. This gives $1\le\liminf_{n\to\infty,\,M(n)>0}M(n)\le280$. Paper 12 now proves equality at the lower end by a different construction. The upper bound $280$ and the computation within the family are theirs. The additional step is forcing that family from all possible low-defect tilings.
+
+\appendix
+\section{Uniform divisor estimates}\label{analytic}
+This appendix proves the uniformity used in Section~\ref{count}. The parameters $B,H,\eta$ below are arbitrary fixed positive constants. All $o(1)$ terms are uniform in the indicated ranges, with $X\to\infty$, $L=\log X$. We only use powers of $\log X$ with very small savings. No effective threshold is asserted.
+
+\subsection{Congruence roots}
+The Chinese remainder theorem makes $\rho_c$ multiplicative. For $p\nmid 2c$, $\rho_c(p^a)=1+(\frac{-c}{p})$ for all $a\ge1$. For any prime $p$ and any $a\ge1$,
+\[
+ \rho_c(p)\le2,\qquad \rho_c(p^a)\le4p^{\lfloor a/2\rfloor}.
+\]
+Indeed if $p^a\mid c$ the roots are multiples of $p^{\lceil a/2\rceil}$. Otherwise $v_p(c)=2b<a$ is necessary, and after removing $p^{2b}$ the unit congruence has at most four roots, with $p^b$ lifts each. For $s=0,1$ and $c\ne0$ the contributions of prime powers $a\ge2$ to the Euler product bounding
+\[
+ \sum_{d\le T}\frac{\rho_c(d)\tau(d)^s}{d}
+\]
+cost at most $(\log\log(10+|c|))^{O(1)}$ up to a constant. Their local sum is $O(1/p^2)$ off $2c$ and $O(1/p)$ on $2c$. Use $\sum_{p\mid 2c}1/p\le\log\log\log(30+|c|)+O(1)$, obtained by splitting at $\log(3+|c|)$. The prime terms cost at most $O((\log(2T))^{2^{s+1}})$ by Mertens' estimate. This proves \eqref{crud} and \eqref{rootav}.
+
+If $0<|c|\le L^B$ and $-c$ is not a square, the character at odd primes is a nonprincipal quadratic character of modulus at most $4|c|$ (one can use $8|c|$). For fixed $0<\eta<1/2$ and $w=\exp(L^\eta)$, Siegel--Walfisz \cite{SW} and partial summation give, uniformly for $t\ge w$,
+\begin{equation}\label{sw}
+ \sum_{t<p\le et}\frac{\rho_c(p)}p
+   =\left(1+O_{B,\eta}((\log t)^{-2})\right)\sum_{t<p\le et}\frac1p .
+\end{equation}
+Indeed $8|c|\le(\log t)^{(B+1)/\eta}$ and the unweighted sum is asymptotic to $1/\log t$. If $-c$ is a nonzero square, then $\rho_c(p)=2$ throughout the same range. Write $\lambda=1$ in the nonsplit case and $\lambda=2$ in the split case.
+
+\subsection{Moments with a harmonic weight}
+The sole input about $\Delta$ is the unweighted mean bound of Koukoulopoulos--Tao \cite[Thm.~1]{KT}, giving by partial summation
+\[
+          \sum_{s\le X}\frac{\Delta(s)}s\le L^{1+o(1)}.
+\]
+For squarefree $s$ and $z=\sqrt2$, expand $z^{\omega(s)}=\sum_{d\mid s}(z-1)^{\omega(d)}$ and use $\Delta(s)\le 2^{\omega(d)}\Delta(s/d)$. Thus
+\[
+ \sum_{s\le X}^{*}\frac{z^{\omega(s)}\Delta(s)}s
+ \le \left(\sum_{d\le X}^{*}\frac{(2z-2)^{\omega(d)}}d\right)
+      \sum_{v\le X}\frac{\Delta(v)}v
+ \le L^{2z-1+o(1)},
+\]
+where stars restrict to squarefree integers. Cauchy--Schwarz and another Euler product give
+\[
+ \sum_{s\le X}^{*}\frac{2^{\omega(s)}\sqrt{\Delta(s)}}s
+ \le\left(\sum_{s\le X}^{*}\frac{z^{\omega(s)}\Delta(s)}s\right)^{1/2}
+     \left(\sum_{s\le X}^{*}\frac{(4/z)^{\omega(s)}}s\right)^{1/2}
+ \le L^{2\sqrt2-1/2+o(1)}.
+\]
+Set $t=1,\beta=1$ for ordinary shifts ($\lambda=1$), and $t=1/2,\beta=2\sqrt2-1/2$ for split shifts ($\lambda=2$). Thus $\beta-\lambda$ equals $0$ or $\theta$ respectively.
+
+For $w<y\le X$, with $0<|c|\le L^B$, we claim
+\begin{equation}\label{transfer}
+ \sum_{\substack{s\le X^{1/10},\ s\ {\rm squarefree}\\p\mid s\,\Rightarrow\,w<p\le y}}
+          \frac{\rho_c(s)\Delta(s)^t}s\le L^{\beta+o(1)} ,
+\end{equation}
+with the parameters just specified. In the split case this follows immediately from the squarefree estimate above. Here is a comparison in the nonsplit case, so we do not need uniformity of the implied constant in a polynomial mean-value theorem.
+
+Terms with $h=\omega(s)>(\log L)^2$ are negligible by $\Delta(s)\le 2^h$ and the exponential series with parameter $2^{1+t}\sum_{p\le X}1/p=O(\log L)$. For each remaining $h$, order the $h$ distinct prime factors, dividing by $h!$, and specify their intervals $(we^i,we^{i+1}]$. Use the full intervals in upper bounds. If the list occurs for one $s\le X^{1/10}$, all replacement products are at most $e^h X^{1/10}\le X$. Replacing each prime by another in its interval changes every log divisor by at most $h$. The corresponding values of $\Delta$ differ by a factor at most $2h+2$, by covering an interval of length $2h+1$ by unit intervals.
+
+The total weighted reciprocal mass of tuples for the list is bounded by the product of interval masses in \eqref{sw}, allowing repetitions. This is at most $(1+o(1))$ times the product for weight one. Excluding repeated primes in the unweighted product loses a relative $O(h^2 L/w)=o(1)$ by the union bound, since each interval mass is $\gg 1/L$. Comparing the maximal and minimal $\Delta^t$ for the list and summing proves \eqref{transfer}. Each unweighted ordered tuple is counted for just one list.
+
+\subsection{One or two shifts on a progression}
+\begin{lemma}\label{poly}
+Take $m=1$ or $2$ distinct shifts $0<|c_i|\le L^B$, $1\le k\le L^B$, and choose $n$ uniformly from $[X,2X)\cap(r+k\Z)$ for any $r$. Write $I_0(n)=1$ and $I_1(n)=\bb_{\{n\text{ prime}\}}$. Use the parameters $t_i,\beta_i,\lambda_i$ specified above. For any fixed $\eps,H>0$ one can discard a set of probability $\ll L^{-H}$ so that, for $u=0,1$,
+\[
+        \ee\left[\bb_{\rm good} I_u(n)\prod_i\Delta(n^2+c_i)^{t_i}\right]\le L^{\sum_i(\beta_i-\lambda_i)-u+\eps}
+\]
+for sufficiently large $X$. The expectation is over integers in the progression, even for $u=1$.
+\end{lemma}
+\begin{proof}
+Write $Q_i=n^2+c_i$, $\rho_i=\rho_{c_i}$, $w=\exp(L^\eta)$ and $y=X^{1/(\log L)^2}$. We will take $\eta>0$ small. For divisibility conditions $d_i\mid Q_i$ let $g(d_1,\ldots,d_m)$ be the fraction of one complete period of the progression where they hold. With $d=\prod d_i\le X^{1/2}$ their probability is $g(d_1,\ldots,d_m)(1+O(kd/X))$, by counting each permitted residue. The function $g$ factors over primes by CRT on the progression index. For a single condition $d_i\mid Q_i$ write $g_i(d_i)$. Then $g_i(d_i)\le(d_i,k)\rho_i(d_i)/d_i$, with equality if $(d_i,k)=1$.
+
+For each $Q=Q_i$ with $\rho=\rho_i$, we remove three exceptional sets, each of probability $O(L^{-H})$.
+\begin{enumerate}[label=(\roman*)]
+\item The part of $Q$ supported on primes $\le y$ exceeds $X^{1/10}$. Multiplying these prime factors until the threshold is crossed yields a divisor in $(X^{1/10},X^{1/5}]$. With $\sigma=1/\log y$ its probability is at most
+\[
+ 2k X^{-\sigma/10}\prod_{p\le y}\left(1+\sum_{a\ge1}
+                   \rho(p^a)p^{-a(1-\sigma)}\right).
+\]
+The product is $L^{O(1)}$ by the prime-power bounds above ($p^\sigma\le e$ and the ramified $a=2$ terms are $O(1/p)$). The exponential factor is $\exp(-(\log L)^2/10)$.
+\item Some $w<p\le y$ has $p^2\mid Q$. The probability is $\ll\sum_{p>w}2/p^2$, since $p\nmid 2kc$.
+\item More than $\gamma\log L$ prime factors of $Q$, counted with multiplicity, exceed $y$, where $\gamma>0$ is fixed and small. The smallest $s=\lfloor\gamma\log L/30\rfloor$ of them have product $\le X^{1/5}$ since $Q<X^3$. For any fixed $z>1$, summing the probabilities for these possible products costs at most
+\[
+ 2z^{-s}\prod_{y<p\le X^3}\left(1+\sum_{a\ge1}2z^a/p^a\right)
+ \le z^{-s}(\log L)^{O_z(1)}.
+\]
+Use Mertens' estimate, then choose $z$ sufficiently large depending on $H,\gamma$.
+\end{enumerate}
+
+On the remaining set write $Q_i=U_i S_i R_i$, using primes $\le w$, in $(w,y]$, and $>y$, respectively. Then $S_i$ is squarefree, $U_i S_i\le X^{1/10}$, and
+\[
+ \Delta(Q_i)^{t_i}\le L^{\gamma\log 2}\tau(U_i)^{t_i}\Delta(S_i)^{t_i}.
+\]
+For $p>w$ the roots of the different shifts are disjoint modulo $p$ since $p>|c_i-c_j|$, and none are zero. Thus the $S_i$ are pairwise coprime.
+
+For each $d_i\mid U_i$ and possible $S_i=s_i$ we need the probability of $d_i s_i\mid Q_i$ for all $i$ with no other prime in $(w,y]$ dividing any $Q_i$. For $u=1$ we also exclude $p\mid n$ at those primes. Let $\mathcal P$ be those primes in the interval not dividing any $s_i$. Use inclusion-exclusion through an even order $2\lfloor(\log L)^{3/2}\rfloor$. All moduli are $\le X^{1/5}y^{2(\log L)^{3/2}}\le X^{1/2}$ for large $X$. Put
+\[
+       G=g(d_1,\ldots,d_m)\prod_i\rho_i(s_i)/s_i .
+\]
+The total error from the period approximation is $\ll GkX^{-1/2}\prod_{p\in\mathcal P}(1+5/p)$. The tail of the product expansion relative to $G$ is smaller than any fixed negative power of $L$ by the exponential series with parameter $\sum_{p\in\mathcal P}5/p=O(\log L)$. Since the product of the sieve factors is at least $L^{-O(1)}$, the probability is at most
+\[
+ 2G\prod_{p\in\mathcal P}\left(1-\frac{u+\sum_i\rho_i(p)}p\right)
+ \le G L^{-(u+\sum_i\lambda_i)(1-\eta)+o(1)} .
+\]
+Use \eqref{sw} summed over log intervals, Mertens' estimate and $\sum_i\omega(s_i)/w=o(1)$. The reciprocal mass is $\log\log y-\log\log w+O(1)=(1-\eta+o(1))\log L$.
+
+Finally expand $\tau(U_i)^{t_i}=\sum_{d_i\mid U_i} f_i(d_i)$ with $f_i$ multiplicative and $f_i(p^a)=(a+1)^{t_i}-a^{t_i}\le1$ for $a\ge1$. We claim
+\[
+ \sum_{d_1,\ldots,d_m:\ p\mid\prod d_i\Rightarrow p\le w}
+                   g(d_1,\ldots,d_m)\prod_i f_i(d_i)\le L^{6\eta+o(1)}.
+\]
+Off the primes dividing $2k\prod c_i\prod_{i<j}(c_i-c_j)$ only one exponent can be positive. Thus the local factor is $\le1+4/p+O(1/p^2)$. At the exceptional primes not dividing $k$, group exponent tuples by their maximum $a\ge1$. There are at most $2a+1$ tuples and the fraction is at most $2/p$ for $a=1$ and $4p^{-a/2}$ otherwise, so the factor is $1+O(1/p)$. These primes contribute $L^{o(1)}$ by the reciprocal-prime bound above. For $p^\nu\Vert k$ use the bound $\min(1,4p^{\nu-a/2})$ instead, giving $O((1+\nu)^2)$ per prime and $L^{o(1)}$ in total by the divisor bound.
+
+Sum over the $s_i$ by \eqref{transfer}, dropping coprimality for an upper bound. Combining these inequalities gives an exponent at most
+\[
+ m\gamma\log2+6\eta-(u+\textstyle\sum_i\lambda_i)(1-\eta)+\sum_i\beta_i+o(1).
+\]
+Take $\gamma,\eta$ small enough in terms of $\eps$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AK} A. Abrams and R. Kenyon, \href{https://arxiv.org/abs/1505.05785}{Fixed-energy harmonic functions}, especially the rectangle network interpretation.
+\bibitem{Bax} N. Bonichon, M. Bousquet-Mélou and É. Fusy, \href{https://arxiv.org/abs/0805.4180}{Baxter permutations and plane bipolar orientations}, Theorem 2.
+\bibitem{DFLM} C. Dalfó, M. A. Fiol, N. López and A. Martínez-Pérez, \href{https://arxiv.org/abs/2007.09643}{Decompositions of a rectangle into non-congruent rectangles of equal area}, \emph{Discrete Mathematics} 344 (2021), 112389.
+\bibitem{KT} D. Koukoulopoulos and T. Tao, \href{https://arxiv.org/abs/2306.08615}{An upper bound on the mean value of the Erdős--Hooley Delta function}, v4, Theorem 1.
+\bibitem{LLT} N. Lebowitz-Lockard and G. Tenenbaum, \href{https://tenenb.perso.math.cnrs.fr/PPP/Mondrian.pdf}{On solutions to the Mondrian Puzzle}, 22 October 2026.
+\bibitem{OS} C. O'Kuhn and F. Slaughter, \href{https://arxiv.org/abs/2610.19193}{A bounded-defect construction for the Mondrian art problem}, v1, October 2026.
+\bibitem{SW} Siegel--Walfisz theorem in character form. See R. C. Vaughan, \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{notes on Bombieri's theorem}, p.~2.
+\end{thebibliography}
+\end{document}

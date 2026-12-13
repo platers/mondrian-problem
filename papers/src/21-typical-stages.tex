@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,top=.9in,bottom=.94in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-2.5em}The cost of a cutting stage\\[2pt]\large Prime sides, medians and the distribution of Mondrian scores}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+Let $G_j(n)$ be the minimum area spread in an integer Mondrian tiling of the $n$ by $n$ square using at most $j$ stages of parallel guillotine cuts. Parallel cuts in each current rectangle may be made together. The common axis alternates and skips are permitted. As always the final rectangles are pairwise noncongruent even up to rotation and at least two tiles are needed.
+\begin{theorem}\label{main}
+For each fixed $h\ge1$, put $d=2^h$,
+\[
+             \theta=\frac12+\frac1{6d},\quad
+             \nu=\frac12+\frac1{4(d+1)},\quad
+             E(b)=2-(4d+3)(2b-1).
+\]
+For $\theta\le b\le\nu$ and every fixed $\eps>0$, at most $O_{h,b,\eps}(P^{E(b)})$ integers $n\in[P,2P)$ have
+\[
+                         G_{2h+4}(n)>n^{b+\eps}.
+\]
+In particular on almost all prime sides, both $2h+4$ and $2h+5$ stages have exponent exactly $\theta$.
+\end{theorem}
+Here the last assertion means that for each fixed tolerance the fraction of primes in the interval with exponent outside the tolerance tends to zero. Paper 17 proves the lower bound on every sufficiently large prime, and the upper bound at $\nu$ on every large side. For $h=1$ it already gives the exact exponent $7/12$ on every prime in this asymptotic sense.
+\[
+\begin{array}{c|cccc}
+ \text{Stages}&\text{Best subsequence}&\text{Typical prime}&
+       \text{Uniform upper}& E(\theta)\\
+ \hline
+ 6,7&4/7&7/12&7/12&\text{no exceptions needed}\\
+ 8,9&8/15&13/24&11/20&5/12\\
+ 10,11&16/31&25/48&19/36&13/24\\
+ 12,13&32/63&49/96&35/68&29/48\\
+ 2h+4,2h+5&2/(4-1/d)&\theta&\nu&2/3-1/d
+\end{array}
+\]
+The new ingredient is a mean square on an arbitrary set of possible bad sides. Averaging on the entire interval would suffice for the density result. Keeping the set arbitrary gives the explicit exceptional exponent. We use Sections 4--6 of Paper 17. Sections 4 and 5 below give a separate lower-bound argument on composite sides and determine the median exponent.
+
+\section{Ratios with many possible denominators}
+We use $\lesssim$ to allow a factor $P^{o(1)}$. Let $\mathcal B\subset[P,2P)$ consist of $J$ integers. For $1\le H\le P$ and $A$ a positive power of $P$ up to fixed factors, consider a sum with complex coefficients $|a_{n,m}|\le P^{o(1)}$ supported on $n\in\mathcal B$ and positive integers $m\asymp A$.
+\begin{lemma}\label{ratios}
+The following estimate is uniform over all these supports and coefficients.
+\[
+ \int_{-H}^{H}\left|\sum_{n,m}a_{n,m}(m/n)^{i\tau}\right|^2d\tau
+      \lesssim (JA)^2\left(1+\frac{\sqrt{PH}}{A\sqrt J}\right).
+\]
+\end{lemma}
+\begin{proof}
+Majorize the indicator of the interval by a constant times
+$(\sin(\tau/(2H))/(\tau/(2H)))^2$. Its Fourier transform is supported in $[-1/H,1/H]$ and bounded by $O(H)$, by convolution of two interval indicators. On expansion we need only count pairs with
+\[
+                         |m'/m-n'/n|\ll 1/H .
+\]
+Group the reduced fractions $m'/m$ by dyadic denominator $U\ll A$. Each occurs at most $O(A/U)$ times and distinct fractions in a group are separated by $\gg U^{-2}$. For $U\ge\sqrt H$, at fixed $n,n'$ there are $O(U^2/H)$ choices. Thus this range contributes $O(J^2 A^2/H)$ pairs summed geometrically.
+
+For $U<\sqrt H$ there are $O(1)$ fractions per pair $n,n'$. Conversely for fixed $n$ each of $O(U^2)$ fractions leaves $O(P/H)$ possible $n'$, since $H\le P$. Hence the count for this group is
+\[
+              \ll\frac{JA}{U}\min(J,U^2P/H)
+                         \le JA\sqrt{JP/H}.
+\]
+Sum the groups, multiply by $H$ and use the coefficient bound.
+\end{proof}
+
+\section{Finding rows on one board in any large set}
+It suffices to treat $\theta\le b<\nu$. Choose $b'$ strictly between $b$ and $\nu$, arbitrarily close to $b$, and set
+\[
+    \lambda=d(2b'-1),\quad a=b'-\lambda,\quad x=1-a,\quad t=2-2b',
+       \qquad u=b'+x+\lambda-t=(2d+1)(2b'-1).
+\]
+Then $\lambda>1/3$, $a>0$, $\lambda<t<1$, and
+\[
+              x+\lambda-t>a,\qquad 1+t-2u=E(b')<E(b).
+\]
+We will show that any set $\mathcal B$ of at least $P^{E(b)}$ sides in $[P,2P)$ contains a side with the required drawing. Fix the common scales
+\[
+      N=P^{b'},\quad M\sim P^a,\quad R=N/M,\quad
+      T=P^t,\quad \delta=R/T .
+\]
+Here $M$ is the number of initial rows, an integer that can be constrained to be a multiple of any fixed integer. For $n\in\mathcal B$ take $X_n=n/M$, $V_n=X_n\delta$. For integer counts $K\in[N,2N]$ use the row lattice of points
+\[
+                   (y/X_n,\ (Ky/n-k)/\delta),\qquad y,k\in\Z .
+\]
+Its covolume is $1/V_n$ and $(n,K)$ maps to $(M,0)$.
+
+\paragraph{Distribution to prove.}
+For a sufficiently small fixed $\sigma>0$ we require row heights with full prime powers at most $P^\sigma$. Use exactly the factorizations $y=Bz$ of Paper 17, now at parameter $P$. In detail, take a large fixed $l$, put $c=x/(l+9/10)$, $e=(x-c/2)/l<\sigma$ and let $B$ be a product of one prime from each interval obtained by splitting $[c,e]$ geometrically into $l$ pieces on the exponent scale, primes between $P^{c_{j-1}}$ and $P^{c_j}$ with the lower endpoint excluded. On $X_n/4\le y\le2X_n$ the cofactor satisfies $P^{c/2}\ll z\ll P^{9c/10}$. The factorization is unique and $\sum 1/B\to\alpha>0$.
+
+Use test functions $f,g$ smooth of compact support, with $f$ supported in $(1/4,2)$, and fixed residues of $y,k$ modulo any fixed integer $q$. Summing over these factored heights and $k\in[R/8,5R]$ in the required residues, we claim
+\begin{equation}\label{dist}
+ \frac{1}{V_n}\sum_{y,k} f(y/X_n)\,g\!\left(T\log\frac{Ky}{nk}\right)
+   =\frac{\alpha K}{q^2N}\int v f(v)\,dv\int g+o(1),
+\end{equation}
+where the absolute error tends to zero on average over $(n,K)\in\mathcal B\times([N,2N]\cap\Z)$.
+
+The small-frequency proof of Paper 17 applies unchanged, separately at each $n,K$. Indeed $NX_n=nR$ exactly. Inversion in the second test gives the factor $\widehat g(\tau/T)/(2\pi X_n R)$ times the sum of $(Ky/(nk))^{i\tau} f(y/X_n)$. For $|\tau|\le P^\kappa$ with $\kappa<\min(c,\lambda)/100$, summing $z$ and $k$ by integration in their residue classes gives total normalized error
+$O(P^{2\kappa}(P^{-c/2}+R^{-1}))$. The resulting integrals give the right side by substitution as in Section 5 of Paper 17. We need only the frequencies
+\[
+                      P^\kappa<|\tau|\le H=T P^\rho,
+\]
+for arbitrarily small fixed $\rho>0$, since $\widehat g$ decreases rapidly. Take $\rho$ small enough that $H<P$.
+
+\paragraph{Where the side average enters.}
+Give each pair $n,K$ an arbitrary weight of modulus at most one in averaging these remaining integrals, allowing phases that recover the absolute error. Split the prime factors and cofactor into dyadic intervals and residue classes. Separate $f$ by Fourier inversion of $f(\exp v)$. This leaves a shift $\tau+w$ in the height powers and a factor $X_n^{-iw}$ in the coefficient of each pair. We can take $|w|\le P^\kappa/2$ by rapid decay. The factor $P^x/X_n$ is also bounded and absorbed into these coefficients. Thus the only side dependence inside the oscillating sums is in the weighted powers $(K/n)^{i\tau}$. In particular we take common dyadic boxes over all sides. The support of $f$ enforces the desired range before separation.
+
+For each relevant box of cofactor length $Z$, the cofactor sum is $\ll ZP^{-\eta}$ for some $\eta>0$ by the elementary differencing estimate in Section 4 of Paper 17. Starting with the length $R$, accumulate consecutive prime lengths until their product with $R$ first reaches $H$. Call this product $B_2$. This is possible since the product of all prime lengths times $R$ is comparable to $P^{x+\lambda}/Z$ and $x+\lambda>t$. We have $H\le B_2\le H P^e$ up to constants. Combine all remaining prime lengths with $N$ to make $B_1$. Since
+\[
+ B_1 B_2 Z\asymp N P^x R,\qquad B_1\gg P^{u-\rho-e-c},
+\]
+we can make
+\[
+                      B_1^2 J\ge PH
+\]
+by taking $l$ sufficiently large and $\rho$ sufficiently small, using $1+t-2u<E(b)$.
+
+Conjugate the $k$ sum within its individual absolute value so that its frequencies have the same sign as the prime sums. The resulting block of length $B_2$ has integral of its squared modulus $\lesssim B_2^2$, since $B_2\ge H$ and its coefficients are $P^{o(1)}$ by the divisor bound. This is the elementary mean-square estimate of Paper 17. In the other block combine $K$ and its prime factors into a single integer $m\asymp B_1$. For each $n,m$ the number of factorizations is again $P^{o(1)}$. Lemma~\ref{ratios} gives a squared integral $\lesssim(JB_1)^2$. The $w$-dependent factors are all of modulus one.
+
+By Cauchy--Schwarz the normalized upper bound, uniformly on the retained $w$ range, is
+\[
+                 \lesssim\frac{J B_1 B_2 Z P^{-\eta}}{J N P^x R}
+                       \lesssim P^{-\eta}.
+\]
+There are only $P^{o(1)}$ boxes, and the integral of the absolute Fourier weight in $w$ is bounded. This proves \eqref{dist}.
+
+\section{Completing the drawing}
+For any sequence of such sets $\mathcal B$ the diagonal argument of Paper 17 now gives choices $n\in\mathcal B$, $K\in[N,2N]$ with the normalized distribution of lattice points uniform of density $\alpha$ in
+\[
+                      [1/2,3/2]\times[-1/2,1/2],
+\]
+also uniform in each fixed residue class with density $\alpha/q^2$. The change from the logarithmic test to the linear second coordinate uses $K/N\in[1,2]$ and the identity $NX_n=nR$ exactly as there.
+
+The reserve step of Paper 17 excludes $o(V_n)$ points on average over $K$ for each individual $n$ since $V_n\asymp P^{x+\lambda-t}$ and $x+\lambda-t>a$. More precisely, after excluding the overrepresented divisors the loss is $o(V_n)$ on average. This can be required in making the same choice of the pair. Section 2.4 of Paper 6 then closes both sums with $M$ rows. Its fixed group size depends on the limiting distribution, so the initial $M$ may be chosen a multiple of that size. The initial means differ from $n^2/K$ by $O(P^{b'})$. The factor budget for the $h+1$ panel operations is unchanged, since
+\[
+                 (2-1/d)\lambda=1-2a,\qquad
+                        1-b'+\lambda/d=b'.
+\]
+Thus the cutting proof in Section 6 of Paper 17 gives a drawing on this side with at most $2h+4$ stages and spread $P^{b'+O_h(\sigma)+o(1)}$. Take $b'-b$ and then $\sigma$ sufficiently small for this to be at most $n^{b+\eps}$.
+
+If arbitrarily large intervals contained at least $P^{E(b)}$ failing sides, use their sets of failing sides as $\mathcal B$. The resulting drawing is a contradiction. This proves the theorem.
+
+\section{A factorization forced on composite sides}
+Put $j=2h+4$ or $2h+5$ and keep $d=2^h$, $h\ge1$. We switch to a fixed exponent $1/2<b<\theta$. In this section $\lesssim$ allows $n^{o(1)}$ uniformly over the cuts. Define
+\[
+         \lambda=d(2b-1),\qquad
+         \xi=\max\{\lambda/2,(3\lambda-b)/2\}.
+\]
+\begin{theorem}\label{pack}
+If $G_j(n)\le n^b$ along a sequence tending to infinity, then on that sequence there are positive integers with
+\[
+       n=n_*\prod_{i=0}^h n_i,\qquad n_*\lesssim n^b,\qquad
+                         n_i\lesssim n^{2^i(2b-1)} .
+\]
+In addition, for every fixed $\eps>0$, the product of the distinct prime factors of $n$ above $n^{\xi+\eps}$ divides $n_*$ for all sufficiently large members of the sequence.
+\end{theorem}
+The capacity exponents sum to one at $b=\gamma=2/(4-1/d)$. This recovers the best subsequential exponent. At $b=\gamma$ the large-prime cutoff exponent is $\gamma/4$. Even as $b$ approaches $\theta$ it is only $(1-\theta)/2$.
+
+\begin{proof}
+Write $D$ for the spread and $A$ for the minimum area. As in Paper 17, $1\le D\le n^b$, $n^{2-b-o(1)}\le A\le nD$. Put
+\[
+  T_i=D(nD/A)^{2^i-1},\qquad T=T_h,\qquad Q=nT/A\lesssim n^\lambda.
+\]
+Pad and rotate as in Section 2 of that paper, with $2h+5$ stages starting and ending vertically and a real final cut. Fix one initial column of width $V\ge A/D$, count $c$, so $c\asymp nV/A$. At least one exists by the last cut.
+
+\paragraph{Exact proportions all the way down.}
+Paper 17, Sections 1--3, gives for every first row of height $H$ and count $r$ in this column
+\begin{equation}\label{exact}
+          cH=nr,\qquad H\lesssim T,\qquad
+  \text{total area at this row height}\lesssim nT^2/H.
+\end{equation}
+A refinement gives the corresponding equations for every nonsingleton vertical panel that follows. We spell out why this iteration requires no control of exceptional branches. The local row lemma with parameter $i$ only uses a starting width $W\ge A/D$, an upper bound $n$ on both dimensions, and a horizontal subdivision followed by $2i+3$ stages starting and ending vertically. If the starting height is $B$ in place of $n$, the slope in the integer strip is the count divided by $B$. The noncollinear area bound $\lesssim nWDT_i^3/A^2$ from Paper 17 would now have to be compared with $BW$, which can be much smaller than $nW$.
+
+Here a simpler argument suffices. In a vertical panel of height $B\lesssim T_{i+1}$, each horizontal child has height $y\lesssim T_i$ by the local row lemma of Paper 17 with parameter $i$. This applies whenever the panel has at least two tiles. Indeed $B\ll A/D$, so its last pair forces $W\ge A/D$. The local row lemma takes place separately inside the children and does not use the total height. For $i=0$ the only remaining stage in each child is vertical, so directly $y\le 2D$, and the total area for fixed $y$ is $O(AD/y)\ll nD^2/y$ by distinct widths.
+
+Use the full child bound $\lesssim nT_i^2/y$ on total area at a given height, also from that local lemma. If the pairs of child heights and counts are noncollinear with the origin, the integer strip argument, using $B$ as the maximum outlier height, bounds the number of distinct pairs at heights $[U,2U)$ by $\lesssim W D U B/A^2$. Indeed the shear subtracting the mean slope times the height puts the group in a box of sides $2U$ and $O(WDU/A^2)$ and the outlier in the corresponding box with $U$ replaced by $B$. The hull with the origin thus has area $O(WDUB/A^2)$ and each integer triangle before shearing costs at least half a unit. Summing over dyadic groups, the entire panel area would be
+\[
+       \lesssim BW\, nDT_i^2/A^2=o(BW),
+       \qquad nDT_i^2/A^2\le DT/A=o(1)
+\]
+with power savings. Thus the pairs are collinear with the origin. This gives the exact child equation $s y=B r'$ for a panel count $s$ and child count $r'$. A singleton panel also satisfies the equation and has no need for any later cuts. This proves the iteration. At the last level, when only one horizontal and one vertical stage remain, the same conclusion follows directly from $y\le 2D$, $B\lesssim T_0=D$ and $|s y-B r'|\ll nD^3/A^2=o(1)$ for a nonsingleton panel.
+
+Consequently for each final tile of height $y$ we have
+\begin{equation}\label{chain}
+                n\mid c\,s_hs_{h-1}\cdots s_0\,y,
+              \qquad s_i\lesssim n T_i/A\lesssim n^{2^i(2b-1)} .
+\end{equation}
+Here $s_i$ is the count after the vertical subdivision making level-$i$ panels. Use ones after reaching a singleton. Vertical cuts preserve height. Multiplying the horizontal equations proves the divisibility.
+
+\paragraph{Paying for common factors.}
+For any $q\mid n$ there are at most $\lesssim 1+D/q$ tiles on the board whose height is a multiple of $q$. Their areas are multiples of $q$ in an interval of length $D$, and each area has $n^{o(1)}$ divisors. We have $c\gg n/D$, so summing over the divisors of $n$ shows that some tile in the column satisfies $c\gcd(n,y)\lesssim D$. For instance, the number with gcd exceeding $D n^\delta/c$ is $\lesssim 1+c n^{-\delta}=o(c)$ for any fixed $\delta>0$. Apply \eqref{chain} to a tile minimizing the gcd. Allocate the prime copies of $n$ first to $c\gcd(n,y)$ as far as possible, and then to the $s_i$. This proves the first assertion and ensures that $\gcd(c,n)$ divides $n_*$.
+
+\paragraph{Paying for residues.}
+Suppose $p\mid n$ is a prime above $n^{\xi+\eps}$ with $p\nmid c$. Then every first row has height divisible by $p$. Every panel count below level $h$ is smaller than $p$ since $\xi\ge\lambda/2$. Within a first row of count $r$, the level-$h$ panels whose counts are coprime to $p$ therefore contribute only tiles of heights divisible by $p$, by the exact equations. Their combined count is at least $r\bmod p$ using the least nonnegative residue. Thus
+\begin{equation}\label{cost}
+                      \sum_{\rm rows} (r\bmod p)\lesssim 1+D/p.
+\end{equation}
+If $p$ exceeds every $s_h$, every tile in the column has height divisible by $p$. This is impossible since $1+D/p=o(c)$ by a fixed power, using $c\gg n/D$ and $2b-1\le\lambda/2$. Hence $p\le\max s_h\lesssim Q\ll D$ since $D\ge n^{1-b-o(1)}$.
+
+Rows with $r<p$ contribute $o(c)$ tiles by \eqref{cost}. For every given $r$ the number of tiles in all rows with this count is $\lesssim cT^2/(A r)$ by \eqref{exact}. In the range $r\ge p$ a single residue class of counts thus accounts for at most $\lesssim cT^2/(A p)$ tiles by the harmonic sum. On the other hand $r\lesssim cT/n$. For any real $Z\ge1$, the fraction of tiles in the column accounted for by rows with $r\ge p$ is bounded by
+\[
+             \lesssim \frac{ZT^2}{A p}+\frac{DT}{np Z}
+\]
+by splitting at residue $Z$ and using \eqref{cost} above it. The first coefficient at $Z=1$ tends to zero by a power since $T^2/A=Q^2 A/n^2\lesssim n^{2\lambda-b}$ and $2\lambda-b\le\xi$. The product of the coefficients satisfies
+\[
+                \frac{DT^3}{nAp^2}\lesssim n^{3\lambda-b}/p^2,
+\]
+also tending to zero by a power. Both estimates follow on substituting $T=D(nD/A)^{d-1}$ and using the lower bound for $A$. Taking $Z$ to balance the terms, or one if larger, gives a contradiction. Hence $p\mid c$ as claimed.
+\end{proof}
+
+\section{What the exponent distribution must look like}
+Choose $n$ uniformly from $[P,2P)\cap\Z$ and put $L_j=\log G_j(n)/\log n$, with $j=2h+4$ or $2h+5$. Denote expectation by $\mathbb E$. The following assertions also hold for the corresponding sampling up to $P$, omitting sides below three, by dyadic summation.
+\begin{theorem}\label{law}
+Every subsequential limiting distribution of $L_j$ is supported on $[\gamma,\theta]$. Its lower endpoint is $\gamma$, with no atom there. Its upper endpoint is $\theta$, with an atom of mass at least $\log(1/\theta)>1/2$. In particular the median tends to $\theta$. For integers sampled as above or primes sampled uniformly in the interval,
+\[
+      \mathbb E\,G_j(n)^r=P^{r\theta+o(1)}
+       \quad\text{if}\quad
+       0<r\le \frac{6d(2d+1)}{d-2}
+\]
+where the upper limit is infinite for $d=2$ and $r$ is fixed and finite.
+\end{theorem}
+\begin{proof}
+Paper 6 and Theorem~\ref{main} confine the limiting support. By Theorem~\ref{pack} any side with a prime factor above $n^\theta$ must have $L_j>\theta-\eps$ for all sufficiently large $n$, for each fixed $\eps>0$. The density of such sides tends to $\log(1/\theta)$ by the reciprocal prime sum estimate. Indeed the large prime is unique and summing the rounding error over primes up to $2P$ costs $o(P)$. One may sandwich the lower prime cutoff between $P^\theta$ and $(2P)^\theta$. Since $\theta\le 7/12$, this proves the assertion about the median. The stronger residue condition improves the mass bound. For example one can also count sides with two prime factors of exponents in $(0.30,0.31)$, one in each of two disjoint subintervals. They cannot have a factor above $n^\theta$, and their two selected factors cannot fit in $n_*$. Their density is bounded below by a positive constant by summing multiples of the products and bounding repetitions by an absolute constant.
+
+This gives the lower moment bound, also immediate on primes by Paper 17. For the upper bound, $d=2$ follows from the uniform estimate in that paper. For $d>2$, split the interval $[\theta,\nu]$ into a fixed fine mesh. At a mesh point $b$, the probability of exceeding $b+\eps$ in exponent is $\le P^{E(b)-1+o(1)}$ by Theorem~\ref{main}, even with prime sampling. The uniform bound finishes the range beyond the final point. Thus it suffices, on letting the mesh size and $\eps$ go to zero, to check
+\[
+                  r(b-\theta)\le 1-E(b)
+                  \qquad(\theta\le b\le\nu).
+\]
+Both sides are linear and at $\nu$ the ratio $(1-E(\nu))/(\nu-\theta)$ is the stated cutoff.
+
+\paragraph{Positive probability arbitrarily close to the lower endpoint.}
+Fix $\eps>0$. Choose $0<\sigma\ll_h\eps$ small enough for the construction in Section 1 of Paper 6. Choose large fixed $l$, and set
+\[
+      u=1/(l+9/10),\qquad v=(1-u/2)/l<\sigma .
+\]
+Consider products of $l$ primes, one in each of $l$ disjoint exponent intervals partitioning $(u,v]$ relative to $P$. For multiples $n$ in our interval, the remaining cofactor is at most $2P^{9u/10}<P^u$. Hence the sets of multiples are disjoint. Their total proportion is bounded below by a positive constant by the reciprocal prime sum, since all the products are at most $P^{1-u/2}$. Take the product $K$ of the primes in the first $\lfloor\gamma/v\rfloor-1$ intervals. Then
+\[
+       n=KZ,\qquad \gamma-O(1/l)\le\frac{\log K}{\log n}<\gamma,
+       \qquad K^{1-1/(2d)}\le Z .
+\]
+All full prime powers of $Z$ are below $n^\sigma$. Use the odd-side construction from Paper 6. The parity of the side is immaterial to that construction. Write $K$ as a sum of distinct counts of size comparable to $\sqrt K$, giving a count $s$ a row of height $Zs$. The displayed inequality supplies the entire factor budget. The last count on a path is $K^{1/(2d)} n^{O_h(\sigma)+o(1)}$ and the final heights are at most $Z n^{O_h(\sigma)+o(1)}$. Thus the spread is at most
+\[
+              Z K^{1/(2d)} n^{O_h(\sigma)+o(1)}
+                    \le n^{\gamma+\eps}
+\]
+for $\sigma$ small enough and $l$ sufficiently large. This proves the lower endpoint assertion.
+
+\paragraph{Absence of an atom at the lower endpoint.}
+If $L_j\le\gamma+\rho$ for small fixed $\rho>0$, Theorem~\ref{pack} forces a divisor $n_*$ of $n$ with
+\[
+              |\log n_*/\log P-\gamma|\le C_h\rho
+\]
+for sufficiently large $P$. Indeed the other exponents sum to $1-\gamma$ at $b=\gamma$. We include an elementary proof that the upper density of integers with such a divisor tends to zero as $\rho$ decreases to zero.
+
+Let $S$ be the part of $n$ on primes at most $P^\rho$ and $w(n)=2^{-\omega(n)}$, where here $\omega$ counts only distinct primes above $P^\rho$. We may omit a proportion tending to zero in the iterated limit $P\to\infty$, $\rho\to0$, so that
+\[
+       S\le P^{\rho^{0.95}},\qquad
+       n/S\text{ is squarefree},\qquad w(n)\ge\rho^{0.9}.
+\]
+For the first bound use $\mathbb E\log S\ll\rho\log P+O(1)$ by summing over prime powers. For the second sum the reciprocals of the large prime squares. For the last, expansion over squarefree divisors gives
+\[
+       \mathbb E\,t^{\omega(n)}\ll
+       \prod_{P^\rho<p\le 2P}(1+(t-1)/p)\ll_t\rho^{1-t}\qquad(t>1).
+\]
+Take $t=5/4$ to discard $\omega(n)>(5/4)\log(1/\rho)$ by Markov's inequality. The implied constants can be taken independent of small $\rho$ for sufficiently large $P$ depending on $\rho$. These estimates use only the usual Mertens bounds.
+
+Take $a>0$ small and fixed. We may also discard a proportion $O_h(a)$ so that $n_*$ contains a prime $p>P^a$, by the first estimate with $a$ in place of $\rho$ and discarding the cases where the small part exceeds $P^{\gamma/2}$. Removing from $n_*$ the primes at most $P^\rho$ leaves $pD'$ with
+\[
+           |\log(pD')/\log P-\gamma|\ll_h\rho^{0.95}.
+\]
+For fixed $D'$, the reciprocal sum of possible primes $p$ is $O_h(\rho^{0.95}/a)+o(1)$ by Mertens, uniformly over the possible intervals. Also
+\[
+     \sum_{D'} w(D')/D'\ll \rho^{-1/2}
+\]
+over squarefree numbers composed of primes in $(P^\rho,2P]$, by the Euler product.
+
+For $P^{1/4}\le M\le 2P$ we have
+\[
+          \sum_{m\le M}w(m)\ll M\rho^{1/2}.
+\]
+Indeed $\sum_{m\le M}w(m)/m\ll(\log P)\rho^{1/2}$ by the Euler product, and
+\[
+ \sum_{m\le M} w(m)\log m
+ \le \sum_{r\le M}w(r)\sum_{p^e\le M/r}\log p
+ \ll M \sum_{r\le M}w(r)/r
+\]
+since $w(rp^e)\le w(r)$. Split at $\sqrt M$ to conclude. In $n=pD'm$ the weights multiply because the large part is squarefree, and $M=2P/(pD')$ lies in this range. Thus the remaining proportion of sides is at most
+\[
+      \ll_h \rho^{-0.9}\cdot\rho^{1/2}\cdot\rho^{-1/2}
+                        \cdot(\rho^{0.95}/a+o(1)).
+\]
+Let $P$ grow, then $\rho$ decrease to zero, then $a$ decrease to zero. This excludes an atom and finishes the proof.
+\end{proof}
+
+\paragraph{Two questions.}
+I conjecture that $\theta$ is also the uniform exponent, in the sense of the upper limit over all sides. I further conjecture that $L_j$ has a limiting distribution, the same for each consecutive even and odd pair of stage counts. The factorization condition alone does not supply a construction. One must make the counts sum correctly at every subdivision.
+\end{document}

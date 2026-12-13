@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,top=.89in,bottom=.91in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-2.5em}Six stages on primes have exponent $7/12$\\[2pt]\large Prime obstructions and compatible rows for every square}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+For a square of integer side $n$, let $G_j(n)$ denote the least possible area spread of a tiling by at least two positive integer rectangles distinct up to rotation, using at most $j$ stages of parallel guillotine cuts. The common axis alternates, with skips allowed. There is no restriction on aspect ratio or count.
+
+\begin{theorem}\label{prime}
+For every fixed $h\ge1$ and prime $p$ tending to infinity,
+\[
+    G_{2h+4}(p)\ge G_{2h+5}(p)
+         \ge p^{\,\theta_h-o(1)},\qquad
+    \theta_h=\frac12+\frac{1}{6\cdot 2^h}.
+\]
+On every sufficiently large integer side we have
+\[
+      G_{2h+4}(n)\le n^{\nu_h+o(1)},\qquad
+        \nu_h=\frac12+\frac{1}{4(2^h+1)}.
+\]
+In particular $G_6(p)=p^{7/12+o(1)}$ and $G_7(p)=p^{7/12+o(1)}$ on primes.
+\end{theorem}
+The first numerical column comes from Paper 6, which also gave the previous uniform bound $(2^h+1)/(2^{h+1}+1)$. Six stages are the first place where a prime board costs a strictly larger exponent than the best subsequence.
+\[
+\begin{array}{c|ccc}
+ \text{Stages}&\text{Odd-side lower limit}&\text{Prime lower bound}&\text{Uniform upper bound}\\
+ \hline
+ 6,7&4/7&7/12&7/12\\
+ 8,9&8/15&13/24&11/20\\
+ 10,11&16/31&25/48&19/36\\
+ 2h+4,2h+5& 2/(4-2^{-h})&\theta_h&\nu_h
+\end{array}
+\]
+The lower bound comes from the area of a narrow strip containing the integer heights and counts of the first rows. Even one unusually tall row could spoil it. We exclude such outliers, including on branches that finish early. The upper bound finds rows in this same strip by factoring their heights and averaging over the total count in logarithmic coordinates. I conjecture $\theta_h$ is the uniform exponent also for $h\ge2$.
+
+\section{The estimates needed from Paper 6}
+Fix $b$ with $1/2<b<\theta_h$ and suppose a sequence of sides admits such tilings with spread $D\le n^b$. Let $A$ be the minimum tile area. Use $\lesssim$ for an inequality allowing factors $n^{o(1)}$, uniform for all the cuts. A final pair gives $1\le D$ and $A\le nD$. The number of tiles is at most $(D+1)n^{o(1)}$ by the divisor bound on their areas, so $A\ge n^{2-b-o(1)}$. Put
+\[
+      T_0=D,\quad T_{i+1}=nT_i^2/A,\quad T=T_h,\qquad
+      T\lesssim n^t,\qquad t=b+(2^h-1)(2b-1).
+\]
+The $T_i$ are nondecreasing and $b+t=1+2^h(2b-1)<4/3$. It follows that
+\begin{equation}\label{slack}
+     T/n,\qquad DT/A,\qquad DT^3/A^2
+\end{equation}
+all tend to zero by fixed powers. Indeed the last exponent is at most $3(b+t)-4$ up to $o(1)$, and the middle one is at most $b+4/3-2+o(1)$, which is negative since $b<2/3$.
+
+We use the panel induction in Section 3 of Paper 6, \emph{A square-root exponent}. We state its precise local consequence to account for branches finishing at different times. Consider a vertical subdivision into panels, then $i$ pairs of horizontal and vertical stages, then one horizontal and one vertical stage, where $0\le i\le h$. The stages may be empty on any branch. The marked tiles come from last-stage vertical cuts in which at least two tiles end at this stage, together making up at least half the descendant count in the region being cut. Other branches may continue and all counts are the true counts. We may restrict attention to any disjoint starting rectangles. After discarding at most $O_h(1/\log n)$ times their total area in marks, the following hold.
+\begin{enumerate}
+\item Each starting panel with a remaining mark has height $H\lesssim T_i$. Its count $s$ satisfies $s\mid Hd$ for some positive integer $d$ with $Hd\lesssim T_i$.
+\item The total area of the remaining marks in all starting panels of any one height $H$ is at most
+\begin{equation}\label{type}
+                          \lesssim nT_i^2/H .
+\end{equation}
+\end{enumerate}
+Indeed the induction gives $\lesssim nT_i$ area for each pair $(H,s)$, and the first conclusion gives $\lesssim T_i/H$ possibilities for $s$ by the divisor bound. For locality, at each level of that induction one discards the marked groups of area below the area of their own panel divided by $(\log n)^2$. There are $O(\log n)$ dyadic groups per panel. The integer-line argument there only needs $DT_i/A$ small by a power. The bound $T_i^2/A=o(1)$ used in that paper's final contradiction is unnecessary here. All widths used as upper bounds in the induction are still at most $n$.
+
+\section{No large outlier in a wide column}
+Use the $2h+5$ stages in the order vertical, horizontal, vertical, and so on. A $2h+4$-stage drawing can always be rotated and padded with an empty first stage. We may assume there is a real cut in the final stage. Otherwise remove all trailing empty stages and pad at the front, rotating if needed. For a drawing using at most $2h+4$ stages this keeps the first stage empty.
+
+Take a first column of width $V\ge A/D$. At least one exists, since the last actual cut gives two tiles of common height at most $D$ and hence width at least $A/D$. For at most $2h+4$ stages take $V=n$. Write $c$ for the column count. Its second-stage horizontal subdivision gives rows of heights $H$ and counts $r$.
+
+\begin{lemma}\label{local}
+Every row in this column has $H\lesssim T$. Moreover for each fixed $H$ the total area of all such rows in this column is $\lesssim nT^2/H$.
+\end{lemma}
+\begin{proof}
+A one-tile row has height $\le (A+D)/V\le2D$. For a fixed height at most one such tile can occur, and its area is at most $nH\lesssim nT^2/H$.
+
+In any other row, assign the tiles to their last actual cut stage within the row. At each stage mark tiles ending there if their cut gives at least two such tiles and at least half the descendant count. All other tiles ending at this stage are at most as numerous as those ending later, by counting in each region cut. Backwards induction therefore gives a stage with marked count at least a fixed positive fraction depending only on $h$ of the whole row count. Select one such stage for this row. Its marks cover a fixed positive fraction of the row area since $A+D\le2A$.
+
+If the selected stage is vertical, the stages inside the row up to that stage start and end vertical. Pad by empty pairs to obtain $2h+3$ stages. Apply the panel estimate with $i=h$ inside this row. Marks survive, so $H\lesssim T$.
+
+If the selected stage is horizontal, there are at most $2h+2$ stages inside the row up to that one. Rotate and pad by empty pairs to get a horizontal stage followed by $2h+1$ stages starting and ending vertically. The rotated rectangle has width $H$ and height $V$. Apply the panel estimate with $i=h-1$ to the pieces after the initial horizontal stage, together. Among pieces of heights in $[u,2u)$ there are $O(Hu/A)$ possible heights when any exist. Indeed the counts are at most $2Hu/A$, and a count specifies the height up to an interval of length at most $2uD/A=o(1)$ for groups with surviving marks. By \eqref{type} summing over groups bounds the surviving area by
+\[
+              \lesssim (Hu/A)nT_{h-1}^2/u=HT .
+\]
+This contradicts the required positive fraction of $HV$ since $V\ge A/D$ and \eqref{slack} holds.
+
+Thus each selected stage is vertical. For rows of a given height with the same selected stage, perform the vertical argument together. The surviving area covers a positive fraction of their combined area, and \eqref{type} bounds it by $\lesssim nT^2/H$. Summation over the bounded number of stages proves the lemma.
+\end{proof}
+
+\section{The integer strip}
+Every pair $(H,r)$ satisfies
+\begin{equation}\label{strip}
+     |r-cH/n|\le VH D/A^2.
+\end{equation}
+In fact both $r/H$ and $c/n$ are in $[V/(A+D),V/A]$. The pairs sum to $(n,c)$.
+
+Suppose they do not all lie on a single line through zero. Fix a dyadic group $U\le H<2U$ with $m$ distinct pairs, and append the origin. If necessary add one pair from another group to give a two-dimensional hull. Its area is $\lesssim V D U T/A^2$. To see this, shear the coordinates to $(H,r-cH/n)$, keeping area unchanged. The group and zero are in a box of sides $2U$ and $4VDU/A^2$. The one extra point lies in the analogous box with $U$ replaced by a quantity $\lesssim T$, by Lemma~\ref{local}. Joining that point to the first box gives the stated estimate. A triangulation using every distinct point gives $\gg m$ triangles of area at least $1/2$ in the original integer coordinates. Consequently
+\[
+       m\lesssim V D U T/A^2 .
+\]
+By Lemma~\ref{local}, even counting repeated heights, the total area of the group is at most
+\[
+                   \lesssim (V D U T/A^2)nT^2/U=nV D T^3/A^2.
+\]
+Summing over groups contradicts total area $nV$ by \eqref{slack}.
+
+All pairs therefore lie on the line through $(n,c)$. Put $g=\gcd(n,c)$. Each $H$ is a multiple of $n/g$. The same dyadic calculation now gives
+\[
+                nV\lesssim (Ug/n)nT^2/U=gT^2 .
+\]
+On a prime board $g=1$ since $1\le c\le nV/A<n$. But $nV/T^2\ge nA/(DT^2)$ grows by a power of $n$ since $3-2(b+t)>1/3$. This proves the lower bound.
+
+\paragraph{A necessary divisor on composite boards.}
+The proof gives more. For every wide first column in the indicated orientation, $g$ divides $n$ and
+\[
+         nV/T^2\lesssim g\le nV/A.
+\]
+In particular there must be a divisor between $n^{3-2(b+t)-o(1)}$ and $n^{b+o(1)}$. In the even-stage case $V=n$ we can replace the lower exponent by $2-2t$. For instance a six-stage spread below $n^{7/12-\eps}$ forces a divisor greater than $n^{1/2}$ and less than $n^{7/12}$ for large $n$. A seven-stage spread that small still forces a divisor greater than $n^{1/3}$ and less than $n^{7/12}$. In either case the obstruction also applies to a board with a prime factor exceeding $n^{2/3}$.
+
+\paragraph{The construction question.}
+For six stages at the proposed threshold, expect a total count about $n^{7/12}$ and about $n^{1/4}$ initial rows, each of height about $n^{3/4}$ and count about $n^{1/3}$. The strip in \eqref{strip} then has area of order $n^{1/4}$. This is just enough room in principle. We must find enough rows with the right divisors while also closing the two totals. Merely counting points in the strip does not ensure either requirement.
+
+
+\section{A distribution lemma for the construction}
+Fix $b$ just above $\nu_h$ and put
+\[
+      \lambda=2^h(2b-1),\qquad a=b-\lambda,\qquad
+         x=1-a,\qquad t=2-2b.
+\]
+We take $b$ close enough to $\nu_h$ that $a>0$, $b<t$ and $\lambda<t$. The important strict inequalities are
+\begin{equation}\label{budget}
+        b+\lambda+x>2t,\qquad x+\lambda-t>a .
+\end{equation}
+The first is equivalent to $b>\nu_h$, the second to $\lambda>1/3$. At $h=1$ both are tight at the lower endpoint.
+
+Set
+\[
+ N=n^b,\quad m\sim n^a,\quad X=n/m,\quad R=N/m,\quad
+     T=n^t,\quad \delta=R/T,\qquad V=X\delta .
+\]
+Here $m$ is an integer. We can prescribe a fixed modulus for it later. The symbols $T,V$ from the lower bound are no longer in use. Note $NX=nR$. For $N\le K\le2N$ associate to integer pairs $(y,k)$ the points
+\[
+        (u,v)=\left(y/X,\ (Ky/n-k)/\delta\right).
+\]
+They form a lattice of covolume $1/V$.
+
+\begin{lemma}\label{dist}
+Fix a sufficiently small $\sigma>0$. There are sets $\mathcal S$ of heights having all full prime-power factors at most $n^\sigma$ and a constant $\alpha>0$ with the following property. For a choice of $K$ as above the points with $y\in\mathcal S$ in the box
+\[
+         Q=[1/2,3/2]\times[-1/2,1/2]
+\]
+are uniformly distributed with mass $\alpha V+o(V)$. For any fixed modulus $q$, each specified residue pair of $(y,k)$ gives the same limit with mass $\alpha V/q^2+o(V)$. The choice can also enforce any further condition holding for all but $o(N)$ possible $K$.
+\end{lemma}
+
+\paragraph{Factored heights.}
+Take $l$ a sufficiently large fixed integer and write
+\[
+              c=x/(l+9/10),\qquad d=(x-c/2)/l .
+\]
+Use heights
+\[
+              y=Bz,\qquad B=p_1\cdots p_l,\qquad
+          n^c<p_1<\cdots<p_l\le n^d,\qquad X/4\le y\le2X ,
+\]
+with $z$ a positive integer and $p_i$ a prime restricted to the $i$th of $l$ disjoint intervals. Specifically partition $[c,d]$ at $c_j=c(d/c)^{j/l}$ and require $n^{c_{i-1}}<p_i\le n^{c_i}$. Then $n^{c/2}\ll z\ll n^{9c/10}$ and $c<d<\sigma$. The factorization is unique as all selected primes exceed $z$. Mertens' estimate on each interval gives
+\[
+             \sum_B B^{-1}\longrightarrow
+                 \alpha=(\log(d/c)/l)^l .
+\]
+The primes can be summed independently.
+
+\paragraph{Two elementary estimates.}
+For coefficients supported in $[L,2L]$ with $L=n^{O(1)}$, $|a_j|\le n^{o(1)}$, we have
+\begin{equation}\label{ms}
+ \int_{-H}^H\left|\sum_j a_j j^{i\tau}\right|^2\,d\tau
+                  \lesssim L(H+L).
+\end{equation}
+Indeed the diagonal gives $\lesssim LH$ and the integral for each off-diagonal pair is $O(L/|j-k|)$. The estimate also holds on fixed constant multiples of this interval of indices. In particular any product of a fixed number of such sums may be combined at the product length, by the divisor bound.
+
+For fixed $\kappa>0$, $C>0$ and fixed $q$ we also use, uniformly for $n^{c/3}\le Z\le n^c$,
+\begin{equation}\label{osc}
+     \sum_{\substack{z\in I\\ z\equiv r\bmod q}} z^{i\tau}
+         \ll Z n^{-\eta}
+   \quad (I\subset[Z,2Z]\text{ an interval},\
+            n^\kappa\le|\tau|\le n^C)
+\end{equation}
+for some $\eta>0$. Here and below $i$ in an exponential denotes the imaginary unit. For clarity we include the differencing argument. In the progression variable the $j$th derivative of $\tau\log z/(2\pi)$ has constant sign, monotone magnitude $\asymp_j|\tau|/Z^j$ for each fixed $j\ge1$, allowing constants depending on $q$. If $|\tau|\le Z^{1/2}$ the first derivative estimate gives $O(Z/|\tau|)$. That estimate follows by telescoping successive exponential differences divided by $\exp(2\pi i\Delta)-1$, where the phase increments $\Delta$ are monotone with $\rho\le|\Delta|\le1/2$ and constant sign. The reciprocal has size and total variation $O(1/\rho)$.
+
+Otherwise choose an integer $j\ge2$ with $Z^{-3/2}\le|\tau|/Z^j\le Z^{-1/2}$, possible with bounded $j$. Difference $j-2$ times with positive shifts at most $Z^{1/(10j)}$ in the progression variable. Integration of the derivatives shows that each resulting phase has monotone second derivative of constant sign and magnitude comparable to
+\[
+      \omega=(|\tau|/Z^j)\prod\text{shifts},
+               \qquad Z^{-3/2}\le\omega\le Z^{-2/5}.
+\]
+For such a phase one more differencing with shifts $1\le h\le H=\lfloor\omega^{-1/2}\rfloor$ gives sums $O(1/(h\omega))$ by the first derivative estimate. The square of the original sum at this last step, divided by $Z^2$, is
+\[
+               \ll H^{-1}+(\log(2H))/(ZH\omega),
+\]
+saving a fixed power. Here the differencing inequality for any interval sum $S$ of phases of modulus one and $1\le H\le Z$ is
+\[
+      |S/Z|^2\ll 1/H+(ZH)^{-1}\sum_{1\le h\le H}|S_h|,
+\]
+where $S_h$ sums products of terms a distance $h$ apart, conjugating the first. It follows by extending by zeros and applying Cauchy--Schwarz to the sum of $H$ translates. Applying it back through the bounded number of steps proves \eqref{osc}.
+
+\section{Averaging in logarithmic coordinates}
+Write $\xi=K/N$. For fixed residues $y\equiv r,\ k\equiv s\bmod q$, test with smooth functions $f$ supported in $(1/4,2)$ and $g$ of compact support on the real line. We claim that
+\begin{equation}\label{average}
+ \frac1V\sum_{\substack{y\in\mathcal S,\ k\ge1\\y\equiv r,\ k\equiv s\bmod q}}
+       f(y/X)\,g\!\left(T\log\frac{Ky}{nk}\right)
+       =\frac{\alpha\xi}{q^2}\int u f(u)\,du\int g+o(1)
+\end{equation}
+with the absolute error tending to zero on average over $K$. The sum may be restricted to $R/8\le k\le5R$. Inversion with $\widehat g(w)=\int g(v)e^{-iwv}\,dv$ changes the left side to
+\begin{equation}\label{inversion}
+ \frac1{2\pi XR}\int_{\mathbb R}
+   \widehat g(\tau/T)(K/n)^{i\tau}
+       \sum_{y\in\mathcal S,\ y\equiv r}f(y/X)y^{i\tau}
+       \sum_{k\equiv s} k^{-i\tau}\,d\tau .
+\end{equation}
+
+\paragraph{Small frequencies.}
+Choose $0<\kappa<\min(c,\lambda)/100$. For $|\tau|\le n^\kappa$, replace both sums by integrals, keeping the factor $\alpha_n=\sum 1/B$ until after inversion. For each $B$ the cofactor $z$ lies in a single residue modulo $q$ as $B$ is coprime to $q$. Summation by intervals of length $q$ costs $O_q(1+|\tau|)$ per $B$ for the height sum and the same in total for the count sum. There are $O(X n^{-c/2})$ products. Thus the integrated normalized error is $o(1)$. The replacement sums are
+\[
+        \frac{\alpha_n X^{1+i\tau}}q \int f(u)u^{i\tau}\,du,
+        \qquad
+        \frac{R^{1-i\tau}}q\int_{1/8}^{5} w^{-i\tau}\,dw .
+\]
+Extend their integral to all frequencies with $o(1)$ cost by rapid decay of the first integral in $\tau$. Undo inversion. The result is
+\[
+   \frac{\alpha_n}{q^2}\int f(u)\int_{1/8}^5
+                      T g(T\log(\xi u/w))\,dw\,du .
+\]
+Substitution $w=\xi u\exp(-v/T)$ gives the main term in \eqref{average}.
+
+\paragraph{The rest of the integral.}
+It suffices to restrict $|\tau|\le H=T n^\rho$ for arbitrarily small fixed $\rho>0$, by rapid decay. Multiply the remaining error for each $K$ by an arbitrary scalar $a_K$ of modulus at most one and average. This inserts a sum $\sum a_K K^{i\tau}$ and divisor $\asymp N$. Choosing phases gives the desired absolute error estimate.
+
+Split the $l$ primes and the cofactor into dyadic intervals, at a cost of $(\log n)^{O_l(1)}$. Only boxes whose product lengths are comparable to $X$ contribute. Split into residues of all factors modulo $q$ to handle the restriction on $y$. In each box the dependence on the product in $f$ can be separated by Fourier inversion of $f(e^v)$ in $v$. This introduces an additional integral with a rapidly decreasing weight and replaces $i\tau$ by $i(\tau+w)$ on all height factors, up to a constant of modulus one. The part $|w|>n^\kappa/2$ is negligible even by trivial bounds. All remaining estimates are uniform in $w$. The cofactor sum therefore saves $n^{-\eta}$ by \eqref{osc} with a slightly smaller $\kappa$.
+
+Group some prime factors with $K$ into a polynomial of length $L_1$ and all other prime factors with $k$ into a second polynomial of length $L_2$. For the latter conjugate the $k$ sum inside the absolute value, so all exponents have the same sign. Both lengths can be made at least $H$. Indeed the combined exponent of lengths, excluding the cofactor, is at least
+\[
+                b+\lambda+x-c-o(1)>2t+2\rho+2d
+\]
+by choosing $l$ large and $\rho$ small in \eqref{budget}. Starting with $K$, multiply by prime lengths until first reaching $H$. The overshoot is at most a factor $n^d$, leaving enough for the other polynomial. The extra factors $p^{iw}$ have modulus one and enter the coefficients. Products yield coefficients of size $n^{o(1)}$ by the divisor bound. Cauchy--Schwarz and \eqref{ms} now give an integral of the absolute product $\lesssim L_1L_2$. With cofactor length $Z$, the normalized contribution is
+\[
+            \lesssim \frac{L_1L_2 Z\,n^{-\eta}}{NXR}
+                        \lesssim n^{-\eta}.
+\]
+This proves \eqref{average}.
+
+\paragraph{Return to the box.}
+Choose $K$ by averaging for any finite list of tests and then by a diagonal sequence for a countable dense family, including smooth majorants on compact rectangles and all fixed moduli. This permits the additional condition in Lemma~\ref{dist}. Along any subsequence with $\xi\to\xi_0$, \eqref{average} gives limiting density $\alpha\xi_0u/q^2$ in $(u,w)$ with $w=T\log(Ky/(nk))$. Product tests suffice by approximation on compact rectangles. The desired second coordinate is
+\[
+             v=\xi u T(1-e^{-w/T})\longrightarrow \xi_0u w .
+\]
+For $u\in[1/2,3/2]$ bounded $v$ implies bounded $w$, and the convergence on compact sets is uniform. The Jacobian cancels the factor $\xi_0u$. The boundary of $Q$ has zero limiting mass and the result is independent of $\xi_0$. This proves Lemma~\ref{dist}.
+
+\section{Closing the sums and making the cuts}
+Reserve in each $y$ a divisor $P$ made of full prime powers with $n^{a-4\sigma}<P\le n^{a-3\sigma}$, possible by multiplying factors until crossing the lower threshold. We need each reserved value to be used few times. We record a refinement of Section 2.3 of Paper 6.
+
+\paragraph{Eliminating concentrations.}
+For a possible $P$ let $Z=X/P$. If $y=Pz$ occurs then $z\le2Z$ and $\|KPz/n\|\le\delta/2$, with distance to the nearest integer. Approximate $KP/n$ by a reduced fraction of denominator $q\le\lceil 2Z\rceil$ with error $\le1/(2Zq)$ by the pigeonhole principle. Each interval of $q$ consecutive $z$ has $O(q\delta+1)$ hits by spacing. If $q\ge1/\delta$, this gives $O(Z\delta)=O(V/P)$ hits. Otherwise discard these points, at cost $O(Z/q)$.
+
+In the latter case sum over $P\asymp U$, $q\asymp J$ in dyadic ranges. The integer $KPq$ is within $O(nU/X)$ of a multiple of $n$. This multiple is positive since $N X/n=R$ grows by a power. Thus there are $O(NUJ/n)$ possible multiples, including when this quantity is small. Each interval has $O(nU/X)$ integers, and each has $n^{o(1)}$ factorizations. Averaged over $K$ this costs
+\[
+        \lesssim \frac{X}{NUJ}\frac{NUJ}{n}\frac{nU}{X}=U.
+\]
+The total is $o(V)$ by \eqref{budget}, even after summing all groups. We may therefore discard $o(V)$ points for a choice of $K$ satisfying Lemma~\ref{dist}, without changing that lemma's conclusions. Each $P$ now occurs on $O(V/P)$ points.
+
+\paragraph{Exact sums.}
+Apply the bounded-group argument in Section 2.4 of Paper 6. Its inputs are precisely a lattice of covolume $1/V$, limiting uniform distribution in $Q$ and each fixed residue class as above, and the target $m(1,0)$ in that lattice, corresponding here to $(n,K)$. For clarity, a fixed even group size $j$ suffices to express any lattice point within $o(1)$ of $j(1,0)$ as a sum of $j$ allowed points, even after any $o(V)$ deletions. The argument uses Fourier inversion with a uniform gap off the origin. Take $m$ a nearest multiple of $j$ to $n^a$, permitted since $j$ depends only on the limiting distribution. Splitting the target in a lattice basis of lengths $o(1)$ gives $m/j$ such group targets. Whenever a divisor has appeared at least $n^{6\sigma}$ times, forbid it for later groups. This removes at most
+\[
+               O\!\left(\frac{m}{n^{6\sigma}}
+                            \frac{V}{n^{a-4\sigma}}\right)=o(V)
+\]
+points. Hence the $m$ resulting rows satisfy
+\[
+ \sum y=n,\quad \sum k=K,\qquad k\asymp n^\lambda,\quad
+       |ny/k-n^2/K|\le n^2\delta/(2Kk)\ll n^b
+\]
+and each reserve occurs $O(n^{6\sigma})$ times.
+
+\paragraph{Factor budget.}
+Use the vertical panel and horizontal row construction of Section 1 of Paper 6. The change of exponents only affects its budget. The successive row counts are $s_1=k$ and $s_i=n^{\lambda/2^{i-1}+O_h(\sigma)}$, with $s_{i+1}\ll\sqrt{s_i}$. For the $h+1$ panel operations the factors required have product at most
+\[
+       \prod_{i=1}^{h+1}s_i\ll_h n^{(2-2^{-h})\lambda}
+           = n^{1-2a},\qquad y/P\gg n^{1-2a+3\sigma}.
+\]
+Here we used $2^{-h}\lambda=2b-1$. All required factors are available. At each operation the ratios of row to panel counts are at most $n^{4\sigma}$ and the initial height per tile is $O(n^{1-b})$. The rounded panel widths thus cost $n^{1-b+O_h(\sigma)}$ in spread. The final band heights have this same upper bound. Each contains the reserved factor and all later row counts as divisors, as in Paper 6. At a fixed height the divisor bound gives $n^{o(1)}$ such lists. Including the possible repeated reserves, panel choices and all tiles in the last row gives multiplicity at most
+\[
+               n^{\lambda/2^h+O_h(\sigma)+o(1)}.
+\]
+The last vertical cuts separating the widths therefore cost $n^{1-b+\lambda/2^h+O_h(\sigma)+o(1)}=n^{b+O_h(\sigma)+o(1)}$ in spread. The final widths are $n^{1-O_h(\sigma)}$, larger than the heights and the forbidden intervals. This yields $2h+4$ stages. Letting $\sigma$ decrease and then $b$ approach $\nu_h$ proves the upper bound of Theorem~\ref{prime}.
+
+\paragraph{What remains.}
+At $h=1$ the two strict inequalities in \eqref{budget} approach equality together. At $h\ge2$ the first is more restrictive. The conjectured exponent $\theta_h$ would require working with fewer factors in the two mean-square estimates, or a different way to supply the initial rows. These stage bounds concern guillotine drawings. All their upper examples are legal for the unrestricted problem.
+\end{document}

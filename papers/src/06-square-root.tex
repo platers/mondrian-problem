@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\sinc}{sinc}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.4em}A square-root exponent for the Mondrian problem\\[2pt]\large Thin rectangles on every integer square}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We propose a uniform construction of integer Mondrian tilings with area spread at most $n^{1/2+o(1)}$. This exponent is sharp among guillotine tilings. We also determine the best subsequential exponent at each fixed stage count. With aspect ratios at most $n^\alpha$ the guillotine exponent is $\max(1/2,(2-\alpha)/3)$ for every fixed $\alpha>0$. The construction uses long, thin rectangles. Averaging over the total tile count supplies many initial rows with precisely compatible heights and counts. Divisor decompositions then let us round the widths while keeping all heights exact. The unrestricted lower bound remains open. These results are research drafts for independent review.
+\end{abstract}
+
+Let $M(n)$ be the smallest area spread in a tiling of an $n$ by $n$ square by at least two axis-parallel rectangles with integer sides, no two congruent even after rotation. A guillotine cut spans a current rectangle. Write $G(n)$ for the minimum using these cuts, and $G_j(n)$ if at most $j$ stages are allowed. Each stage permits any number of parallel cuts in each current region. The direction alternates, and regions can skip stages.
+\begin{theorem}\label{main}
+For all sides tending to infinity,
+\[
+                 M(n)\le G(n)=n^{1/2+o(1)},\qquad G(n)\gg\sqrt n.
+\]
+More precisely, put $\gamma_h=2/(4-2^{-h})$ and $\beta_h=(2^h+1)/(2^{h+1}+1)$ for integers $h\ge0$. Then
+\[
+ G_{2h+4}(n)\le n^{\beta_h+o(1)}\quad\text{for all }n,\qquad
+ G_{2h+4}(n)\le n^{\gamma_h+o(1)}\quad\text{on infinitely many odd }n.
+\]
+For $j=2h+4,2h+5$ we have $G_j(n)\ge n^{\gamma_h-o(1)}$ on all sides. Thus the lower limit of $\log G_j(n)/\log n$ is $\gamma_h$, even on the odd sides alone.
+\end{theorem}
+The first three $\gamma_h$ are $2/3,4/7,8/15$. The corresponding uniform exponents $\beta_h$ are $2/3,3/5,5/9$. In particular both four and five stages give $n^{2/3+o(1)}$ on every side. The theorem gives no constant times $\sqrt n$ bound. In the uniform construction the number of stages may be fixed once the allowed loss in the exponent is fixed. Our constants are very large. The result is asymptotic.
+
+\paragraph{A constant-factor lower bound without a stage cap.}
+Let $A$ be the minimum area, $D$ the spread and $k$ the tile count. A last cut gives two tiles with a shared whole side of length at most $D$, because their other dimensions differ by a positive integer. Thus $D\ge1$ and $A\le nD$. For \emph{any} tiling with such a pair, $k\le(D+1)n^{o(1)}$ by the divisor bound and $n^2\le k(n+1)D$, giving $D\ge n^{1/2-o(1)}$.
+
+For guillotine tilings we can remove this loss. We may assume $A>D$ since otherwise $n^2\le 2Dk\le 2D(D+1)n^{o(1)}$. Call a tile short if it has a side at most $D$. At least half the tiles are short. To see this, use a binary cut tree. For a sibling pair of leaves both tiles are short. A node with just one leaf child is called unary here. Two successive unary nodes on a path cannot both contribute nonshort leaves. Parallel cuts would give these leaves a common dimension greater than $D$, impossible. Perpendicular cuts would make both dimensions of the region below the two cuts less than $(A+D)/D<2A/D$. Yet every nonleaf region contains a sibling pair, forcing at least one dimension to be at least $2A/D$. The region below two unary nodes is nonleaf by definition.
+
+Map each nonshort leaf to its internal sibling. These siblings are distinct. Each either contributes a short leaf or has zero or two leaf children. If $a$ nodes have two leaf children, precisely $a-1$ have zero, by counting edges between internal nodes. Thus there are at most as many nonshort leaves as short ones.
+
+For a given short dimension $y$ there are at most $1+D/y$ choices of the other side and $A/n\le y\le D$. With $x=nD/A\ge1$, summation gives
+\[
+        \frac{nx}{2D}\le k\le 2\sum_{A/n\le y\le D}(1+D/y)
+                  \le 2D(2+\log x).
+\]
+Since $2+\log x\le2x$, this proves $D\ge\sqrt{n/8}$ for all sufficiently large $n$. Paper 10 strengthens this to $D\gg\sqrt n(\log n)^{1/1000}$, ruling out a constant times $\sqrt n$ along any unbounded sequence of guillotine boards.
+
+\section{The geometry once the initial rows are known}\label{geometry}
+Fix $h$, put $b=\beta_h$, $a=2b-1=(1-b)/2^h$ and take a sufficiently small fixed $\sigma>0$ depending on $h$, with $10\sigma<a$. Call an integer \emph{smooth} here if each of its full prime-power factors $p^{v_p}$ is at most $n^\sigma$.
+
+Suppose we have $m\sim n^{a-\sigma}$ horizontal rows across the square, with heights $Y$ and intended counts $k$ satisfying
+\begin{equation}\label{rows}
+\begin{gathered}
+  Y\asymp n/m,\quad Y\ \text{smooth},\quad k\asymp n^b/m,\qquad
+  \sum Y=n,\quad \sum k=K,\qquad
+  \left|\frac{nY}{k}-\frac{n^2}{K}\right|\ll n^b.
+\end{gathered}
+\end{equation}
+In each $Y$ reserve a divisor $P$ made of full prime powers, with $n^{a-4\sigma}<P\le n^{a-3\sigma}$, so each value is used by $O(n^{6\sigma})$ rows at most. Section~\ref{arithmetic} will supply these data for every large $n$. The point of $P$ is that it divides every final tile height inside this row. Constants may depend on $h,\sigma$, but coefficients of $\sigma$ in exponents depend only on $h$.
+
+\paragraph{Split a count using a divisor.}
+In a row of width $W$, height $B$ and count $s$, let $L$ be a product of as yet unused prime-power factors of the original $Y$. Suppose
+\[
+                       s n^{-3\sigma}< L\le s n^{-2\sigma}.
+\]
+For each full prime power $q$ of $L$ choose $0\le a_q<q$ so that $a_q L/q\equiv s\pmod q$. Then $\sum_q a_q L/q$ is congruent to $s$ modulo $L$ and is at most $L\log_2 n<s$. Add copies of $L$ to reach $s$. Thus
+\begin{equation}\label{split}
+               s=\sum d,\qquad d\mid L,\qquad
+                     s n^{-4\sigma}<d\le s.
+\end{equation}
+Use $a_q$ copies of $L/q$. There are at most $n^{4\sigma}$ terms. Set aside the entire $L$ on this path, including any factors left over from using $d$.
+
+For each term cut a vertical panel of width $U$ within one of $Wd/s$, preserving total width by raising some floors to ceilings. Its mean area per planned tile differs from the parent mean by at most $B/d$.
+
+\paragraph{Pass to the next rows.}
+Start with $(W,B,s)=(n,Y,k)$. Perform the panel operation at levels $i=1,\ldots,h+1$. After each operation except the last, write each panel count $d$ as a sum of distinct integers $s'$ of order $\sqrt d$. For example, take $\lfloor\sqrt d\rfloor$ consecutive integers centered at the required mean and raise a suffix by one to restore the sum. Make horizontal subrows of counts $s'$ and integer heights $s' B/d$. Their mean area equals that of the panel. Each becomes a new row, with $W$ replaced by $U$.
+
+Here are the details ensuring that the recipe works. Along a path let $s_i$ be the row count and $d_i$ its chosen panel count. Just before level $i$ the height and the available factor product are
+\[
+ B_i=\frac{Y}{\prod_{1\le\ell<i}d_\ell}\prod_{2\le\ell\le i}s_\ell ,
+ \qquad F_i=\frac{Y}{P\prod_{1\le\ell<i} L_\ell}.
+\]
+In particular $F_i$ divides $B_i$. Inductively $s_i\ll_h s_1^{1/2^{i-1}}$, and $s_i=n^{(1-b)/2^{i-1}+O_h(\sigma)+o(1)}$ by \eqref{split}. The full factor budget suffices since $s_1\asymp n^{1-b+\sigma}$ and
+\[
+  \prod_{i=1}^{h+1}s_i\ll_h n^{(2-2^{-h})(1-b+\sigma)}
+     \le n^{1-2a+2\sigma},\qquad Y/P\gg n^{1-2a+4\sigma}.
+\]
+Thus $F_i\gg s_i$ at each step, using the same upper bounds on the initial product through $i$ and $L_\ell\le s_\ell$. Multiply unused prime powers until their product first exceeds $s_i n^{-3\sigma}$. Each is at most $n^\sigma$, giving the required $L_i$. Choose $\sigma$ small enough that every $d_i$ grows by a positive power. All the widths are $n^{1+O_h(\sigma)+o(1)}$, since each ratio $d_i/s_i$ is at least $n^{-4\sigma}$ and there are boundedly many roundings on a path. Moreover
+\[
+ \frac{B_i}{d_i}=\frac{Y}{s_1}\prod_{\ell=1}^{i}\frac{s_\ell}{d_\ell}
+       \le n^{1-b+O_h(\sigma)+o(1)}.
+\]
+Thus the total rounding cost so far is smaller than the allowed area error.
+
+\paragraph{Finish and separate the shapes.}
+In a last panel, write $s=s_{h+1}$, $d=d_{h+1}$, and take a prime factor $r$ of $d$. Split the panel horizontally into $d/r$ equal bands, each of height $H=rB_{h+1}/d$. Each band is to have $r$ tiles. We have
+\begin{equation}\label{height}
+ H=r\frac{Y}{\prod_{\ell=1}^{h+1}d_\ell}\prod_{\ell=2}^{h+1}s_\ell
+       \le n^{1-b+O_h(\sigma)+o(1)}.
+\end{equation}
+In particular $P$ and each $s_\ell$ with $\ell\ge2$ divide $H$.
+
+How many tiles on the entire board can have a given height $H$? There are at most $\tau(H)^{h+1}=n^{o(1)}$ lists $(P,s_2,\ldots,s_{h+1})$. For a fixed list there are at most $O(n^{6\sigma})$ initial rows and at most $n^{4\sigma}$ panels to choose from per step. Inside a panel the next count occurs at most once. Even counting all $s_{h+1}$ tiles of each last row, the answer is at most
+\[
+             J=n^{a+O_h(\sigma)+o(1)}.
+\]
+Take $J$ to be an integer bound for that multiplicity, at least two.
+
+Split each band vertically into $r$ widths with sum $U$, avoiding every previous width at that height. Choose the internal cuts in order within $4J$ of their ideal positions $jU/r$. Each earlier width at that height excludes at most one new position for the tile just completed. At the last cut also exclude matches for the remaining tile and equality of the two new widths. This forbids at most $2J+1$ positions. The ideal spacing $U/r=n^{1+O_h(\sigma)+o(1)}$ is much larger than $J$ and than every band height. Thus widths stay positive and rotated matches are impossible. Each tile differs from its panel mean by $O(HJ)$, and
+\[
+            1-b+a=b .
+\]
+Together with \eqref{rows} this proves the asserted spread $n^{b+O_h(\sigma)+o(1)}$. The stages are one horizontal, $h$ vertical-horizontal pairs, and a final vertical-horizontal-vertical triple. This gives $2h+4$ stages. We can take $\sigma$ arbitrarily small.
+
+\paragraph{The best subsequence on odd sides.} Reset $b=\gamma_h$ here.
+Let $Z$ be a growing product of consecutive odd primes starting with three. Set $K$ to an odd integer within two of $Z^{b/(1-b)}$ and $n=ZK$. By the prime number theorem all prime factors of $Z$ are $O(\log n)$. Write $K$ as a sum of distinct $s_1\asymp\sqrt K$ by the consecutive-integer rule. Start directly with rows of height $Zs_1$, count $s_1$, width $n$ and available product $Z$. Their means are exactly $nZ$. Run levels $1,\ldots,h+1$ above. The budget works because $\prod_{i=1}^{h+1}s_i\ll K^{1-2^{-(h+1)}}\ll Z$. In \eqref{height} use $Y=Zs_1$, so $s_1$ itself divides the height and identifies the initial row uniquely. This replaces the reserved divisor. The last count is now $n^{b/2^{h+1}+O_h(\sigma)+o(1)}$ and $1-b+b/2^{h+1}=b$. This gives $2h+4$ stages. Again let $\sigma$ decrease after bounding the exponent.
+
+\section{Compatible rows for every large side}\label{arithmetic}
+This section proves the input to the construction. A dense supply of smooth heights by itself would not ensure that either their sum or the sum of their rounded counts comes out right. We impose both equations at once.
+
+\begin{lemma}\label{rowlemma}
+Fix $1/2<b\le2/3$, $a=2b-1$ and $0<10\sigma<a$. For every sufficiently large $n$ there exist $m\sim n^{a-\sigma}$ rows satisfying \eqref{rows} with $n^b\le K\le2n^b$ and reserved divisors $P$ as required in Section~\ref{geometry}.
+\end{lemma}
+
+Put $N=n^b$, $\delta=n^{b-1+\sigma}$ and $X=n/m$, initially for any $m\sim n^{a-\sigma}$.
+ For an integer $K\in[N,2N]$ consider the linear map
+\[
+ T(y,k)=\left(\frac yX,\frac{Ky/n-k}{\delta}\right),\quad
+ Q=[1/2,3/2]\times[-1/2,1/2],\quad c=(1,0),\quad V=X\delta .
+\]
+The first coordinate measures height, the second the rounding error in count. We seek $m$ lattice points $T(y,k)$ in $Q$ with smooth $y$ whose sum is $mc=T(n,K)$. Here $X\asymp n^{2-2b+\sigma}$, $V\asymp n^{1-b+2\sigma}$, $k\asymp n^{1-b+\sigma}$ and
+\[
+          \left|\frac{ny}{k}-\frac{n^2}{K}\right|
+          =\frac{n^2}{Kk}\left|\frac{Ky}{n}-k\right|\ll n^b.
+\]
+We use $\ee(t)=\exp(2\pi i t)$.
+
+\subsection{A set of heights of positive density}
+Choose a fixed integer $r>1/\sigma$ and set
+\[
+                u=\frac1{r+1}, \qquad v=\frac{1-u/2}{r}.
+\]
+Take the set $\mathcal S$ of positive integers up to $2X$ divisible by products $B$ of $r$ distinct primes in $((2X)^u,(2X)^v]$. The cofactor $y/B\le (2X)^u$ is smaller than each selected prime, so these sets of multiples are disjoint and every $y$ is smooth. We have
+\[
+              \sum_B B^{-1}\longrightarrow
+                  \alpha=\frac{(\log(v/u))^r}{r!}>0
+\]
+by Mertens' theorem \cite[Thm.~18.3]{Mertens}, since repeated primes contribute $o(1)$. For any fixed modulus $q$, a fixed residue of $y$ selects one residue of the cofactor for each $B$ when $n$ is large. Counting multiples in any interval $I\subset[1,2X]$ gives
+\begin{equation}\label{density}
+ \#\{y\in I\cap\mathcal S:y\equiv d\bmod q\}
+       =(\alpha+o(1))|I|/q+O(X^{1-u/2}).
+\end{equation}
+The rounding error is at most one per $B\le (2X)^{rv}$. The density $\alpha$ is independent of $m$.
+
+\subsection{Averaging the total count}
+We claim that one can choose $K=K(n)$ so that the points
+\[
+ \mathcal A=\{T(y,k)\in Q:(y,k)\in\Z^2,\ y\in\mathcal S\}
+\]
+have cardinality $(\alpha+o(1))V$ and are uniformly distributed in $Q$, also in every fixed residue class of $(y,k)$ modulo any fixed $q$. More precisely, for each such class the empirical measure divided by $V$ converges to $\alpha/q^2$ times area measure on $Q$.
+
+Test first with smooth compactly supported functions $f(y/X)g((Ky/n-k)/\delta)$, keeping $y\in\mathcal S$. Take $f$ supported in $(0,2)$, and fix $y\equiv a,\ k\equiv d\bmod q$. Fourier expansion of the sum over $k$ gives
+\[
+ \sum_{k\equiv d\bmod q} g((Ky/n-k)/\delta)
+   =\frac{\delta}{q}\sum_{j\in\Z}\widehat g(j\delta/q)
+                          \,\ee\big(j(Ky/n-d)/q\big).
+\]
+Here $\widehat g(t)=\int g(z)\ee(-tz)\,dz$. By \eqref{density} the zero frequency gives the desired limit upon summing over $y$ and dividing by $V$. For the rest set
+\[
+ F(t)=\sum_{\substack{y\in\mathcal S\\ y\equiv a\bmod q}}
+                  f(y/X)\,\ee(ty/(qn)).
+\]
+Parseval on the integers modulo $qn$ gives $\sum_{t\bmod qn}|F(t)|^2\ll_{q,f} nX$.
+
+Choose $0<\eta<\sigma$ and put $J=\lceil n^\eta/\delta\rceil$. Then $2JN<n$ for large $n$. The part $|j|>J$ after normalization is $o(1)$ uniformly, by rapid decay of $\widehat g$. Each positive integer $jK\le2JN$ occurs at most $n^{o(1)}$ times by the divisor bound. Thus Cauchy--Schwarz gives
+\[
+ \frac1{NX}\sum_{N\le K\le 2N}\sum_{1\le j\le J}|F(jK)|
+ \ll \frac{(NJ)^{1/2}}{NX}\, (nX)^{1/2}n^{o(1)}
+ \ll n^{o(1)}\sqrt{nJ/(NX)}=o(1),
+\]
+and likewise for negative $j$. This bounds the average absolute error after normalization. For any finite list of tests the errors can therefore be made simultaneously $o(1)$. Take a diagonal sequence over all fixed moduli, residues and a countable collection of smooth upper and lower approximations to rational rectangles in and around $Q$. This proves the claim, including the boundary since the limiting area measure gives it mass zero.
+
+\subsection{Keeping the reserved divisors distinct enough}
+The heights are smooth, so for each $y$ occurring in $\mathcal A$ we may reserve a product $P=P(y)$ of its full prime powers with
+\[
+                    n^{a-4\sigma}<P\le n^{a-3\sigma}.
+\]
+Just multiply factors until crossing the lower endpoint. The remaining factors will supply the panel counts. We show that we can discard $o(V)$ points so that the number still carrying any particular $P$ is $O(V/P)$.
+
+For each $P$ in the range put $Z=X/P$. Write $y=Pz$. The test for membership implies $1\le z\le2Z$ and
+$\|KPz/n\|_{\R/\Z}\le\delta/2$. By Dirichlet approximation take coprime $l,q$ with $1\le q\le\lceil 2Z\rceil$ and $|KP/n-l/q|\le 1/(2qZ)$. Each interval of $q$ consecutive choices of $z$ gives at most $O(q\delta+1)$ hits, by spacing of the fractions $lz/q$ modulo one. This gives $O(\delta Z+Z/q)$ points since $\delta<1$ and $k$ is uniquely determined. Keep the points if $q\ge1/\delta$. Otherwise charge the $O(Z/q)$ lost points to that approximation.
+
+We can impose a total loss $o(V)$ at the time of choosing $K$. Indeed group $P\asymp U$, $q\asymp R$ dyadically. The product $KPq\ll NUR$ is within $O(nU/X)$ of a multiple of $n$. Each product has $n^{o(1)}$ factorizations. Thus, averaged over $K$, this group costs at most
+\[
+ n^{o(1)}\frac{X}{NUR}
+        \left(1+\frac{NUR}{n}\right)\frac{nU}{X}
+ \ll n^{o(1)}(n/N+U)=o(V)
+\]
+by a fixed power, since $a\le 1-b$. Here $nU/X\gg1$. This permits summation over all groups and simultaneous choice with the previous tests. The limiting distributions are unchanged. Use $\mathcal A$ for the remaining set.
+
+\subsection{Closing both sums exactly}
+This step groups the rows into packets of fixed size. The lattice $\Lambda=T\Z^2$ has covolume $1/V$. Its dual $\Lambda^*=T^{-{\mathsf t}}\Z^2$ has covolume $V$. For the uniform distribution on $\mathcal A$ define
+\[
+       \phi(t)=\frac1{|\mathcal A|}\sum_{z\in\mathcal A}\ee(t\cdot(z-c)),
+                  \qquad t\in\R^2.
+\]
+On bounded sets it converges uniformly to
+\[
+          \phi_0(t)=\sinc(\pi t_1)\sinc(\pi t_2),\qquad
+          \sinc(x)=\sin(x)/x,\quad\sinc(0)=1 .
+\]
+This follows from the distribution claim and a common Lipschitz bound, say $5$, since $|z-c|\le1/\sqrt2$. The modulus of $\phi$ is periodic modulo $\Lambda^*$.
+
+\paragraph{No short dual vectors.}
+The shortest nonzero dual length tends to infinity. Otherwise by taking multiples if necessary, there are nonzero dual vectors of length between one and a fixed constant along a subsequence. At a limit point $t$ this forces $|\phi_0(t)|=1$, impossible for $t\ne0$.
+
+\paragraph{A uniform gap away from zero.}
+Write $\mathcal F$ for the centered Voronoi cell of $\Lambda^*$, the set of points at least as close to zero as to any other dual point. Orthogonality gives
+\begin{equation}\label{L2}
+                 \int_{\mathcal F}|\phi(t)|^2\,dt=V/|\mathcal A|\le2/\alpha.
+\end{equation}
+For all sufficiently large $n$ we have
+\begin{equation}\label{rho}
+                 \sup_{t\in\mathcal F,\ |t|\ge1}|\phi(t)|\le\rho<1
+\end{equation}
+with $\rho$ independent of $m$.
+
+Here are details of this uniformity. Take an integer $B$ larger than $8/(\alpha\pi(1/40)^2)$. If $|\phi(t)|>1-\xi$ then for $1\le j\le B$,
+\[
+                       |\phi(jt)|\ge1-j\sqrt{2\xi}.
+\]
+Indeed the unit phases have mean squared distance at most $2\xi$ from the phase of their mean, and taking $j$th powers increases distance by at most $j$. Choose $\xi>0$ with $B\sqrt{2\xi}<1/4$. By the Lipschitz bound every disk of radius $1/40$ around $jt$ has $|\phi|>1/2$. On the dual torus these disks cannot be disjoint by \eqref{L2}, and their individual areas are unchanged for large $n$. Thus for some $1\le q\le B$,
+\[
+             qt=T^{-{\mathsf t}}a+w,\qquad a\in\Z^2,\quad |w|\le1/20.
+\]
+If $a\equiv0\bmod q$ in both coordinates, then $t\in\mathcal F$ implies $|t|\le1/20$. Otherwise, up to a phase, $\phi(t)$ is the average of
+\[
+          \ee\big(a\cdot(y,k)/q\big)\,\ee\big((w/q)\cdot T(y,k)\big).
+\]
+This tends to zero uniformly over the bounded $w$, by the equal limiting measures on all residue classes and cancellation of the nontrivial character. Only finitely many residues and moduli occur. This proves \eqref{rho} with $\rho=1-\xi$. The threshold for $n$ may depend on $m$.
+
+\paragraph{Fourier inversion for a bounded group of rows.}
+Choose a fixed large even integer $l$. For every lattice point $w$ with $w-lc=o(1)$ and $l$ independent uniform choices $z_i$ from $\mathcal A$, orthogonality gives
+\[
+       V\,\Pr\left(\sum z_i=w\right)
+          =\int_{\mathcal F}\phi(t)^l\,\ee\big(t\cdot(lc-w)\big)\,dt .
+\]
+The integral over the unit disk tends to $\int_{|t|\le1}\phi_0(t)^l\,dt\gg1/l$ with absolute implied constant. Its limiting integrand is nonnegative and bounded below by a positive constant on $|t|\le1/\sqrt l$ by the quadratic expansion at zero. The absolute value of the remaining integral is at most $2\rho^{l-2}/\alpha$ by \eqref{L2} and \eqref{rho}. Choose $l$ large in terms of $\alpha,\rho$, then take $n$ large. Each target therefore has $\gg_l V^{l-1}$ representations. We can exclude any $o(V)$ points, since prescribing one summand leaves at most $|\mathcal A|^{l-2}$ choices. These estimates are uniform for targets within any prescribed shrinking radius.
+
+\paragraph{Assemble the groups.}
+Choose the initial $m$ to be the nearest multiple of $l$ to $n^{a-\sigma}$. There is no circular dependence. The density, the gap and the choice of $l$ depend only on the fixed exponents, and the preceding estimates hold for any $m\sim n^{a-\sigma}$. The lattice $\Lambda$ has a basis of length $o(1)$ in both directions. Indeed, in dimension two its dual is a quarter-turn of $\Lambda$ scaled by $V$. If $u$ is a shortest nonzero vector of $\Lambda$, then $V|u|\to\infty$. Complete this primitive vector to a basis and reduce the other vector along $u$ to a parallel component at most $|u|/2$ in magnitude. The perpendicular component is $1/(V|u|)=o(1)$, so minimality of $|u|$ proves the claim.
+
+Write $T(n,K)=mc$ in this basis. Distribute each of the two integer coefficients as evenly as possible among $m/l$ groups, using floors and ceilings. Each group's target differs from $lc$ by $o(1)$ and their sum is exactly $mc$. Represent the groups successively. Whenever a reserved divisor $P$ has appeared at least $n^{6\sigma}$ times, exclude its points from later choices. At any step the number excluded is at most
+\[
+                  O\left(\frac{m}{n^{6\sigma}}\,
+                                \frac{V}{n^{a-4\sigma}}\right)=o(V).
+\]
+Hence all groups can be chosen. Each divisor appears at most $n^{6\sigma}+l$ times. This completes the proof of Lemma~\ref{rowlemma}.
+
+Combining the lemma with Section~\ref{geometry} proves the uniform estimate. Letting $h$ grow after bounding the exponent for each fixed $h$ gives the square-root exponent in Theorem~\ref{main}.
+
+\section{A lower bound for every fixed stage count}
+The exponents above are sharp in a stronger sense. Let $G_j(n)$ denote the optimum using at most $j$ stages with a common choice of starting axis. At a stage each current rectangle may receive any number of parallel cuts, including none.
+\begin{theorem}\label{lower}
+For every fixed $h\ge0$, and for $j=2h+4$ or $2h+5$,
+\[
+ G_j(n)\ge n^{\gamma_h-o(1)},\qquad
+ \liminf_{n\to\infty}\frac{\log G_j(n)}{\log n}
+ =\liminf_{\substack{n\to\infty\\n\text{ odd}}}
+  \frac{\log G_j(n)}{\log n}=\gamma_h,
+ \qquad \gamma_h=\frac{2}{4-2^{-h}}.
+\]
+\end{theorem}
+\begin{proof}
+It suffices to prove the lower bound for $2h+5$ stages. Suppose $D\le n^{\gamma_h-\epsilon}$ along an infinite sequence for some $\epsilon>0$. Write $A$ for the minimum area, and $k$ for the tile count. The divisor bound on $k$ in the introduction gives $A\ge n^{2-o(1)}/D$, hence $A\gg D^2$ and the areas are between $A$ and $2A$ for large $n$.
+
+We write $U\lesssim V$ to allow a factor $n^{o(1)}$, throughout this proof only. The number of stages is fixed. All losses below are fixed products of powers of logarithms, constants and divisor bounds for integers of size $n^{O_h(1)}$. Put
+\[
+       T_0=D,\qquad T_{i+1}=\frac{nT_i^2}{A}.
+\]
+For $0\le i\le h$ both $T_i^2/A$ and $DT_i/A$ tend to zero by a fixed power of $n$. Indeed
+\[
+  \frac{T_i^2}{A}
+   =\frac{n^{2(2^i-1)} D^{2^{i+1}}}{A^{2^{i+1}-1}}
+   \le n^{o(1)}\frac{D^{2^{i+2}-1}}{n^{2^{i+1}}},
+\]
+and $2^{i+1}/(2^{i+2}-1)=\gamma_i\ge\gamma_h$. Use the geometric mean with the $i=0$ estimate for $DT_i/A$.
+
+\paragraph{Find a common final cut.}
+Assign each tile to its last actual cut stage $j$. In a region cut at $j$, let $r$ be the number of final tiles it contains and $b$ the number of them whose last actual cut is $j$. Call the region good if $b\ge2$ and $b\ge r/2$. In every other region cut at that stage we have $b\le r-b$. Thus the number of tiles assigned to $j$ outside good regions is at most the number assigned to later stages. By backward induction, if good regions at each stage contributed $o(k)$ assigned tiles, there would be $o(k)$ tiles in total. More quantitatively $k$ is at most $2^{2h+5}$ times the sum over stages of the good contributions.
+
+Choose a stage with $\gg_h k$ such tiles, and mark just its good assigned tiles. Their area is $\gg_h n^2$. Retain the cut structure through this stage, keeping the true total tile count of every region, including unmarked descendants. Pad at the front with empty stages until there are $2h+5$ stages, and rotate so the selected last cuts are vertical. The final regions before these cuts are called bands. A marked band of height $y$ has at least two marked tiles spanning its height, so $y\le D$, and at least half its $r$ tiles are marked. This argument allows some other branches to continue below the selected stage.
+
+\paragraph{The hierarchy.}
+The first three stages make vertical columns, horizontal rows, then vertical panels of level $h$. For $i\ge1$ a level-$i$ panel is cut horizontally into rows, each divided vertically into level-$(i-1)$ panels. A level-zero panel is cut horizontally into the bands just described. At every level a panel has width $W$, height $H$ and tile count $s$. Its horizontal subdivision has parts of height $y$ and count $r$, called children in this proof, even when some cuts were empty. Always
+\begin{equation}\label{area}
+ s A\le WH\le s(A+D),\qquad r A\le Wy\le r(A+D).
+\end{equation}
+
+We proceed from level zero up to level $h$, discarding only $o(n^2)$ marked area. At level $i$ we will have two facts.
+\begin{enumerate}
+\item If a panel retains a mark, there is a positive integer $d$ with $s\mid Hd$ and $Hd\lesssim T_i$.
+\item For each fixed pair $(H,s)$ the retained marked area across \emph{all} panels with this pair is $\lesssim n T_i$.
+\end{enumerate}
+The second assertion is about area across the board, including panels with different widths.
+
+\paragraph{An estimate for each child type.}
+At the base, the marked area for fixed $(r,y)$ across the board is $O(AD/y)$. Indeed at height $y\le D$ all widths are distinct integers in an interval of length $D/y$. At level $i\ge1$, every marked child of height $y$ contains a marked panel of level $i-1$ of that same height. The first inductive fact permits at most $\lesssim T_{i-1}/y$ possible tile counts of such panels, by summing the number of divisors of $yd$ over $d\lesssim T_{i-1}/y$. The second fact bounds the total marked area for each count by $\lesssim nT_{i-1}$. Hence at every level the marked area of children of any fixed type $(r,y)$ across the entire board is at most
+\begin{equation}\label{type}
+                 \lesssim \frac{A T_i}{y},
+\end{equation}
+since $nT_{i-1}^2=AT_i$. In particular $yD/A=o(1)$ for marked children by the base height bound or the first inductive fact.
+
+\paragraph{Count the types.}
+In a panel group children by dyadic $u\le y<2u$. For such a group put $R=Wu/A$, so $R/2\le r\le2R$. By \eqref{area},
+\[
+                     |sy-Hr|\ll HRD/A.
+\]
+Even across panels with the same $(H,s)$, each $r$ permits at most one marked height $y$, since $|y-Hr/s|\ll yD/A=o(1)$. Also $W\asymp sA/H$, so across these panels there are $O(su/H)$ possible $r$ in this group if it is nonempty. By \eqref{type}, they contribute at most $\lesssim (su/H)AT_i/u\lesssim nT_i$ in marked area. Sum over $O(\log n)$ groups to obtain the second inductive fact.
+
+\paragraph{Why there is an exact divisor.}
+In each panel discard marks from groups whose marked area is below $WH/(\log n)^2$. Across the level this loses $O(n^2/\log n)$. If a group survives and has $N$ distinct marked types, \eqref{type} gives
+\[
+                     HR/T_i\lesssim N .
+\]
+The integer points $(r,y)$ and the origin lie in a parallelogram of area
+\[
+      O\left(R\frac{HRD}{sA}\right)\ll HRD/A=o(N),
+\]
+since $R\le2s$ and $DT_i/A$ decays by a power. All these points must be collinear. Otherwise triangulate their convex hull with all points as vertices. At least $N-1$ nondegenerate triangles are needed and each has area at least $1/2$. For $N=1$ collinearity is automatic.
+
+Let $(d,e)$ be the primitive positive direction. The largest multiple occurring is at least $N$. Consequently
+\[
+             Hd\ll HR/N\lesssim T_i,\qquad
+             |se-Hd|\ll HRD/(AN)\lesssim DT_i/A=o(1).
+\]
+The latter integer is zero, proving the first inductive fact. This completes the induction.
+
+\paragraph{The top two stages.}
+Group the heights of marked level-$h$ panels by $u\le H<2u$, with $H\lesssim T_h$. These are row heights in the original columns. A column of width $V$ permits at most $O(Vu/A)$ row counts in the group. Each count pins the integer height to an interval of length $O(uD/A)=o(1)$. Since the column widths sum to $n$, there are $O(nu/A)$ possible heights. For each such $H$ the first fact and the divisor bound give $\lesssim T_h/u$ possible $s$. The second fact now bounds all retained area, summing dyadic groups, by
+\[
+            \lesssim \frac{nT_h}{A}\, nT_h=o(n^2).
+\]
+This contradicts the positive fraction we retained. The odd-side construction gives the two matching lower limits.
+\end{proof}
+
+\section{The price of bounding the aspect ratio}\label{aspect}
+Let $G(n;R)$ be the guillotine minimum when every tile has longer-to-shorter side ratio at most $R$. As usual take the minimum of an empty class to be infinite.
+\begin{theorem}\label{aspectthm}
+For every fixed $\alpha>0$,
+\[
+          G(n;n^\alpha)=n^{\max\{1/2,(2-\alpha)/3\}+o(1)}.
+\]
+More generally the lower bound $G(n;R)\ge (n^2/(8R))^{1/3}$ holds for all $R\ge1$ and all sufficiently large $n$, uniformly in $R$.
+\end{theorem}
+Together with Paper 1 for every fixed $R>1$, this describes the full polynomial trade-off. There is a transition at $\alpha=1/2$. Allowing still thinner tiles gives no improvement of the exponent among guillotine drawings.
+
+\begin{proof}
+For the lower bound, the case $A\le D$ already gives $D\ge n^{1-o(1)}$ as in the introduction. Otherwise at least half the tiles have a side $y\le D$, and $y\ge\sqrt{A/R}$ by the cap. With $x=D\sqrt{R/A}\ge1$ the same harmonic sum gives $k\le2D(2+\log x)$. Thus
+\[
+ n^2\le 2Ak\le 4RD^3(2+\log x)/x^2\le8RD^3.
+\]
+The other lower bound is $D\ge\sqrt{n/8}$.
+
+For the construction fix
+\[
+      \max\{1/2,(2-\alpha)/3\}< b<2/3,\qquad a=2b-1 .
+\]
+The earlier construction expends negligible width, in the exponent, at each panel split. We now reduce the width on purpose. Let $\lambda_i=(1-b)/2^{i-1}$, $i=1,\ldots,h+1$. Take $h$ so large that $\lambda=\lambda_{h+1}<a$ and $2-3b+2\lambda<\alpha$. Choose real $\rho_i$ satisfying
+\[
+  0\le\rho_i<\lambda_i/2\ (1\le i\le h),\qquad
+  \rho_{h+1}=0,\qquad \sum_i\rho_i=a-\lambda.
+\]
+This is possible since $\sum_{i=1}^h\lambda_i/2=1-b-\lambda>a-\lambda$. Take $\sigma>0$ sufficiently small depending on all these fixed parameters.
+
+Use the rows of Lemma~\ref{rowlemma}. At level $i$ choose the product of unused factors in the interval
+\[
+              s_i n^{-\rho_i-3\sigma}< L_i\le s_i n^{-\rho_i-2\sigma}.
+\]
+The same Chinese remainder argument works and gives panel counts $d_i$ between $s_i n^{-\rho_i-4\sigma}$ and $s_i n^{-\rho_i-2\sigma}$. The widths therefore shrink by a factor $n^{-\rho_i+O(\sigma)}$. We still have to arrange exact horizontal subdivisions, but now a single row can have many more panels than before.
+
+\paragraph{Make all the next counts different across a row.}
+For $i\le h$ partition each panel count $d_i$ into integers of order $\sqrt{s_i}$, requiring distinctness across \emph{all} panels in this parent row. Indeed assume inductively $s_i=n^{\lambda_i+O_h(\sigma)+o(1)}$. Then $d_i/\sqrt{s_i}$ grows by a positive power, by the strict choice of $\rho_i$. Put $T=\lceil10\sqrt{s_i}\rceil$. In each panel use the nearest even integer $r$ to $d_i/T$ as the number of parts. Prescribe $r/2$ pair sums, each a floor or ceiling of $2d_i/r$, adding to $d_i$. Each sum is $(2+o(1))T$. Choose the two members of each pair in $[T/2,2T]$, in order, avoiding previously used values and equality within the pair. There are at least $T/2$ choices of first member before exclusions. At most $2s_i/T$ parts in total are needed, so at most $4s_i/T+1$ choices are forbidden. This proves the assertion. The next rows have heights $s_{i+1}B_i/d_i$ as before, and the induction on $s_i$ follows. In particular $s_{i+1}\le 22\sqrt{s_i}$.
+
+\paragraph{Check the supply of factors.}
+Along any path,
+\[
+ \prod_{i=1}^{h+1} L_i
+ \le n^{-\sum_i\rho_i}\prod_i s_i
+ \ll_h n^{-(a-\lambda)+2(1-b)-\lambda+2\sigma}
+ = n^{1-2a+2\sigma}.
+\]
+The bound uses the preceding square-root inequality at every level, with $s_1\asymp n^{1-b+\sigma}$. The same upper estimate applies to any prefix since $\lambda_i-\rho_i>0$. Thus the available $Y/P\gg n^{1-2a+4\sigma}$ suffices, including when selecting the next product by multiplying factors one by one.
+
+\paragraph{Finish.}
+Use the same last bands and width selection as in Section~\ref{geometry}. Every final height is divisible by $P,s_2,\ldots,s_{h+1}$. For each list there are $O(n^{6\sigma})$ initial rows. Once an initial row is known, each successive count specifies both its panel and its row uniquely. Thus the multiplicity bound is $J\le n^{\lambda+O_h(\sigma)+o(1)}$. The height formula gives
+\[
+ H=n^{1-b+\sum_i\rho_i+O_h(\sigma)+o(1)}
+      =n^{b-\lambda+O_h(\sigma)+o(1)} .
+\]
+Indeed the last prime factor lies between two and $n^\sigma$. The earlier mean errors $B_i/d_i$ have the same upper bound by the formula in Section~\ref{geometry}. Each width is $n^{1-\sum_i\rho_i+O_h(\sigma)+o(1)}=n^{2-2b+\lambda+O_h(\sigma)+o(1)}$, since all ideal widths are polynomially large compared with the rounding errors. This exceeds every height, and the aspect ratio is $n^{2-3b+2\lambda+O_h(\sigma)+o(1)}\le n^\alpha$. Total spread is $O(n^b+HJ)$ with an additional bounded sum of the smaller intermediate errors. Let $\sigma$ tend to zero after bounding the exponent, then let $b$ decrease to the desired endpoint.
+\end{proof}
+
+\section{Consequences and the remaining gap}
+The construction gives $M(n)\le n^{1/2+o(1)}$ even on primes. This rules out an unrestricted worst-case exponent of $2/3$. Together with the elementary aspect-ratio lower bound in \emph{Alternating cuts}, it implies that for every large side every optimal tiling has a tile of aspect ratio greater than two. In any guillotine tiling achieving $n^{1/2+o(1)}$ spread, the last cut forces a tile of aspect ratio at least $n^{1/2-o(1)}$, by the divisor bound and the common side of length at most the spread.
+
+A construction beating the square-root exponent by a fixed power must avoid every shared whole side. We do not know whether this can be done on all primes. The bound for fixed stages also leaves a question. For $j=2h+4$ or $2h+5$ with $h\ge1$, the lower limit is $\gamma_h$ while the uniform upper exponent is $\beta_h$. The cost of choosing compatible first rows may depend on the side length.
+
+\begin{thebibliography}{9}
+\bibitem{Mertens} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{MIT 18.785, lecture 18}, Fall 2019, Theorem 18.3.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,top=.9in,bottom=.95in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\C}{\mathbb C}
+\DeclareMathOperator{\rank}{rank}
+\setlength{\emergencystretch}{1.7em}
+\title{\vspace{-2.5em}Short paths around a long wall\\[2pt]\large A connectivity obstruction for the original Mondrian problem}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.75em}
+Consider an integer square tiled by $k\ge2$ axis-parallel integer rectangles, distinct up to rotation. Write $D$ for the largest area minus the smallest. As in Paper 19, continue straight interior seams through T-junctions and stop them at crossings or endpoints. Form two undirected graphs, allowing parallel edges.
+\begin{itemize}
+\item In $G_H$ take the horizontal seams and the top and bottom boundaries as vertices. Each tile joins its two horizontal sides.
+\item In $G_V$ take the vertical seams and the left and right boundaries instead. Again an edge represents one tile.
+\end{itemize}
+A long seam is a vertex of high degree. It can still be separated from every other vertex by a small edge cut. The following obstruction requires more. It also distinguishes short paths from paths of arbitrary length. Length in these graphs counts edges.
+\begin{theorem}\label{main}
+Fix $0<a<1$ and $\epsilon>0$. There are constants $c,\delta>0$ such that on almost every prime side $n$ the following holds for every tiling with $D\le(\log n)^a$. One can delete at most $k/(\log n)^\delta$ tiles from both edge sets so that in at least one remaining graph there is a forest of at least $k/(\log n)^\epsilon$ pairs of interior seams with both properties below.
+\begin{enumerate}
+\item Each pair can be joined by at least $(\log n)^c$ edge-disjoint paths.
+\item Each pair has fewer than $(\log n)^{c/2}$ edge-disjoint paths of length at most
+$ \lfloor\sqrt[3]{\log\log\log\log n}\rfloor$.
+\end{enumerate}
+\end{theorem}
+A forest of pairs means there is no cycle made of the selected pairs as abstract edges. The paths are edge-disjoint for each pair separately. The small deletion in the theorem removes entire area classes and is used only for studying the graphs. The conclusion about unrestricted path length also holds in the original graph, where paths can only be added. The growing cutoff in the second conclusion can in particular be replaced by any fixed constant for sufficiently large $n$.
+
+\paragraph{Plan.}
+Paper 19 uses the rank of a pairing of widths and heights to force many large seams in any such drawing. We use the same pairing, now imposing every short signed relation at once. First we bound the number of disjoint short representations of a common nonzero length. That bound cannot apply directly to seams on the same line. We show separately that many short connections between such seams eliminate their contribution to the rank.
+
+\section{The input from varying prime factors}
+Set $L=\log X$ for sides $X\le n<2X$. All exceptions in the proofs are $o(X/L)$ prime sides. We use Lemma 1 of Paper 19 and its factor variation lemma. Retain all but $q\le k/L^{\delta_0}$ tiles, using at most
+\[
+         R=\exp\!\left(O_a\!\left(\frac{\log L}{\log\log L}\right)\right)
+\]
+distinct areas, for $\delta_0>0$. Also $L^{3/4}\le k\le L^{20}$. Use any fixed sufficiently small $\sigma>0$ and choose $\eta>0$ as in that lemma. For fixed $0<\beta<\eta/2$ we may impose all true signed relations of at most $L^\beta$ terms in the retained widths, and likewise in the heights. These include relations with repeated terms. Let $U,V$ be the spaces of formal complex widths and heights on the retained tiles satisfying those respective equations. Use zeros on the deleted tiles. Then
+\begin{equation}\label{lower}
+      \rank\left(\sum_i w_i h_i\ \text{on }U\times V\right)
+                \ge (k-q)L^{-2\sigma-o(1)} .
+\end{equation}
+Indeed Section 4 of Paper 19 proves this lower bound by varying prime factors and comparing groups of widths with different growth rates. Its proof only requires the generic solution from that paper's Lemma 2, which allows any collection of these short equations. The upper bound from seam counting is not used in \eqref{lower}.
+
+We need a second use of the factor lemma with an independently chosen, much smaller loss. Put
+\[
+       m=\left\lceil 2(\log\log\log L)^{1/3}\right\rceil .
+\]
+\begin{lemma}\label{repr}
+For any fixed $\xi>0$, outside $o(X/L)$ prime sides, a nonzero length has at most $L^\xi$ representations as signed sums of at most $m$ retained tile dimensions if the representations are pairwise disjoint in tiles. The estimate is simultaneous for every nonzero length.
+\end{lemma}
+\begin{proof}
+Use the factor variation lemma of Paper 19 with small divisor bound $L^{\xi/3}$. A dimension is $a P^e Z^f$, where $a$ is a small divisor, $P$ the list of middle primes, and $Z$ the list of large prime copies. The pair consisting of the area and the chosen large copies is its label. The number of labels is
+\[
+      R\,\exp(O(\log L/\log\log\log L)).
+\]
+This uses the explicit tail bound from the proof of that lemma. Even ordered lists of at most $m$ labels with signs have just $L^{o(1)}$ possibilities. Fix one such list of length $l$. Regard a representation as a row of $l$ signed monomials $\pm a_i P^{e_i}$, with a separate column for every position even for repeated labels.
+
+For a family of equal nonzero sums, the differences of rows annihilate the column of the $Z^{f_i}$. In addition their common sum can be kept nonzero throughout the generic variation. To see this, in the proof of the factor lemma add one equation multiplying the first sum by a new inverse variable to give one. The numerical system still has a solution. The additional row costs $O(m\log L)$ bits to specify, the extra degree and variable satisfy the same bounds, and the differences have length at most $2m$. The count of failing systems in that proof is unchanged in order. This argument does not prescribe a numerical value for the sum.
+
+Thus over $\C(P)$ the row matrix $B$ admits a column $x$ satisfying $Bx=\mathbf 1$. Indeed the system is consistent on a nonempty open set after dividing the large column by the common value, so the rank criterion for consistency holds over the field. Take a nonsingular largest square minor of size $h$ and set the other variables to zero. Cramer's rule gives
+\[
+                    B x' = H\mathbf 1
+\]
+where $H$ is the determinant of that minor and each nonzero entry of $x'$ is a determinant with at most $h!$ monomials. Fix a monomial of $H$ with nonzero coefficient. In every row at least one term must produce that monomial on multiplication by an entry of $x'$. There are at most $h\cdot h!$ possibilities for the position and the corresponding exponent $e_i$. Each leaves at most $L^{\xi/3}$ original numerical dimensions by the small-divisor bound. Distinct tiles cannot share a dimension, since each exceeds $D$ and the tiles are noncongruent. Thus disjointness bounds the number of rows by $m\cdot m! L^{\xi/3}$ for this list. Summing proves the lemma.
+\end{proof}
+
+\section{A cut tree and the omitted tiles}
+For either graph orient edges in increasing order of the perpendicular coordinate. Thus in $G_H$ a signed path sums actual heights to the difference of ordinate values at its endpoints. In $G_V$ use widths. Put
+\[
+             T=\lfloor L^\beta/4\rfloor .
+\]
+Use only retained edges. In each connected component choose a Gomory--Hu tree for unit edge capacities, keeping singletons. The \href{https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec6-Gomory-Hu.pdf}{cut tree theorem} gives a tree on the same vertices such that for every tree edge its fundamental cut in the graph is a minimum edge cut between the two endpoints. Its weight is this cut size. In particular endpoints of edges heavier than $T$ have more than $T$ edge-disjoint paths by the integral max-flow min-cut theorem.
+
+In $G_H$ assign the formal widths as flows on retained edges. The signed divergence at each vertex is the difference between outgoing and incoming values. For $G_V$ use formal heights. Mark the two boundary vertices and all endpoints of deleted edges, at most $2q+2$ vertices per graph. At every unmarked vertex the actual divergence vanishes. Root the component trees arbitrarily. For an edge of weight at most $T$, take the subtree away from its root. The total formal divergence on this subtree is the signed sum on the fundamental cut. If the subtree contains no marked vertices the sum is a true zero relation of length at most $T$ and vanishes on $U$ or $V$. Furthermore two such subtrees with the same marked subset have equal sums, because subtracting gives a true relation of length at most $2T$.
+
+The collection of distinct nonempty marked subsets obtained this way is laminar, meaning any two are nested or disjoint. There are at most twice the number of marked vertices, by adding singletons and looking at the resulting inclusion forest. Consequently at cost $O(q+1)$ in codimension we can impose that the formal divergence sum vanish on every light fundamental cut. This does not assume the deleted tiles satisfy the formal equations. The rank in \eqref{lower} can drop by only $O(q+1)$.
+
+Remove the light edges of each cut tree to obtain classes of vertices. The total divergence in each class is now zero, by subtracting the light subtree sums and using total divergence zero on a component. Any two vertices of a class have minimum cut greater than $T$, since any cut separating them separates neighbors on their tree path. Within each class choose a fresh tree, making boundary vertices leaves whenever there is an interior vertex. This ensures at most two tree edges incident with the boundaries in each orientation.
+
+Write $\xi=\beta/4$. Call an edge of a fresh tree easy if its endpoints admit more than $L^\xi$ edge-disjoint paths of length at most $m$. Otherwise call it hard. Here paths and cuts are always in the graph of retained tiles. Let $d$ count the hard edges in the two new forests together. Root the trees arbitrarily and impose zero divergence sum also for the subtrees of all hard edges. This costs at most $d$ more in rank. All remaining divergence vectors are linear combinations of differences of endpoints of easy tree edges. In fact any zero-sum vector on a tree is a combination of endpoint differences with coefficients given up to signs by its subtree sums.
+
+\section{Why easy edges do not contribute to the rank}
+The endpoints of an easy tree edge in $G_H$ have equal actual ordinate. Otherwise its short paths give too many disjoint representations of their nonzero difference, contradicting Lemma~\ref{repr}. Thus every one of its short paths, written as a signed vector $p$ on the retained edges, satisfies
+\[
+                         p\cdot h=0\qquad(h\in V).
+\]
+Likewise an easy edge in $G_V$ has endpoints on the same vertical line, and its short paths $q'$ satisfy $w\cdot q'=0$ for $w\in U$.
+
+We claim also that
+\begin{equation}\label{cross}
+                    p\cdot q'=0
+\end{equation}
+for any such two paths in the two graphs. Keep $q'$ fixed and replace $p$ by another short path $p'$ between the same endpoints in the same direction, disjoint in tiles from $q'$. This is possible since $L^\xi>m$. Then $p-p'$ has zero divergence everywhere in $G_H$. Extended by zeros it still has zero divergence in the full graph. As formal widths it is a difference of vertex potentials on $G_V$, by the partial-sum argument of Section 2 of Paper 19. Its support has size at most $2m<T$. The endpoints of $q'$ are still connected in the retained graph after removing this support because their minimum cut is greater than $T$. The potential difference between them is therefore zero. Hence $(p-p')\cdot q'=0$ and disjointness gives \eqref{cross}.
+
+For a width vector satisfying the additional divergence conditions, subtract a combination of short $p$ paths to make its divergence zero everywhere in $G_H$. Likewise subtract a combination of $q'$ paths from the height vector. The pairing is unchanged by the two orthogonality statements and \eqref{cross}. The corrected widths are potential differences in $G_V$, and the corrected heights have zero divergence there, including at the boundary. Thus their pairing vanishes. Accounting for the codimensions gives
+\[
+                         (k-q)L^{-2\sigma-o(1)}
+                               \le d+O(q+1).
+\]
+Choose $10\sigma<\min(\delta_0,\epsilon,1/4)$. We obtain at least $k/L^{3\sigma}$ hard edges in one orientation for large $X$.
+
+Discarding edges incident to the two boundary vertices now loses at most two edges per orientation. With $c=3\beta/4$ the two claimed path inequalities follow since $T>(\log n)^c$ and $L^\xi<(\log n)^{c/2}$. This proves Theorem~\ref{main}.
+
+\paragraph{An unresolved issue.}
+Long seams that can all be separated from one another by small cuts cannot explain a low score, even if many tiles end on those seams. The proof still allows a large group of connections built from paths whose lengths grow. Can the combination of disjointness, length and repeated three-term ratios in Paper 19 exclude that case?
+\paragraph{Checks.}
+The accompanying \texttt{paths.py} enumerates cuts directly on 156 small systems, including after deletions, and checks a preliminary rank bound from the marked subsets. Two perpendicular bundles in an auxiliary dissection test the collinear path construction with and without deleted edges. Their two-edge paths have disjoint supports between bundles. The general case of \eqref{cross}, including overlapping paths, relies on the proof.
+\end{document}

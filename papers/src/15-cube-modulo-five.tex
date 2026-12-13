@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,top=.92in,bottom=.91in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\htq}{\operatorname{ht}}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.55em}The eight points form a cube modulo five\\[2pt]\large A square-root lower bound with three exceptional rectangles}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+Divide a square of prime side $n\in[N,2N)$ into $k$ rectangles of positive integer dimensions, distinct up to rotation. Suppose three have area $W=A+d$ and all the others have area $A$, with $k>3$ and $d\ne0$. Allow any number of tiles and any layout.
+\begin{theorem}\label{main}
+For $1\le B\le N/4$ the number of such prime sides with $|d|\le B$ is
+\[
+                       \ll B N^{1/2+o(1)}.
+\]
+In particular for every $\eps>0$, on almost all prime boards every such drawing has spread at least $n^{1/2-\eps}$.
+\end{theorem}
+Paper 22 improves the exponent in this count from $1/2$ to $1/5$. This settles the power question left in Paper 14 for multiplicity three and matches the uniform upper exponent for unrestricted drawings. I still expect $B N^{o(1)}$ exceptions. The argument uses the projection lemma of that paper, then a new way to turn divisibility into a family of curves. No smoothness assumptions on either area are needed.
+
+\section{What the projection supplies}
+Write $(w_i,h_i)$ for the exceptional dimensions, $1\le i\le3$. We have
+\[
+          n^2=kA+3d,\qquad w_i h_i=W=A+d.
+\]
+There are at most the divisor count of either area many tiles of that area. Thus $k=N^{o(1)}$, $A,W=N^{2+o(1)}$, and all dimensions are $N^{1+o(1)}$. Since $0<3|d|<n$ and $n$ is prime, $A$ is coprime to $3nd$.
+
+We recall two facts from Sections 2 and 3 of Paper 14. For a fixed absolute integer $C$ put $A'=A/\gcd(A,C)$. It is harmless to enlarge $C$ by any fixed factor. At every prime power exactly dividing $A'$, the normalized widths $(w_i/n)$ are congruent up to independent signs to a vector from
+\begin{equation}\label{models}
+ (1,1,1),\quad (1/3,1/3,1/3),\quad
+ (1,1/2,1/2),\quad (1/3,2/3,2/3)
+\end{equation}
+with all permutations included. The heights obey the same list. At a surviving even prime power the model uses only odd denominators. This follows by cancelling ordinary tiles in the signed corner identity, then lifting matched corners with polynomial moments. All dimensions here are units modulo $A'$.
+
+For the second fact, give a reduced positive fraction $a/b$ height $\max(a,b)$. With $d$ fixed, any specified ratio of a dimension of one exceptional tile to a dimension of a different exceptional tile leaves only $N^{o(1)}$ choices for $n$, uniformly. Indeed unless the ratio equals a model value in absolute value, $A'$ divides a fixed product of nonzero linear forms in $a,b$ of polynomial size. This gives $N^{o(1)}$ choices for $A$, hence for $n$. The exact model coincidences are covered by the binary norm equations in Section 3 of Paper 14.
+
+\paragraph{Using all six ratios.}
+Work at fixed $d$. Discard exact model ratios at a cost of $N^{o(1)}$ boards. Use the projective quadruple
+\[
+              [z_0:z_1:z_2:z_3]=[w_1w_2w_3/W:w_1:w_2:w_3].
+\]
+For $\{i,j,l\}=\{1,2,3\}$ we have $z_0/z_l=w_i/h_j$. Thus all six ratios supply the fixed-ratio estimate. Group the six edges of the four indices into three pairs of opposite edges. For any opposite pair the product of the two rational heights is at most $N^{1+o(1)}$. Indeed the products of reduced numerator and denominator of $w_i/w_j$ and $w_i/h_j$, multiplied together, divide $W$. Their combined valuation at $p^a\Vert W$ is
+\[
+ |u-v|+|u+v-a|\le a,\qquad u=v_p(w_i),\quad v=v_p(w_j).
+\]
+Each ratio is $N^{o(1)}$ in both directions, giving the assertion. Select the smaller height from each opposite pair. We get three ratios of heights at most $H=N^{1/2+o(1)}$. The selected edges form either a triangle or a star, since any two meet.
+
+\section{From eight residue patterns to curves}
+Consider the projective threefold $X$ in $\PP^6$ with coordinates $Z,U_1,U_2,U_3,V_1,V_2,V_3$ and equations
+\[
+                             U_i V_i=Z^2.
+\]
+Represent a board by the point
+\[
+               Z=3W,\qquad U_i=w_i^2,\qquad V_i=9h_i^2.
+\]
+On $Z\ne0$ write $t_i=U_i/Z$, so $V_i/Z=1/t_i$. We have $n^2\equiv3W\pmod A$. The $t_i$ therefore agree at each prime power of $A'$ with the coordinatewise squares of one of the eight vectors in \eqref{models}. At two the strip models have odd numerators and denominators. Each $t_i$ and $1/t_i$ has real size $N^{o(1)}$.
+
+\begin{lemma}\label{curves}
+For every $\kappa>0$, the points just defined lie on at most $O_\kappa(N^{3\kappa+o(1)})$ algebraic curves or isolated points of degree bounded in terms of $\kappa$ alone.
+\end{lemma}
+\begin{proof}
+Choose an integer $L$ with $\kappa(L+1)>10$, put $R=2\binom{L+3}{3}$, and take $m>R$. Let $D=m+2$. In degree $D$ of the homogeneous coordinate ring consider the rational vector space $E$ of forms vanishing to order at least $m$ at all eight points. This means that on $Z=1$ the Taylor coefficients of total degree less than $m$ vanish in the local variables $t_i-t_i^{(0)}$. All choices so far are independent of $N$.
+
+\paragraph{A bound on evaluation rank.}
+Fix an integral basis over $\Q$ of $E$, meaning a rational basis with integer coefficients. At every board each form evaluated at the displayed integer coordinates is divisible by $(A')^m$. To see this locally, write it on $Z=1$ as a Laurent polynomial in $t_i$. Clear monomial denominators, which are units. At the model valid for this prime the coordinates are local units, and the polynomial has no terms of order below $m$ in its expansion there. Homogenizing back multiplies by the unit $Z^D$.
+
+Divide the real $t$-range into cubes of side $N^{-\kappa}$, needing at most $N^{3\kappa+o(1)}$ cubes. Within a cube take any $R$ boards and $R$ basis elements, evaluating on $Z=1$. A nonzero determinant has absolute value at least
+\[
+          \prod_{\rm rows}\frac{(A')^m}{(3W)^D}=N^{-4R+o(1)} .
+\]
+Expand each column about a common point of the cube through degree $L$. The truncated columns span a space of dimension at most $R/2$. All derivatives of the fixed Laurent polynomials needed here are $N^{o(1)}$ on the segments in question. By multilinearity at least $R/2$ remainders are needed in a nonzero term, giving an upper bound $N^{-\kappa(L+1)R/2+o(1)}$. This is impossible. Hence the subspace $E_0\subset E$ vanishing on all the boards in this cube has codimension at most $R$ in $E$.
+
+\paragraph{Why enough equations survive.}
+Work over the rationals with denominator prime to five and reduce modulo five. The eight squared models become exactly $\{1,-1\}^3$. Put $f_i=U_i-V_i$. The homogeneous ring is free over the polynomial ring in $Z,f_1,f_2,f_3$, with basis $\prod_{i\in J}U_i$ for $J\subseteq\{1,2,3\}$. Indeed eliminate $V_i$ and use each monic equation $U_i^2-f_i U_i-Z^2=0$.
+
+The map taking a form to its eight lists of Taylor coefficients through order $m-1$ has full row rank modulo five. On the chart $Z=1$ first quotient the ring by $(f_1,f_2,f_3)^m$. The free basis above gives dimension $8\binom{m+2}{3}$. This quotient maps onto the eight Taylor lists by the Chinese remainder theorem, since the $f_i$ vanish at all eight points. The dimensions agree. Every basis monomial in the quotient has degree at most $m-1+3=D$, so homogenization with $Z$ gives the assertion in degree $D$.
+
+Consequently the reduction of $E$ is the full kernel of this Taylor map, by solving with a minor invertible at five. For a rational subspace we reduce its entire lattice integral at five. This preserves dimension, as follows for example from diagonal reduction over $\Z_{(5)}$ or choosing a basis with a unit minor. Thus the reduction of $E_0$ has codimension at most $R$ in the reduced kernel. In particular that kernel contains all products
+\[
+              P(f_1,f_2,f_3)G(Z,U,V),\qquad \deg P=m,\quad\deg G=2
+\]
+with both factors homogeneous.
+
+\paragraph{The zero set has dimension at most one.}
+Work first over an algebraic closure of $\F_5$. At a common zero of the reduced $E_0$ in $X$, either $f=0$ or $[f_1:f_2:f_3]$ is a projective direction. There are at most $R$ different directions. Otherwise choose $R+1$ such points. For each, a degree $m$ product of linear forms in $f$ separates its direction from all the others, since $m\ge R$. Multiply by a quadratic nonzero there. These give $R+1$ independent evaluations on the reduced kernel, contradicting the codimension bound. The locus $f=0$ is just the eight points. Each fixed direction has dimension at most one, since after rescaling to fix $f$, only $Z$ is free and the three $U_i$ satisfy monic quadratics.
+
+The same dimension bound holds in characteristic zero. Explicitly, in each degree the matrix of homogeneous multiples of the equations has rank over $\Q$ at least its rank modulo five, using generators integral at five whose reductions span the reduced space. The Hilbert function of the characteristic-zero quotient is therefore no larger in every degree. An at most linear Hilbert polynomial precludes a projective surface. Finally the equations have bounded number and degree, so B\'ezout bounds the degrees and number of components uniformly. Summing over cubes proves the lemma.
+\end{proof}
+
+
+\section{Which curves can persist?}
+We need a little more from the same interpolation. Let $Y\subset X$ be an irreducible curve of bounded degree $e$, meeting $Z\ne0$. Write $S(Y)$ for the sum of its multiplicities at the eight model points, with multiplicity zero off the curve.
+\begin{lemma}\label{multiplicity}
+On any such curve with $S(Y)<e$, the boards in one cube of Lemma~\ref{curves} give only boundedly many points. The bound depends just on $\kappa$ and an upper bound for $e$.
+\end{lemma}
+\begin{proof}
+Repeat the rank argument with a new large fixed $m$ and $D=m+e+2$. Enlarge $L$ and $R$ first, if necessary, so $\kappa(L+1)>4(e+2)$, keeping the same cubes. The determinant lower bound now reads $N^{-2(e+2)R+o(1)}$. The Taylor map is onto in every degree at least $m+2$ by the proof modulo five.
+
+Project $Y$ by general linear forms to a plane curve of degree $e$ with equation $G$. Take the projection birational, preserving multiplicity at each model on $Y$ and sending the remaining models off the plane curve. These standard generic projection facts can be seen by choosing a center of codimension three. It misses $Y$, the finitely many cones of lines joining a model point to $Y$ and the tangent lines of branches at the specified points. The two-parameter family of secants meets a general center in at most finitely many secant lines, since meeting a fixed line costs two conditions on the center. Thus the map is generically one-to-one. A generic linear coordinate through the projected point has the original minimum order on each branch, which gives preservation of multiplicities. A line already lying in the plane poses no issue.
+
+Plane forms of degree $D$ restrict to a space of dimension $eD-O_e(1)$ on the projected curve, by subtracting multiples of $G$. Require them to vanish modulo $G$ to order $m$ at the projected models. At a point of multiplicity $s$ this costs at most $sm$ conditions for $m>e$. In two local variables the jets modulo $G$ have dimension
+\[
+                    \binom{m+1}{2}-\binom{m-s+1}{2}.
+\]
+Indeed multiplication by $G$ raises order by exactly $s$. The condition costs nothing off the curve.
+
+Every such form pulls back to the restriction of an element of $E$ on $Y$, where $E$ uses the new $m,D$. To see this, pull the form back to $X$. At each model its jet is a multiple of the jet of the pulled-back $G$, in local coordinates. The multiplier jets can all be prescribed by one form of degree $D-e=m+2$ using surjectivity. Subtract its product with $G$, using the same local trivializations. This changes nothing on $Y$. All these dimension comparisons may be made over $\mathbb C$.
+
+Consequently the rank of $E$ restricted to $Y$ is at least $m(e-S(Y))-O_e(1)$. Choose $m$ so large that this exceeds $R$. Some member vanishes on the sampled boards in the cube without vanishing identically on $Y$. B\'ezout finishes the proof.
+\end{proof}
+
+\section{Counting on a curve}
+We give the rational point estimate used in the last step. All heights are ordinary reduced rational heights.
+\begin{lemma}\label{bideg}
+On an irreducible curve in $\PP^1\times\PP^1$ of bounded bidegree $(a,b)$ with $a,b\ge1$ and $\max(a,b)\ge2$, the number of rational pairs of heights at most $H$ is $\ll H^{1+o(1)}$, uniformly over the curve.
+\end{lemma}
+\begin{proof}
+We include the argument for uniformity. It suffices to prove $O_\eta(H^{1+\eta})$ for every fixed $\eta>0$. Assume $a\ge2$ by interchanging factors. Use affine coordinates $x,y$, discarding boundedly many points at infinity. With more than a bounded number of points, their evaluations in bidegree $(a,b)$ determine the equation up to scalar by B\'ezout. Minors give a primitive integer equation $F$ of height $H^{O(1)}$. Discard its boundedly many singular points.
+
+Choose sufficiently many distinct primes of size $\asymp H^{1+\eta/2}$, the number depending only on bidegree and $\eta$. Every remaining point has good reduction at one of them in the sense that one partial derivative is a unit. Indeed denominators are smaller than the primes, and a nonzero derivative has numerator of size $H^{O(1)}$. For each prime $p$ there are $O(p)$ residue pairs since the reduced polynomial is nonzero of bounded degree.
+
+In a good residue class use monomials $x^i y^j$ for $0\le i<a$, $0\le j\le l$, with $l$ large and fixed. There are $s=a(l+1)$ of them. An evaluation determinant on $s$ points is divisible locally by $p^{s(s-1)/2}$. In fact use the coordinate with respect to which the \emph{other} partial derivative is a unit as parameter. Expanding about one point gives the other coordinate as a power series with $p$-integral coefficients on this class. Coefficients follow successively by division by the unit derivative, and the solution in the class is unique by subtracting two equations. The parameter increments are multiples of $p$. In the determinant the powers used must be distinct, proving the divisibility, or one may truncate at order $s(s-1)/2$.
+
+Clear denominators row by row. The resulting integer determinant is bounded by $s! H^{(a-1+l)s}$. For large fixed $l$ this is smaller than $p^{s(s-1)/2}$, since $a\ge2$. Thus an auxiliary polynomial vanishes on the class. Its $x$-degree is less than $a$, so B\'ezout bounds the class size. Summing over primes and classes proves the estimate.
+\end{proof}
+
+\section{Triangles and stars}
+For each curve $Y$ from Lemma~\ref{curves}, use the finite cover in the torus with coordinates $[z_0:z_1:z_2:z_3]$ given by
+\begin{equation}\label{cover}
+                  t_i=\frac{z_0z_i}{3z_jz_l},
+                       \qquad \{i,j,l\}=\{1,2,3\}.
+\end{equation}
+This is the earlier quadruple for actual boards. The map is finite on the torus since the squares of all six ratios are Laurent monomials in the $t_i$ times constants. The inverse images of the eight models form a set $\mathcal P$ of 32 points, namely
+\[
+         [3abc:a:b:c],\qquad (a,b,c)\text{ any signed vector from \eqref{models}}.
+\]
+Indeed $(z_i/z_j)^2=t_i/t_j$ and the remaining coordinate is then determined. The following two small incidence facts will suffice.
+
+\begin{lemma}\label{finite}The signed models satisfy the following bounds.
+\begin{enumerate}
+\item Project $\mathcal P$ onto any three coordinates, optionally replacing all three by their reciprocals. A projective line with all three coefficients nonzero contains at most three distinct projected points.
+\item Divide the other three coordinates by any chosen coordinate. A list of triples of the form $(r,F(r),G(r))$, with $F,G$ nonsingular fractional linear functions, contains at most three of these normalized points if no ratio of two of the three functions $r,F,G$ is constant.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here are complete finite checks. By symmetry it suffices to use coordinate 0 or 1 as the omitted or dividing coordinate. For the first claim, take the cross product of every pair of distinct projected points. Discard the line whenever a coefficient is zero. Test how many projected points have dot product zero with the result. With 0 omitted there are 28 distinct points, with 1 omitted there are 32. In both cases the maximum is three, also after reciprocation.
+
+For the second claim choose any three normalized points. Discard the triple if entries in any column repeat or if two columns are proportional. Indeed proportionality at three distinct parameters forces proportional fractional linear functions by clearing denominators. There are $2320$ surviving triples with 0 as divisor, $1056$ with 1. For any fourth point giving distinct entries in every column, calculate in each column
+\[
+                         \frac{(a-c)(b-d)}{(a-d)(b-c)}
+\]
+in the same row order $a,b,c,d$. In neither case do the three answers ever agree. This is necessary for fractional linear functions by invariance of the cross ratio. The complete exact loops are included in \texttt{cube.py}.
+\end{proof}
+
+Choose an irreducible component above $Y$ and let $C$ be its smooth projective model. Let $b$ denote its covering degree over $Y$. All degrees and component counts are bounded in terms of $\kappa$ by B\'ezout, including the degrees of images under pair projections of the ratios. Isolated points and components with a constant ratio cost only $N^{o(1)}$ boards by Section 1. Suppose all six ratios vary.
+
+Choose the three small ratios as in Section 1, taking a union over all choices. If any pair traces a curve of maximum bidegree at least two, Lemma~\ref{bideg} gives at most $N^{1/2+o(1)}$ boards, since even one specified ratio leaves only $N^{o(1)}$ boards. Otherwise all three selected functions are fractional linear in one parameter $r$, which can be any one of the three ratios. Inversions are allowed. Put $f=\deg(r:C\to\PP^1)$.
+
+\paragraph{An upper bound at the models.}
+In a star, divide by the central coordinate. Lemma~\ref{finite} gives at most three possible parameter values at points above the models. In a triangle, call the three coordinates $a,b',c$ and take $r=a/b'$, $y=a/c$. Both $y$ and $y/r$ are fractional linear functions of $r$. Writing $y=(\alpha r+\beta)/(\gamma r+\delta)$ shows that $\beta=0$ or $\gamma=0$. Thus the three coordinates or their reciprocals lie on a line. No coefficient is zero since no ratio is constant. By Lemma~\ref{finite} there are again at most three parameter values at the models.
+
+At each point of $C$ above a model, the local order contributing to the pulled-back multiplicity is the minimum order of the differences $t_i-t_i^{(0)}$. It is at most the order of $r-r^{(0)}$ since $r^2$ is a constant times a Laurent monomial and $r^{(0)}\ne0$. Each parameter value contributes at most $f$, with ramification. Summing over branches, with the covering degree, gives
+\[
+                              b S(Y)\le 3f .
+\]
+
+\paragraph{A lower bound on degree.}
+At a point of $C$ let $v_i$ be the orders of the four coordinates in any common rational scaling. By \eqref{cover}, the local contribution to the degree $be$ of $[1:t_i:1/t_i]$ is
+\[
+            \max_{\{i,j,l\}=\{1,2,3\}} |v_0+v_i-v_j-v_l|.
+\]
+This is the sum of the largest two orders minus the sum of the smallest two. It is unchanged by reciprocating all coordinates.
+
+For a triangle we can therefore take its three coordinates to be distinct nonproportional linear forms in the homogeneous parameter, pulling back sections of degree $f$ to $C$. In this scaling the fourth is a meromorphic section of the same line bundle. At most one of the first three has positive order at any point, the others have order zero. The local contribution is thus the sum of the first three orders plus the absolute value of the fourth. The sum is at least $4f$ globally, since each section has total signed order $f$.
+
+For a star normalize the center to one. The other three coordinates each have a simple zero and pole as functions of the parameter. On the parameter line the sum of absolute orders is six. The local degree formula gives the sum of absolute orders except when all three have a common zero or all three have a common pole, in which case it gives one instead of three. Both coincidences cannot occur since that would force constant ratios. Pulling back to $C$ gives $be\ge4f$ in this case as well.
+
+Thus $S(Y)<e$ and Lemma~\ref{multiplicity} applies. With $O_\kappa(N^{3\kappa+o(1)})$ components counted cube by cube, we have at most $N^{1/2+3\kappa+o(1)}$ prime sides for fixed $d$. Letting $\kappa$ be arbitrarily small and summing over $d$ proves Theorem~\ref{main}.
+
+\paragraph{What remains.}
+Papers 13--15 now give a power lower bound on almost all prime sides for two-area drawings whenever either area occurs $1,2,3,4,6$ or $8$ times. The first unanswered multiplicity is five. At three exceptions the conjectured count $B N^{o(1)}$ would still require control of the curves with higher-degree ratio maps. The cube modulo five concerns only the interpolation space. Neither area nor the board side needs to be divisible by five.
+\end{document}

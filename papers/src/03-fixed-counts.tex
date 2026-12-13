@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.6em}
+\title{\vspace{-2.4em}Mondrian tilings with a fixed number of tiles\\[2pt]\large Rational layouts, quadratic families and higher-degree limits}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+For fixed tile count, bounded positive defects force a quadratic equal-area layout. A finite collection of binary quadratic forms determines exactly which bounded defects recur infinitely often. With seven through ten tiles the sharp lower limits are 280, 320, 23,040 and 2,352. A proper eight-tile layout has a different optimal exponent, $2/3$. The short enumeration is independently reproducible. On rectangular boards with both sides tending to infinity, the sharp seven-tile lower limit is 8. These arguments are for review.
+\end{abstract}
+
+Write $M_k(n)$ for the minimum area spread in a partition of an $n$ by $n$ square into exactly $k\ge2$ pairwise noncongruent rectangles with positive integer sides. Rotations count as congruences. The value for an empty class is $+\infty$. A partition is \emph{proper} if no subset of two through $k-1$ tiles forms a rectangle. The unrestricted problem takes the minimum over $k$.
+
+\section{A fixed-count classification}
+Normalize a tiling to the unit square. Include $1$ and all tile widths and heights in a vector $v$. Its \emph{rank} here is the dimension of the rational linear span of these numbers. It is unchanged by including the coordinates of the corners, which are sums of dimensions. Call a real tiling admissible here if it has equal areas and pairwise noncongruent shapes. For fixed $k$ the list of such tilings, up to symmetry and relabeling, is finite.
+
+\begin{theorem}\label{ranks}
+In any sequence with $n\to\infty$, fixed $k$ and spread $D=o(n)$, every limit after fixing the incidences is admissible. Its entries are algebraic. The possible approximation rates at a given limit of rank $r$ are as follows.
+\begin{itemize}
+\item For $r=1$, only exact scalings occur eventually, with spread zero.
+\item For $r\ge2$, the optimal exponent is $1-1/(r-1)$. There are infinitely many approximations with $D\ll n^{1-1/(r-1)}$. For any $\eps>0$, at most finitely many in a convergent sequence have $D\le n^{1-1/(r-1)-\eps}$.
+\item Rank two is exactly the case of a real quadratic field containing all entries, with at least one irrational entry. All bounded positive spreads recurring infinitely often at fixed $k$ come from this case.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+There are finitely many wall incidences. Use a vertex for each connected vertical wall, including the two outside walls. Each tile is an edge from its left wall to its right. Widths $x_i$ are potential differences, heights $y_i$ give a unit flow. For another realization on the same graph, $\sum_i(x_i-x'_i)(y_i-y'_i)=0$ by flow conservation. Set $s=x+x'$, $t=y+y'$, $u=x-x'$, $a_i=x_i y_i$, $a_i'=x_i'y_i'$. Substitution and Cauchy--Schwarz give
+\[
+ \sum_i(t_i/s_i)u_i^2=2\sum_i u_i(a_i-a_i')/s_i
+ \le 2\left(\sum_i(t_i/s_i)u_i^2\right)^{1/2}
+        \left(\sum_i (a_i-a_i')^2/(s_i t_i)\right)^{1/2}.
+\]
+Thus two equal-area realizations agree in every dimension. With fixed labeled incidences, corner coordinates are also determined. The equations on potentials and flows with $k x_i y_i=1$ are polynomial over $\Q$ and have a unique positive solution if realizable. The same calculation proves uniqueness even without imposing the remaining geometric inequalities. Hence these numbers are algebraic, for instance by real quantifier elimination. One can also use the fixed-energy network theorem of Abrams and Kenyon \cite{AK}.
+
+Pass to converging corners on a fixed incidence pattern. Positive areas $1/k$ persist in the limit, interiors stay disjoint and total area is one. The old network equations persist even if walls join. The inequality above and its counterpart for heights give an error $O_k(D/n^2)$ in normalized dimensions, hence $O_k(D/n)=o(1)$ in the raw integer vector relative to $n v$. Two congruent limit tiles would have exactly congruent integer shapes eventually. Every fixed rational linear relation on $v$ holds exactly on the raw vector eventually, by clearing denominators. This proves the rank-one claim.
+
+For $r\ge2$ take a basis $1,\alpha_1,\ldots,\alpha_{r-1}$ among the entries. If $D\le n^{1-1/(r-1)-\eps}$, the distances of every $n\alpha_j$ to an integer are $O_k(n^{-1/(r-1)-\eps})$. Schmidt's simultaneous approximation theorem \cite{Sch} makes this possible only finitely often. Conversely, choose a common denominator $b$ for the coefficients of all coordinates in this basis. Take infinitely many $q$ with $\max_j\|q\alpha_j\|\le q^{-1/(r-1)}$ by Dirichlet. Use side $n=bq$ and replace each $q\alpha_j$ in the scaled coordinates by its nearest integer. All coordinates are then integral. Equal coordinates stay equal and the strict order in either axis persists, so the same cells are covered once. Distinct shapes persist. Each area changes by $O_k(n^{1-1/(r-1)})$.
+
+If $r=2$, choose an irrational width or height $\alpha$ in the basis. Its partner $1/(k\alpha)$ belongs to $\Q+\Q\alpha$, forcing a genuine quadratic equation. The converse is immediate.
+\end{proof}
+
+\paragraph{What is effective?}
+List the finitely many possible orders, including ties, of the corners along each axis. Coverage can be tested on the resulting open grid cells. For each order the real equal-area equations have at most one solution, by the proof above. All steps can in principle be done by real algebraic arithmetic. Schmidt's theorem is used for finiteness, without a cutoff for the last exceptional board.
+
+\begin{theorem}[Recurrent positive spreads]\label{form}
+For each admissible rank-two limit, write its vector as $v=a+\alpha b$ with rational vectors $a,b$, taking the first coordinate to be $1$ and $\alpha$ itself another coordinate. Let
+\[
+ \Lambda=\{(n,p)\in\Z^2:na+pb\text{ has integer entries}\}.
+\]
+Write $F_i(n,p)$ for the product of the corresponding width and height. Let $G$ be the primitive integral homogenization of the minimal polynomial of $\alpha$, in the order $G(1,\alpha)=0$. Then
+\[
+  F_i(n,p)-n^2/k=c_iG(n,p),\qquad
+  C=\max_i c_i-\min_i c_i>0 .
+\]
+The positive spreads recurring infinitely often through this limit are precisely
+\[
+            \{ C\,|G(n,p)|:(n,p)\in\Lambda\setminus\{(0,0)\}\}.
+\]
+Each fixed spread occurs on finitely many Pell orbits. The minimum in this set is computable.
+\end{theorem}
+\begin{proof}
+The factorization follows by degree and substitution at $\alpha$. If all $c_i$ agreed, their sum would be zero, since total area is $n^2$ throughout the two-dimensional space. Indeed all rational linear relations, including those determining the grid, persist near the ideal ray. Then all products would be identically $n^2/k$, impossible for the tile whose one dimension is $p$. By Theorem~\ref{ranks}, vectors in a convergent bounded-defect sequence eventually lie in that rational plane, proving necessity.
+
+For sufficiency write $G(n,p)=Ap^2+Bnp+En^2$ and $d=B^2-4AE>0$. Identify a pair with $\xi=2Ap+(B+\sqrt d)n$. Its norm is $4A G(n,p)$. The lattice maps to a finite-index subgroup of $\Z[\sqrt d]$, containing $m\Z[\sqrt d]$ for some $m$. Take a positive power of a Pell unit of norm one congruent to $1$ modulo $m$, using finiteness of the invertible residues. Both it and its inverse preserve the lattice. Iteration in one direction sends the slope $p/n$ to $\alpha$ and $|n|$ to infinity. Negate the vector if needed. The nearby ray gives valid tilings by preservation of coordinate order, with the same spread. Finally, at fixed nonzero norm multiply by powers so that $1\le|\xi|<U$ for the chosen unit $U>1$. Both embeddings are then bounded, giving a finite search. Start with any nonzero lattice vector to bound the minimum norm.
+\end{proof}
+
+In particular, the liminf at each fixed count is determined by a finite decision procedure. A rational layout gives zero. Otherwise take the minimum from Theorem~\ref{form}, or $+\infty$ if the list is empty. For every $k\ge7$ the seven-tile quadratic layout with alternating rational strips \cite[Theorem~5.1]{DFLM} supplies a rank-two example, hence a bounded positive family. For fixed $D$ and $k$, the number of sides up to $X$ with a positive spread $\le D$ is either bounded or of order $\log X$, since each nonempty orbit grows geometrically. The analogous claim for the minimum over all $k$ does not follow.
+
+\section{A short enumeration through eight tiles}
+We give an independent check of the dimension vectors used below. The geometric classification in \cite[Secs.~2--4]{DFLM} gives the same shapes. For this check we even allow rotated copies but require distinct widths in the equal-area limit. This implies distinct heights and is preserved by rescaling either axis independently.
+
+If there is a spanning tile, removing it leaves one or two rectangles. Each region of at least two tiles gives a smaller example. Two distinct singletons on opposite sides of a spanning tile would both span the same dimension and are impossible. In a layout with no spanning tile, the number of horizontal and vertical walls together, including the outside four, is $k+3-c$, where $c$ counts four-way junctions. Indeed $4k=4+2t+4c$ by counting corners, with $t$ counting T-junctions including those on the boundary. Each maximal interior wall has two endpoints, giving $t/2$ such walls. Choose the orientation having at most $\lfloor(k+3)/2\rfloor$ vertical walls.
+
+Label their coordinates in nondecreasing order from $0$ to $1$, breaking ties arbitrarily. The graph is simple since two parallel edges would give equal widths. There is no direct edge between the terminals, each terminal has degree at least two, and each internal vertex has degree at least three (one against one forces equal heights). The first and last gaps have edges since the first interior wall needs an incoming edge and the last an outgoing one. Reflection reduces the cases. A graph invariant under index reversal forces equal first and last widths by uniqueness. Consecutive internal vertices with identical neighbor sets also give equal potentials, since the equation $\sum_{j\sim i}1/(x_i-x_j)=0$ is strictly decreasing between poles. Either situation is excluded.
+
+For $k\le6$ these conditions suffice. With three or fewer vertices there are too few edges, and four vertices allow at most five edges. The five-edge case has reversal symmetry. For $k=7,8$ five vertices are necessary. Let their coordinates be $(0,x,y,z,1)$ and begin with all edges except $04$. Up to reversal, before the symmetry and neighbor tests the missing sets are
+\[
+\begin{array}{c|cccc}
+7 & 02,13 &02,14 &03,12 &03,14\\
+8 & 02 &03 &12 &13 .
+\end{array}
+\]
+The last two columns are excluded by those tests. For each of the first two columns, sum the reciprocals of outgoing widths minus those of incoming widths at each vertex. The answers are $k,0,0,0,-k$. The supplied \texttt{small\_layouts.py} clears denominators and computes the following necessary polynomial equations over $\Q$. This only enlarges the solution set before checking the inequalities.
+
+\paragraph{Seven.}
+For missing $02,13$ the equations imply
+\[
+ 15x=105z^2-113z+28,\quad 15y=-105z^2+98z-8,\quad
+ (7z-2)(15z^2-14z+2)=0.
+\]
+For missing $02,14$ they imply
+\[
+ 15x=28z^2-38z+15,\quad 15y=-28z^2+18z+10,\quad
+ (2z-1)(98z^2-98z+15)=0 .
+\]
+In each case only the larger quadratic root respects the order. The two width sets are transposes of each other. They give the standard seven shapes below, with $q=n/105$ and $p=\sqrt{19}\,q$ in the real limit.
+\begin{equation}\label{table}
+\begin{array}{c|cc}
+ i&w_i&h_i\\ \hline
+1&7(8q+p)&5(8q-p)\\
+2&7(7q-p)&15(7q+p)/2\\
+3&7(7q+p)&15(7q-p)/2\\
+4&7(8q-p)&5(8q+p)\\
+5&63q&25q\\
+6&7(p-q)&25(p+q)/2\\
+7&7(p+q)&25(p-q)/2
+\end{array}
+\end{equation}
+In any sublinear-spread sequence the integer dimensions must eventually have precisely this two-parameter form, up to relabeling and common transposition. This follows from the rational relations in Theorem~\ref{ranks}. Row 5 forces $q\in\Z$, row 1 forces $p\in\Z$, and row 2 forces equal parity. The spread is $140|p^2-19q^2|$, so the minimum recurrent spread is 280. Equality is attained by
+\begin{equation}\label{pell}
+      v+t\sqrt{19}=(13+3\sqrt{19})(170+39\sqrt{19})^j,\qquad j\ge0
+\end{equation}
+with $(p,q)=(v,t)$ as in \cite{OS}. Both $v,t$ are odd. In particular all these boards have odd side.
+
+\paragraph{Eight without a spanning tile.}
+For missing $02$ or $03$ we obtain
+\[
+\begin{split}
+ P(x)&=512x^4-824x^3+423x^2-80x+5=0,\\
+ B(x)&=-64x^3+95x^2-41x+5,\\
+ C(x)&=(256x^3-380x^2+160x-15)/3 .
+\end{split}
+\]
+Here $(z,y)=(B,C)$ in the first case and $(y,z)=(B,C)$ in the second. The quartic is irreducible modulo seven, as checked by $\gcd(P,x^{49}-x)=1$ there. The four numbers $1,x,B(x),1/(8x)$ are linearly independent over $\Q$ by reducing the reciprocal modulo $P$. Thus the rank is four, since all heights are in $\Q(x)$. These cases cannot give bounded spread. For proper eight-tile partitions the best subsequential exponent is exactly $2/3$, by Theorem~\ref{ranks} and the existence of a proper example \cite[Fig.~9]{DFLM}. A proper sequence cannot converge to a spanning-tile limit: the tile spans both boundary corners on one side in that limit, and the unique tiles covering those corners persist. An interior spanning tile would leave two smaller regions, impossible here. Conversely the approximations in Theorem~\ref{ranks} preserve properness because all coordinate orders and ties persist.
+
+\paragraph{Eight with a spanning tile.}
+There is a strip of thickness $n/8$ in the real limit and a seven-tile rectangle. The latter's normalized width and height sets, after undoing an axis rescaling, have already been classified. Put $q=n/105$ as before. Up to transposition there are two possibilities, either multiply all widths of \eqref{table} by $7/8$ or all heights by $7/8$. The same formulas must apply exactly to any subsequent bounded-spread integer sequence, with $p$ now variable, by rational linear relations. The strip has area $n^2/8$, the mean. Thus in both cases the spread is
+\[
+                     (7/8)\,140\,|p^2-19q^2|.
+\]
+If widths are contracted, the integers $105q/8,441q/8,25q$ force $q=8t$ with integral $t$. The integers $49p/8,5p$ then give $p=8v$. This costs at least 7840. If heights are contracted, $105q/8,63q,175q/8$ force $q=8t/7$. Now $7p$ and $35(8q-p)/8$ are integral, so $p=8v/7$ for an integer $v$. The second height forces $v\equiv t\bmod2$. The spread is $160|v^2-19t^2|\ge320$.
+
+Conversely \eqref{pell} gives equality on sides $120t$. The seven tiles are those of \cite[eqs.~(2)--(3)]{OS} with parameters $p=8v/7,q=8t/7$ and all vertical distances contracted by $7/8$. Their dimensions are integral by substitution. A strip of height $15t$ completes the square. The limiting unordered dimension pairs are distinct, directly from \eqref{table} after the contraction. At $t=3,v=13$ the eight dimensions are
+\[
+\begin{array}{rrrr}
+296\times55&64\times255&272\times60&88\times185\\
+216\times75&80\times200&128\times125&360\times45 .
+\end{array}
+\]
+The first board has side 360 and areas from 16000 to 16320. This is a witness for spread 320 with eight tiles, with no assertion of finite-board optimality.
+
+\begin{corollary}
+$\liminf M_7(n)=280$ and $\liminf M_8(n)=320$. For $2\le k\le6$, $M_k(n)=\Theta_k(n)$. In fact the lower bound follows by compactness, since a sublinear sequence would force a real admissible limit. For the upper bound use strips with $k$ distinct integer widths summing to $n$ within $O_k(1)$ of $n/k$. Take consecutive widths and add one to a suffix to adjust the remainder.
+\end{corollary}
+
+\section{Rectangular canvases}
+Let $M_7(m,n)$ denote the same seven-piece optimum for an $m$ by $n$ board. The two side lengths may grow at unrelated rates.
+\begin{theorem}\label{rect}
+\[
+             \liminf_{\min(m,n)\to\infty} M_7(m,n)=8.
+\]
+\end{theorem}
+This gives a positive-spread answer to the bound sought in \cite[Conjecture~2]{OS}, even with seven tiles. The unrestricted rectangular liminf is zero from any integer perfect square. One may scale the two axes independently, avoiding the finitely many ratios that identify a rotated pair.
+
+\begin{proof}
+Consider a sequence of bounded spreads with both sides tending to infinity. Scale each axis to one. The stability estimate gives raw errors $O(1/n)$ in widths and $O(1/m)$ in heights. Thus the limiting shapes have distinct widths since equal widths in the limit would force both widths and heights equal in the integer tilings. Rotated matches in the unit-square limit are allowed in the enumeration above. Pass to a subsequence and transpose if necessary.
+
+Apply the rational-relation argument to each axis separately in \eqref{table}. Divide the displayed widths by seven and use parameters $q,p$. Divide the heights by five and use $Q,P$. The board has size $15q$ by $21Q$. We have $q,p\in\Z$ from the widths $8q+p,7q+p$. Also $5Q,16Q$ are integers by the heights, so $Q,P\in\Z$, with $P\equiv Q\pmod2$ by the second height. Both ratios $p/q,P/Q$ approach $\sqrt{19}$.
+
+Put $E=pP-19qQ$ and $F=pQ-qP$. Subtracting the mean $45qQ$ from the seven areas gives
+\[
+           -E\pm 8F,\quad -3E/2\pm21F/2,\quad
+                  0,\quad 5E/2\pm5F/2 .
+\]
+If $F\ne0$, the second pair alone costs at least 21. If $F=0$, the integer $E$ is nonzero by irrationality and even since $P\equiv Q\pmod2$ and $pQ=qP$. Thus the spread is $4|E|\ge8$.
+
+For sharpness take $p+q\sqrt{19}=(170+39\sqrt{19})^j$ for $j\ge1$, and $(P,Q)=(2p,2q)$. This gives $E=2,F=0$. The dimensions arise by independent axis scalings of the seven-tile diagram. Coverage follows by preservation of coordinate order near the limiting ratio. No two shapes match after rotation, as is also seen by substituting $p/q=\sqrt{19}$ in the limiting lengths. The first $585$ by $1638$ example has shapes
+\[
+ \begin{array}{rrrr}
+482\times284&103\times1329&443\times309&142\times964\\
+351\times390&131\times1045&209\times655
+ \end{array}
+\]
+and areas from $136887$ to $136895$. The accompanying checker verifies the coordinates.
+\end{proof}
+
+\section{Nine and ten tiles}
+\begin{theorem}\label{ninethm}
+The next two limits are
+\[
+             \liminf M_9(n)=23{,}040,\qquad
+             \liminf M_{10}(n)=2{,}352 .
+\]
+For nine tiles with no spanning tile the lower limit is $52{,}920$. For ten tiles with no spanning tile the minimum tends to infinity.
+\end{theorem}
+Here we use an exact finite calculation, included as \texttt{nine\_ten.py}. The sudden decrease comes from changing the aspect ratio of a nine-tile rectangle by attaching one strip. This makes a much smaller denominator possible.
+
+\paragraph{The additional enumeration.}
+We need only limits of rank at most two. We allow rotations to coincide in normalized coordinates when the original canvas is rectangular. A spanning tile in these small equal-area layouts must be on the boundary. Indeed each nonempty component left over is either a singleton or has at least seven tiles. A singleton next to a spanning tile would have the same width or the same height as that tile. Two large components are impossible. Successive spanning strips must alternate axes by the same argument. These conclusions refer to the limit and the dimensional relations they give are exact along any bounded-spread sequence by Theorem~\ref{ranks}. A tile spanning an entire side on the boundary of the limit covers two specific corners. The tiles at these corners persist, so a sequence without spanning tiles cannot acquire such a limit.
+
+Without a spanning tile the smaller wall graph has at most six vertices. At five vertices nine edges force reversal symmetry and ten are impossible. For six use coordinates $(0,x,y,z,w,1)$ in nondecreasing order and the same degree, symmetry and neighbor tests used for seven. Additionally each internal vertex needs both an earlier and a later neighbor by the positive flow. The calculation can be reproduced as follows.
+\begin{enumerate}
+\item Choose $k$ edges among the 14 pairs other than the terminal pair. Require $01,45$ and apply the preceding tests, keeping one representative under reversal. This leaves 47 graphs for nine and 98 for ten.
+\item Clear denominators in the six reciprocal balance equations. For each coordinate compute a univariate eliminant by a rational Gr\"obner basis, changing to lexicographic order with that coordinate last. All bases used are checked to be zero-dimensional. Keep real roots in $(0,1)$ of the linear and quadratic factors. Rank at most two requires this by Theorem~\ref{ranks} since potentials are sums of widths.
+\item Test the Cartesian product for ordering, distinct positive widths and the equations. One surviving tuple at each count uses two different quadratic fields, respectively $\Q(\sqrt{21}),\Q(\sqrt{105})$ and $\Q(\sqrt{10}),\Q(\sqrt{130})$, so is excluded. There are no others at ten. At nine there are two further tuples. Their sets of widths are the widths and heights, respectively, of the same layout below. This is checked symbolically. For a given width the corresponding height is forced.
+\end{enumerate}
+
+\paragraph{The nine-tile layout.}
+The following table specifies a square of side $N$ with a parameter $P$ near $\sqrt{249}N$. It is exactly equal-area at that ratio. Label the abscissas of the vertical walls from left to right by the indices $0,\ldots,5$ of
+\[
+  0,\ \frac{37N-P}{144},\ \frac{33N+P}{108},\
+  \frac{107N-P}{144},\ \frac{75N+P}{108},\ N.
+\]
+The first row of the table lists the two indices delimiting each tile. The second gives its height multiplied by 70.
+{\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrrrr}
+i&0&1&2&3&4&5&6&7&8\\ \hline
+\text{ends}&14&01&12&13&34&45&02&23&35\\
+70h_i&27N-P&37N+P&2P-6N&16N&2P+6N&33N+P&33N-P&27N+P&37N-P
+\end{array}
+\]
+}
+The orders of the active tiles from bottom to top in the five successive vertical slabs are
+\[
+        (1,6),\quad(0,3,2,6),\quad(0,3,7),\quad(0,4,8),\quad(5,8).
+\]
+The sums on each side of a change agree, giving exact coverage. Positivity and all strict inequalities persist near the ideal ratio. The nine limiting shapes are distinct even after rotation. Multiplying the dimensions gives
+\[
+         \text{spread}=\frac{|P^2-249N^2|}{1440}.
+\]
+Indeed the extreme coefficients of $P^2$ are $1/2160$ and $-1/4320$. The other terms give $N^2/9$ after putting $P^2=249N^2$.
+
+For integer $N$ all widths are integral precisely when
+\[
+                   N=72a,\qquad P=216b,\qquad a\equiv b\bmod 2
+\]
+for integers $a,b$. The width $35N/72$ forces the first condition, $(37N-P)/144$ forces integrality of $P$, and $7(27N+P)/432$ gives the rest. All heights are integral precisely when $N=35c$, $P=35d$, $c\equiv d\bmod2$, by $8N/35$ and $(27N-P)/70$. In both cases sufficiency follows by substitution.
+
+Thus in a square $N=2520t$ and $P=7560s$ with $t\equiv s\bmod2$. The spread is $13230|3s^2-83t^2|$. The norm factor has absolute value at least four since it is nonzero and divisible by four. Equality is attained at $(s,t)=(2388,454)$ and infinitely often by the recurrence
+\begin{equation}\label{ninepell}
+ 3s'+t'\sqrt{249}=(3s+t\sqrt{249})(8553815+542076\sqrt{249}).
+\end{equation}
+The multiplier has norm one and preserves the parity restriction. The ratio $s/t$ tends to $\sqrt{83/3}$.
+
+At ten tiles a spanning strip leaves a rectangle obtained from this nine-tile square by scaling one axis by $9/10$. The strip has area exactly the mean and thickness $N/10$, so $10\mid N$. When widths are contracted, apply the width conditions to $(9N/10,9P/10)$ and the height conditions to $(N,P)$. This gives
+\[
+             N=560t,\qquad P=1680s,\qquad s\equiv t\bmod2.
+\]
+The spread is now $588|3s^2-83t^2|$. Hence the minimum recurring spread here is $2352$ by \eqref{ninepell}. Distinctness follows from the limiting pairs after the contraction. The first example has side $254{,}240$. If heights are contracted instead, the conditions imply $12600\mid N$ and $37800\mid P$ (first $350\mid N,P$ from the scaled height conditions). This already costs more than $2352$.
+
+\paragraph{The seven-tile alternatives.}
+A remaining layout consists of the seven-tile rectangle in the preceding section and alternating strips, because an eight-tile rectangle with no spanning tile has rank four. Rotate the tiling so that the outermost strip is horizontal. In the ideal seven-tile rectangle the parameters of the preceding section satisfy $q/Q=u/v$ with relatively prime positive integers $u,v$. The same ratio holds for $p/P$ in these seven-tile parameters, by the rational relations, independent of the notation for the nine-tile layout. Thus
+\[
+ (q,Q)=(ut,vt),\qquad (p,P)=(us,vs),\qquad
+ \text{spread}=4uv|s^2-19t^2|.
+\]
+The strips have exactly the mean area. If $v$ is odd then $s\equiv t\bmod2$ and the absolute norm is at least two. Reading the remaining dimensions in units of the side gives
+\[
+\begin{array}{c|c|cc}
+ k& \text{remaining dimensions}& (u,v) &\text{after transposing the core}\\ \hline
+9 &7/8,\ 8/9 &(441,320)&(64,45)\\
+10&8/9,\ 63/80 &(128,81)&(3969,3200)
+\end{array}
+\]
+Indeed $u/v$ is the ratio of these dimensions multiplied by $21/15$. Only $(64,45)$ could improve the nine-tile result without strips. It gives $4\cdot64\cdot45\cdot2=23040$ by \eqref{pell}, on side $1080t$. One realization uses a $960t$ by $945t$ core, a $960t$ by $135t$ strip and a $120t$ by $1080t$ strip. The limiting unordered pairs are distinct by substitution. For ten tiles both seven-tile alternatives exceed $2352$. This proves Theorem~\ref{ninethm}.
+
+\begin{thebibliography}{9}
+\bibitem{AK} A. Abrams and R. Kenyon, \href{https://arxiv.org/abs/1505.05785}{Fixed-energy harmonic functions}.
+\bibitem{DFLM} C. Dalfó, M. A. Fiol, N. López and A. Martínez-Pérez, \href{https://arxiv.org/abs/2007.09643}{Decompositions of a rectangle into non-congruent rectangles of equal area}, 2021.
+\bibitem{OS} C. O'Kuhn and F. Slaughter, \href{https://arxiv.org/abs/2610.19193}{A bounded-defect construction for the Mondrian art problem}, 2026.
+\bibitem{Sch} W. M. Schmidt's theorem on simultaneous approximation, as stated in \href{https://www.numdam.org/item/SB_1971-1972__14__1_0/}{Simultaneous approximations of algebraic numbers}, Séminaire Bourbaki, 1971--72, Theorem 1.
+\end{thebibliography}
+\end{document}

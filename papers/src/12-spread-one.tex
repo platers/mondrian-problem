@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in,top=.85in,bottom=.88in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newtheorem*{theorem}{Theorem}
+\newtheorem*{lemma}{Certificate}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.6em}Spread one in the original Mondrian problem\\[3pt]\large Infinitely many odd squares attain the smallest positive score}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.9em}
+Tile an $n$ by $n$ square with at least two axis-parallel rectangles of positive integer sides. No two may be congruent, even after rotation. Minimize the largest area minus the smallest, with no restriction on the number of tiles. Write $M(n)$ for this minimum.
+\begin{theorem}
+Infinitely many odd $n$ satisfy $M(n)=1$. In particular
+\[
+ \liminf_{\substack{n\to\infty\\ M(n)>0}}M(n)=\liminf_{\substack{n\to\infty\\ n\text{ odd}}}M(n)=1.
+\]
+We can require that every prime divisor of $n$ exceed a million. One fixed pattern suffices, with a single square of area $X^2$ and $5{,}524$ rectangles of area $X^2-1$.
+\end{theorem}
+\paragraph{Why an odd board cannot score zero.}
+Here is the parity argument. If the common area is odd, so are all the lengths. Count tile corners in a drawing with $k$ tiles, $t$ T-junctions (including those on the boundary) and $s$ interior crossings. Then $4k=4+2t+4s$. Follow straight interior seams through T-junctions and stop at crossings or endpoints. There are $(t+4s)/2=k-1+s$ seams. Every internal tile side belongs to just one. More than four sides lie on the outer boundary, so some seam has fewer than four sides. Two force congruence because the areas agree. Three require an odd length to be a sum of two odd lengths. Both are impossible. On an odd board a common area would necessarily be odd.
+
+\paragraph{How to get within one.}
+Put $q=1381$, $K=4q+1=5525$. Given integers $U>V>0$, set $n=U+V$ and $X=U-V$. Put a $U$ by $V$ rectangle along the bottom edge, starting at the bottom left. Add its three successive quarter turns about the board center. Their complement is the central square of side $X$. Divide each arm into $q$ equal-area pieces. The signed difference between the central area and the common arm area is
+\begin{equation}\label{eq:area}
+                     X^2-UV/q=(K X^2-n^2)/(4q).
+\end{equation}
+Thus the elementary starting pair $(n,X)=(-1,1)$ already gives the right difference. We will move it into the positive range while making all four subdivisions integral.
+
+\begin{lemma}
+Four dissections of the unit square into $q$ rectangles of area $1/q$ each have all $4q$ widths distinct. Scaling the horizontal axis by $B$ and the vertical axis by $C$ makes every coordinate integral, where
+\[
+\begin{aligned}
+ B&=723171789126904840451905546836963753984,\\
+ C&=4571084072214919411111416015625 .
+\end{aligned}
+\]
+Here $q\mid B$. The next page gives all the data for this finite claim.
+\end{lemma}
+
+\newpage
+\section*{The four dissections}
+Pattern 1 is the undivided unit square. For pattern 2, use the following 24 boxes, read across each row. Each entry is $(x,y,w,h)$ in a rectangle of width $16128$ and height $6600$, with origin at the lower left. Divide each coordinate and length by the corresponding outer dimension. These are the 24 perfect tiles after an axis scaling. Only equality of area is needed at this step.
+\begin{center}\small
+\begin{verbatim}
+    0    0   768 5775     768    0  1280 3465    2048    0 14080  315
+ 2048  315  1408 3150    3456  315 12672  350    3456  665  1584 2800
+ 5040  665 11088  400    5040 1065  1848 2400    6888 1065  7700  576
+14588 1065  1540 2880    6888 1641  5775  768   12663 1641  1925 2304
+ 6888 2409  4200 1056   11088 2409  1575 2816     768 3465  1920 2310
+ 2688 3465  6720  660    9408 3465  1680 2640   12663 3945  3465 1280
+ 2688 4125  2688 1650    5376 4125  1792 2475    7168 4125  2240 1980
+11088 5225  5040  880       0 5775  5376  825    7168 6105  8960  495
+\end{verbatim}
+\end{center}
+A negative index transposes a pattern, swapping the two axes. Each pair $i,j$ below creates the next pattern, starting at 3, reading left to right and then down. If patterns $i,j$ have $a,b$ tiles, place them side by side in the unit square, giving the first width $a/(a+b)$ and the second $b/(a+b)$. Both have full height. This preserves coverage, and both sets of tiles now have area $1/(a+b)$.
+\begin{center}\small
+\begin{verbatim}
+  1, -2     1, -3     1, -4     1, -5     1, -6    -3, -7     1, -8
+ -3, -9     1, -9     1,-11    12,-10    10,-13     1, 14    -4,-11
+  5,-11     1,-17   -11,-18     4,-19     1,-20     1,-21    16,-22
+-13,-23   -15,-24     4, -9    -2,-26    -2, -4   -28, 11    27,-29
+-25,-30   -11,-10    -4, -8    12, 33   -32,-34    10,-30     1, 36
+-35,-37    31,-38     1, -7     3, -4    40,-41   -11,-42    -3,-43
+ 28, -8    -4,-10     1,-46    45,-47     1,-48   -11,-49    -3,-50
+ -4,-51    44,-52    17,-49     1,-54    -3,-21   -34, 56   -55,-57
+-43,-58   -53,-59    -8,-11     1,-61    -4,-62   -60,-63    64,  1
+  4,-17     1,-66    11,-67     1,-68    -2,-42    16, 70    -9,-71
+  1, 72   -13, 36   -73,-74   -69,-75    76, -3    77,-50    78,-23
+-34,-23     5, -8    81,-29   -82,-38   -80,-83   -84,-82    85, -9
+\end{verbatim}
+\end{center}
+Use patterns $39,65,79,86$ for the four arms. Each has $1381$ pieces.
+
+\paragraph{A short way to verify the certificate.}
+Keep a list $W_i$ of rational widths for each pattern. Its length $a$ is the tile count. For $W_{-i}$ replace each $w$ in $W_i$ by $1/(aw)$. For a join concatenate $aW_i/(a+b)$ and $bW_j/(a+b)$. The final four lists have $5524$ distinct entries in total. The least common multiple of the reduced denominators is $B$, and for the four transposed lists it is $C$. Integral lengths imply integral positions by summing along generic lines from the boundary.
+
+\paragraph{Reproduction.}
+Run \texttt{python3 -B one.py} in the \texttt{verification} directory with \texttt{data/one.txt}. The checker uses only the standard library. It verifies the seed, constructs all coordinates with rational arithmetic, and checks containment, equal area, the two denominators, distinct widths and all $3{,}811{,}560$ within-arm pairs for disjoint interiors. It also verifies the modular arithmetic on the next page. The table in this paper is sufficient to repeat the calculation independently.
+\newpage
+\section*{One exponent and infinitely many boards}
+Let $E=5544449+74592\sqrt K$. Its norm is one, by squaring the two coefficients. Define
+\[
+ n_j+X_j\sqrt K=(-1+\sqrt K)E^j,\qquad
+ J=1707579178666707028062707538591744 .
+\]
+Then $n_j^2-KX_j^2=1-K=-4q$, as required by \eqref{eq:area}. Compute just two residues by repeated squaring in the ring of pairs, using
+\[
+                 (a,b)(c,d)=(ac+Kbd,ad+bc).
+\]
+The results, with a negative representative in the first line, are
+\[
+\begin{array}{rll}
+(n_J,X_J)&\equiv(r,-r)\pmod{2B},&
+ r=149766206872045462975557557129161211903,\\
+(n_J,X_J)&\equiv(s,s)\pmod{2C},&
+ s=4533964348189347851236230468749 .
+\end{array}
+\]
+In particular $n_J$ is odd. Since $E$ has inverse $5544449-74592\sqrt K$ in the same ring, its powers are periodic modulo every positive integer. Use $j=J$ and then add any positive multiple of its order modulo $2BC$. The side remains odd, $U=(n_j+X_j)/2$ is a multiple of $B$ and $V=(n_j-X_j)/2$ is a multiple of $C$.
+
+\paragraph{Size and signs.}
+Writing $z=\sqrt K$ gives
+\[
+ n_j=\tfrac12((z-1)E^j-(z+1)E^{-j}),\qquad
+ X_j=\tfrac1{2z}((z-1)E^j+(z+1)E^{-j}).
+\]
+For $j\ge J$ we have $0<X_j<n_j$ and $U>BC$, since $z>3$, $E>4$ and $E^J>2BC$. The sides increase strictly. In the first example $n_J$ has about $1.20\times 10^{34}$ decimal digits. All the calculations above use its compact expression.
+
+\paragraph{No rotated coincidences.}
+The certificate gives integer tiles in each arm by horizontal and vertical scaling in its own frame. Their long-axis measurements are all distinct. Also $\gcd(U,V)=1$. Indeed a prime dividing both divides $X_j$ and $(U/q)V=X_j^2-1$, an impossibility. Put $u=U/B$ and $v=V/C$. A rotated coincidence in the local frames would require $ui=vh$ with $1\le i\le B$ and $1\le h\le C$. This implies $u\mid h$ since $u,v$ are coprime, whereas $u>C$. The central square has a different area. Thus \eqref{eq:area} gives a valid drawing of spread one. The parity argument gives optimality.
+
+\paragraph{Avoiding small prime factors.}
+For each of the $78{,}498$ primes $p\le10^6$, the same repeated squaring gives $n_J\not\equiv0\pmod p$. Include their product in the modulus for the period above. This proves the extra assertion. In particular at least a constant times $\log Y$ sides up to $Y$ have optimum one for all large $Y$, since $n_j$ grows exponentially. The constant can be very small.
+
+\paragraph{A second count.}
+The companion file \texttt{one1283.txt} works by the identical proof with $q=1283$, $K=5133$, $E=34103+476\sqrt K$ and its own $J,B,C$. Run \texttt{python3 -B one.py data/one1283.txt}. This also gives infinitely many odd optima of one. The extra prime test above concerns the first family only.
+\end{document}

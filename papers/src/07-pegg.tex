@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.0in,top=.88in,bottom=.91in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.8em}
+\title{\vspace{-2.2em}Pegg's ceiling for the Mondrian problem\\[2pt]\large A computer-assisted proof with a sharp additive constant}
+\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We propose a proof of the uniform inequality asked about by Ed Pegg Jr.\ in 2016. Stored drawings cover the small sides, a reproducible integer check constructs guillotine tilings for the middle range, and seven rational cutting patterns cover over 177 billion further sides. An elementary strip construction finishes the proof. We identify the two largest values of $M(n)-n/\log n$ and remove all rounding and additive slack from side 113 onward. The finite part depends on the supplied data and programs. Independent verification is welcome.
+\end{abstract}
+
+Write $M(n)$ for the minimum area spread of an exact tiling of the $n$ by $n$ square by at least two axis-parallel rectangles with positive integer sides. All shapes must be distinct, including after rotation. Logarithms are natural.
+\begin{theorem}
+For every integer $n\ge3$,
+\[
+                 M(n)\le \left\lceil\frac n{\log n}\right\rceil+3 .
+\]
+The least additive constant is three. More precisely, the largest and second-largest values of $M(n)-n/\log n$ are, respectively,
+\[
+       8-10/\log 10=3.65705\ldots,\qquad 8-13/\log 13=2.93167\ldots,
+\]
+attained uniquely at $10$ and $13$. All other values are below $2.9$. Moreover
+\[
+ M(n)<n/\log n\quad\text{for all }n\ge68
+                  \text{ except possibly }71,76,87,100,112 .
+\]
+In particular the strict bound holds from 113 onward. Our witnesses for all $n\ge13{,}500$ are guillotine tilings.
+\end{theorem}
+The question is Pegg's \cite{Pegg}. The asymptotic bound $n^{1/2+o(1)}$ of the companion paper on thin rectangles would imply the inequality eventually, but gives no feasible threshold. We give a separate proof here. Every finite positive verdict below comes from a constructed tiling or a checked pattern. Failed searches have no role in the upper bound.
+
+\section{Why the constant is necessary}
+The six rectangles given by the following $(x,y,\text{width},\text{height})$ tuples on side ten have areas between 12 and 20.
+\[
+ (0,0,10,2),\ (0,2,3,6),\ (3,2,7,2),\
+ (3,4,5,4),\ (8,4,2,6),\ (0,8,8,2).
+\]
+The short program \texttt{sharp.py} verifies that a spread of seven is impossible. For each possible minimum $1\le A\le\lfloor n^2/2\rfloor$ allow all areas in $[A,A+7]$. At every step keep the $n$ filled heights, initially zero. The leftmost lowest position must be the lower left corner of the next tile in some ordering of any completion. Indeed all columns below that level are full and any previously filled cell immediately to its left prevents extending leftward. Try every width on the equal-height run and every height fitting above it, excluding shapes already used. Integer coordinates follow by slicing through tile interiors along each axis. For speed, prune if the unfilled area is not a subset sum of the areas of the available shapes, counting equal areas of different shapes separately. The bitset update $b\gets b\mathbin{\mathrm{OR}}(b\ll a)$ adds the option of using a shape of area $a$. This visits 54,385 states for side 10 and 84,109 for side 13, including pruned states. None succeeds. The coordinates file also gives a spread of eight at 13. Since $\lceil10/\log 10\rceil=5$, this proves sharpness.
+
+\section{Individual boards}
+\paragraph{Through 13,499.}
+The files \texttt{peg3000.txt.gz} and \texttt{coordinates.txt.gz} contain one drawing per side starting at three. The checkers \texttt{peg.py} and \texttt{coordinates.py} verify bounds, positive integer sizes, distinct unordered pairs of dimensions, total area, disjoint interiors and the required spread. The first tests all pairs and the second uses a vertical sweep. At a given abscissa, right edges are processed before left edges, so contacts are allowed. Consecutive active vertical intervals have disjoint interiors, checked at each insertion. The first file includes 1,857 drawings and 78 grids converted from \cite{Catalogue}, plus the drawing on side 97 from \cite{Houston}. The other drawings were found here using various searches, including the L-shaped remainders in the discussion of \cite{Pegg}.
+
+Except at 10 and 13 the checks require either $d<n/\log n$ or, on the possible exceptions and below 68, $d-2.9<n/\log n$. Rational upper bounds suffice. The two displayed decimal intervals can also be checked using the following series with the lower bound given by omitting the tail. Write $n=2^j u$ with $1\le u<2$. For $z=(u-1)/(u+1)$ use
+\[
+        \log u=2\sum_{i=0}^{m-1}\frac{z^{2i+1}}{2i+1}+R_m,\qquad
+        0\le R_m\le\frac{2z^{2m+1}}{(2m+1)(1-z^2)}.
+\]
+Take $m=10$ in the coordinate checks and apply the same formula to $\log 2$.
+
+\paragraph{From 13,500 through 3,900,000.}
+The C++20 program \texttt{range.cpp} constructs a tiling at each integer in the requested inclusive range. It checks each rectangle during the search and needs little storage. The key invariant is that a successful call $\texttt{cut}(w,h,s)$ appends exactly $s$ tiles covering that rectangle while preserving all earlier shapes. A failed call restores the old list. To check the invariant, observe the following.
+\begin{enumerate}
+\item A single tile is accepted only with positive dimensions and area in a fixed window $[A,B]$. Its unordered pair must be new. The smaller side indexes a stack of larger sides. Removing entries in reverse restores the old stacks.
+\item At count two, try two complementary widths summing to one dimension, with the common side equal to the other. At larger counts, write the dimensions as $u,v$ in either order. Accept only if there is a cut $0<a<u$ and both calls for $(a,v,r)$ and $(u-a,v,s-r)$ succeed, with $0<r<s$. Subtilings can be rotated to fit. This proves the invariant by induction.
+\item The program tries several counts and windows. A heuristic starting count and a cache of failed rectangles only affect how quickly a witness can be found. The cache can miss solutions because it ignores previously used shapes. It never causes a positive verdict. The initial count uses a floating-point power in one heuristic. All tests certifying a solution are integer comparisons.
+\end{enumerate}
+The window width is $\lfloor(10^9 n-1)/l\rfloor$, where $l\ge10^9\log n$. To compute $l$ use the series above with $m=11$, rounding up at scale $10^9$ at every multiplication and division of positive terms. The tail at $z\le1/3$ costs less than one unit. The bound $10^9\log 2<693147181$ follows by the same rational series and remainder bound. Signed 64-bit arithmetic suffices here. In particular $100n^2<1.6\cdot10^{15}$ and the largest fixed-point products of fractions are at most $10^{18}$. Unsigned overflow in the hash is intentional. The program asserts the window inequality and the count, prints any missed side and returns a nonzero status for misses. The full run has none. Reproduction commands appear at the end.
+
+\section{Seven cutting trees for whole intervals}
+A tree specifies the number of leaves $K$, two children at each internal vertex, the cutting direction and the count in each child. A final group is either one tile or several tiles obtained by parallel cuts. First consider the ideal square of side one. Give each child area proportional to its count. All ideal tile areas are $1/K$.
+
+\paragraph{Rounding a tree.}
+At a node with ideal dimensions $(w,h)$ and count $s$, maintain bounds $(e,f)$ for the errors of the actual integer dimensions from $(nw,nh)$. Start with $(w,h,e,f)=(1,1,0,0)$. The following formulas describe vertical cuts. Interchange the axes for horizontal cuts.
+\begin{itemize}
+\item For counts $a,s-a$ cut the actual width $W$ at a nearest integer to $Wa/s$. In the child of count $t$ the new ideal width is $wt/s$ and its new error bound is $et/s+1/2$. Height data are unchanged.
+\item For a final group of $s\ge2$ parallel tiles use distinct widths as close as possible to $W/s$. Start with $s$ consecutive integers, the least $\lfloor W/s-(s-1)/2\rfloor$. Increase a suffix by one to restore the sum. This keeps them distinct. Each differs from $W/s$ by at most $(s-1)/2+(s-1)/s$, as is seen by writing the shortfall as an integer in $[0,s-1]$. Thus replace $w$ by $w/s$ and $e$ by
+\[
+                      e/s+(s-1)/2+(s-1)/s.
+\]
+A singleton needs no operation.
+\end{itemize}
+For an interval $X\le n\le Y$ the rational checker verifies positivity using $Xw>e$ and $Xh>f$ throughout the tree. At every final group it checks $wh=1/K$ and
+\begin{equation}\label{cost}
+                     2L(wf+he+ef/X)\le1,\qquad \exp(L)>Y,
+\end{equation}
+where the exponential in the second test is checked from below using its first 120 series terms. The first inequality bounds the area error by $n/(2L)$, so the spread is at most $n/\log n$.
+
+\paragraph{Separation for the entire interval.}
+Within a final group the common side and distinct other sides suffice. Across groups sort each ideal pair so $w\ge h$, carrying the errors with their coordinates. Then sort the groups by $w$. For consecutive groups with data $(w,h,e,f)$ and $(w',h',e',f')$, check
+\[
+                    Xw'-e'>\max(Xw+e,Xh+f).
+\]
+Since $w'\ge w\ge h$, this persists for all $n\ge X$. It separates the actual longer dimensions, regardless of which dimension ends up longer.
+
+\begin{center}
+\begin{tabular}{@{}rrr r r@{}}
+\toprule
+$X$ & $Y$ & $L$ & Tiles $K$ & Final groups\\
+\midrule
+3,900,000 & 4,250,000 & 15.31 & 11,320 & 6,667\\
+4,250,000 & 4,850,000 & 15.67 & 12,100 & 7,067\\
+4,850,000 & 7,500,000 & 15.90 & 15,000 & 8,347\\
+7,500,000 & 12,000,000 & 16.40 & 20,500 & 10,300\\
+12,000,000 & 24,000,000 & 18 & 26,000 & 17,261\\
+24,000,000 & 100,000,000 & 20 & 34,000 & 22,520\\
+100,000,000 & 177,978,515,625 & 26 & 50,000 & 33,197\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{trees.txt.gz} has one name and one integer sequence per tree. After $K$ the sequence is in preorder. A positive entry means a vertical cut, a negative one horizontal. Its absolute value is $a$ for an internal cut, $s+1$ for a final group of size $s\ge3$, or one for a final pair. Zero denotes a singleton. The checker \texttt{trees.py} uses exact fractions and verifies the indicated counts. Search for a tree is separate from verification. The trees were found by trying different ratios at each cut and rejecting overlapping intervals of possible longer dimensions.
+
+\section{The infinite tail}
+For completeness we give the explicit large-side version of the strip argument from \emph{Alternating cuts}. Set $t=n^{1/6}\ge75$ and $c=1.145$. Divide the square into $\lfloor t^3\rfloor$ vertical strips with distinct widths centered at their mean, by the consecutive-integer rule for final groups. For a width $w=xt^3$ we have $0.499\le x\le1.501$, since the mean is between $t^3$ and $t^3+2$. Take $r$ nearest $xt^2/c$ and give the strip $r$ distinct integer heights summing to $n$, by the same rule. Thus $2400\le r\le 1.32t^2$ and the heights differ from $n/r$ by at most $(r+1)/2$. In particular all heights exceed $1.501t^3$, so distinct widths across strips and distinct heights within a strip rule out every congruence.
+
+For each tile we have
+\[
+ \frac{2|wh-ct^7|}{t^5}\le
+ \frac{x(r+1)}{t^2}+\frac{ct^2}{r}
+ \le\frac{x^2}{c}+\frac{1.5x}{t^2}+
+             \frac{c^2}x(1+1/4800)<2.86.
+\]
+The first inequality uses $|xt^2-cr|\le c/2$, the second $xt^2/c\le r+1/2$, and the last follows from convexity in $x$ and the two endpoints at $t=75$. As $t/(6\log t)$ is increasing and already exceeds $2.86$ at 75, the spread is less than $n/\log n$. This finishes the proof.
+
+\section*{Reproduction}
+\small
+In the \texttt{verification} directory run the following without disabling assertions. Only the indicated C++ program needs compilation. The Python programs use only the standard library.
+\begin{verbatim}
+python3 -B sharp.py
+python3 -B peg.py
+python3 -B coordinates.py
+python3 -B trees.py
+c++ -O3 -std=c++20 range.cpp -o range
+./range 13500 3900000
+\end{verbatim}
+The last step should report zero misses. It can be split into disjoint inclusive ranges. Our full run checked 7,858,111,047 rectangles in this middle range. The first two coordinate files together contain 3,430,562 rectangles. Machine checks are part of the proof and the data are included in the repository. The upper-bound check does not assert optimality of individual drawings.
+
+\vspace{-8pt}
+\begin{thebibliography}{9}
+\bibitem{Pegg} E. Pegg Jr.\ and contributors, \href{https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect}{Mondrian Art Problem Upper Bound for defect}, Mathematics Stack Exchange, 2016 and later replies.
+\bibitem{Catalogue} PhoenixSmaug, \href{https://github.com/PhoenixSmaug/mondrian-heuristic/tree/7769a787de67fbca3de56ae885cfe27973261201}{Mondrian heuristic solver}, coordinate catalogue and OEIS import, revision \texttt{7769a787}.
+\bibitem{Houston} HoustonWeHaveABug, \href{https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/8d85e62c96a92cdf7f54213c9c235d13ea47f2d4/mondrian_achievements.txt}{MondrianPuzzle, achievements}, rotation flag on, order 97.
+\end{thebibliography}
+\end{document}
