@@ -21,7 +21,7 @@ jobs:
         run: make check
       - name: Replay both perfect tiling solvers on the seven retained graphs
         run: make replay-search
-      - name: Compare the README drawing with the witnesses
+      - name: Compare the drawings in RESULTS.md with the witnesses
         run: make figure && git diff --exit-code -- docs/boards.svg
       - name: Compile the range checker and run a small interval
         run: make build/range && ./build/range 13500 13999

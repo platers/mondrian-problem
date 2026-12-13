@@ -2,7 +2,7 @@
 
 **A square can be tiled by 24 integer rectangles of equal area, all different even after rotation.** The same is possible for every larger tile count. An exhaustive graph search excludes smaller counts and gives exactly one pattern at 24, up to rotation, reflection and scaling.
 
-[How to draw it](Three.md) · [Coordinates](solution24.csv) · [Check the drawing](check.py) · [Lean proofs](lean/) · [Search argument](search/Minimum.md) · [All results](../)
+[How to draw it](Three.md) · [Coordinates](solution24.csv) · [Check the drawing](check.py) · [Lean proofs](lean/) · [Search argument](search/Minimum.md) · [All results](../RESULTS.md)
 
 <p align="center">
   <a href="square24.svg"><img src="square24.svg" width="480" alt="The 24 equal-area rectangles, numbered in the same order as the coordinate file"></a>

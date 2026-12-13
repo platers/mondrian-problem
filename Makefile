@@ -18,7 +18,7 @@ help:
 	@echo "make lean-one      Check the infinite family of odd squares with score one"
 	@echo "make lean          Build both independent Lean projects"
 	@echo "make papers        Rebuild all 22 PDFs using Tectonic"
-	@echo "make figure        Rebuild the README figure from checked coordinates"
+	@echo "make figure        Rebuild the figure in RESULTS.md from checked coordinates"
 
 one:
 	$(P) $(V)/one.py

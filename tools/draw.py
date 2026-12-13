@@ -1,4 +1,4 @@
-"""Recreate the three figures in the README from their exact integer witnesses."""
+"""Recreate the three figures in RESULTS.md from their exact integer witnesses."""
 import csv
 import gzip
 import json
