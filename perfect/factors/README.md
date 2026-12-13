@@ -2,6 +2,8 @@
 
 **Every tile in a perfect Mondrian square has area divisible by at least three different primes.** The side of the square must contain all three, since the area divides the square of the side. This holds with any number of pieces. [Lean checks the argument](../lean/TwoPrimes.lean) from the two line sums, containment, distinct widths and heights, positive area and at least two tiles.
 
+The [AFTD note of 26 October 2026](https://rainwangphy.github.io/aftd-platform/blog/2026-10-26-op-280/) states both conclusions. Below we give a row-coloring proof and its Lean formalization.
+
 For example, no square whose side is a power of 2 times a power of 3 can ever work. Increasing either exponent does nothing to help.
 
 ## Color the rows in a repeating pattern

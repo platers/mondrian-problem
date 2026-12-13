@@ -2,11 +2,13 @@ PYTHON ?= python3
 CXX ?= c++
 V = verification
 P = $(PYTHON) -B
-QUICK = check sharp peg central typical
+QUICK = check sharp peg selected central typical
 MORE = coordinates trees alternating recursive stages strip_constant prime_board primorial spiral_floor projection cube seams paths
 
-.PHONY: help check one examples algebra extended range full lean lean-perfect lean-one perfect perfect-audit replay-search papers figure
+.PHONY: help witness lean-witness check one examples algebra extended range full lean lean-perfect lean-one perfect perfect-audit replay-search papers figure
 help:
+	@echo "make witness       Test the README and the 24-piece tiling with Python"
+	@echo "make lean-witness  Verify the finite certificates with Lean alone"
 	@echo "make check         Quick checks for perfect tilings, spread one and small sides"
 	@echo "make perfect       Verify 24 pieces and the last cases of the graph search"
 	@echo "make perfect-audit Check the broader perfect tiling evidence with Python"
@@ -27,8 +29,16 @@ one:
 check: perfect one
 	@set -e; for t in $(QUICK); do echo "Running $$t.py"; $(P) $(V)/$$t.py; done
 
-perfect:
+witness:
+	$(P) tools/check_readme.py
 	$(P) perfect/check.py
+
+lean-witness:
+	mkdir -p build/witness
+	cd perfect/lean && lean -o ../../build/witness/Witness.olean Witness.lean
+	cd perfect/lean && LEAN_PATH=../../build/witness lean Minimum.lean
+
+perfect: witness
 	$(P) perfect/recipe.py
 	$(P) perfect/assembly/audit_boards.py
 	$(P) perfect/search/replay.py

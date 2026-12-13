@@ -10,7 +10,7 @@
 \newcommand{\ee}{\mathbb E}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.4em}Alternating cuts for the Mondrian art problem\\[2pt]\large A uniform bound of $n^{2/3}$ times a power of $\log n$}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 01 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -25,7 +25,7 @@ Every integer square of side $n\ge3$ admits a partition into at least two intege
            \max_i A_i-\min_i A_i\ll n^{2/3}(\log n)^{8/3}.
 \]
 \end{theorem}
-Garrison, Seiler and Semchankau \cite[Theorem 2.2]{GSS} give the bound $10n^{5/6}$ for sufficiently large $n$ by a two-stage strip construction. The numerical experiments of Oleg567 and Tobi \cite{MSE} suggest the exponent $2/3$. The proposed construction is asymptotic. For unrestricted shapes the companion paper \emph{A square-root exponent for the Mondrian problem} improves the uniform exponent to $1/2$. Here the point is to keep every tile almost square.
+Garrison, Seiler and Semchankau \cite[Theorem 2.2]{GSS} give the bound $10n^{5/6}$ for sufficiently large $n$ by a two-stage strip construction. The numerical experiments of Oleg567 and Tobi \cite{MSE} suggest the exponent $2/3$. The proposed construction is asymptotic. For unrestricted shapes, Paper 6 improves the uniform exponent to $1/2$. Here the point is to keep every tile almost square.
 
 \paragraph{Why this scale?}
 With $k$ equal-area pieces of comparable dimensions the typical length is $n/\sqrt{k}$. Rounding a cut by one costs about that much in area. When all sides are comparable to this scale, an area window of this size allows only a bounded number of heights at each width. Balancing $k$ with $n/\sqrt k$ gives $k\asymp n^{2/3}$. We allow logarithmic slack to make this argument work uniformly.
@@ -204,6 +204,6 @@ This separates two stages of parallel cuts from unrestricted guillotine cuts by 
 \begin{thebibliography}{9}
 \bibitem{DFLM} C. Dalfó, M. A. Fiol, N. López and A. Martínez-Pérez, \href{https://arxiv.org/abs/2007.09643}{Decompositions of a rectangle into non-congruent rectangles of equal area}, Table 2.
 \bibitem{GSS} T. Garrison, C. Seiler and A. Semchankau, \href{https://arxiv.org/abs/2609.01998}{New upper bounds on the Mondrian art problem}, September 2026.
-\bibitem{MSE} E. Pegg Jr. and contributors, \href{https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect}{Mondrian art problem upper bound for defect}, especially the 2026 answers by Oleg567 and Tobi.
+\bibitem{MSE} E. Pegg Jr. and contributors, \href{https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect}{Mondrian art problem upper bound for defect}, 2016. See the 2026 answers by \href{https://math.stackexchange.com/a/5152252}{Oleg567} and \href{https://math.stackexchange.com/a/5152562}{Tobi} for the numerical observations and \href{https://math.stackexchange.com/a/5149030}{user1778080} for the strip conjecture.
 \end{thebibliography}
 \end{document}

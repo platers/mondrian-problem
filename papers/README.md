@@ -1,8 +1,8 @@
 # The papers
 
-Each entry links to a self-contained PDF or a paper that names the earlier lemmas it uses. Numbers are stable across the series. The matching [LaTeX sources](src/) use the same filenames. From the repository root, run `make papers` with [Tectonic](https://tectonic-typesetting.github.io/) installed.
+These 22 research drafts form a series. Several proofs depend on earlier papers. The [results index](../RESULTS.md) distinguishes formal proofs, computational searches and arguments awaiting independent review. Numbers are stable across the series. The matching [LaTeX sources](src/) use the same filenames. From the repository root, run `make papers` with [Tectonic](https://tectonic-typesetting.github.io/) installed.
 
-**Short route.** Start with [12](12-spread-one.pdf) for a complete construction in three pages. Read [6](06-square-root.pdf) for the square-root upper bound. For the obstruction on typical boards read [2](02-zero-or-growing.pdf) followed by [18](18-central-divisors.pdf). Only the main spread-one theorem has a [Lean proof](../lean/).
+**Short route.** Start with [12](12-spread-one.pdf) for the spread-one construction. Read [6](06-square-root.pdf) for the uniform upper bound $n^{1/2+o(1)}$. For the obstruction on typical boards read [2](02-zero-or-growing.pdf) followed by [18](18-central-divisors.pdf). Only the main spread-one theorem has a [Lean proof](../lean/).
 
 ## Unrestricted tilings
 
@@ -36,7 +36,7 @@ Here $r$ denotes the number of exceptional rectangles of area $A+d$. Every other
 | [13 · One or two exceptions](13-one-or-two-exceptions.pdf) | For $r=1,2$ the optimum in this class has exponent one on almost all primes. |
 | [14 · Projections](14-projections.pdf) | Modular corner identities force four factors when $r=3$. Also rules out even multiplicities below nine at small power spread on typical primes. |
 | [15 · The cube modulo five](15-cube-modulo-five.pdf) | Eight squared models form a cube modulo five. Interpolation gives a lower exponent of $1/2$ for $r=3$. |
-| [22 · Keep the ordinary area](22-three-exceptions.pdf) | Latest draft. Keeping $A$ as a coordinate raises that exponent to $4/5$. Uses the signed model tests from Paper 15. |
+| [22 · Keep the ordinary area](22-three-exceptions.pdf) | Keeping $A$ as a coordinate raises that exponent to $4/5$. Uses the signed model tests from Paper 15. |
 
 ## Guillotine cuts and stages
 

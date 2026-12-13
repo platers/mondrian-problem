@@ -6,6 +6,8 @@ The file [Minimum.lean](Minimum.lean) constructs three examples. Its name refers
 
 Start with [Witness.lean](Witness.lean) for `Mondrian.Perfect`, [Minimum.lean](Minimum.lean) for `Mondrian.Case24.witness` and [Counts.lean](Counts.lean) for `Mondrian.all_scores_zero`. The last theorem quantifies over every integer count of at least 24. Its proof constructs a side and a tiling, proves exact coverage of every unit cell, and computes the score.
 
+For the explicit examples, `make lean-witness` needs only Lean 4.24.0 and its standard library. It checks the arithmetic, containment, pairwise separation and distinct dimensions. The general coverage theorem and the induction use Mathlib.
+
 Run `make lean-perfect` from the repository root with [elan](https://github.com/leanprover/elan) installed. The [manifest](lake-manifest.json) pins the dependencies. The [construction in words](../AllCounts.md) explains how the induction prevents rotated matches.
 
 ## What Lean proves

@@ -2,12 +2,14 @@
 
 A 4,435,200 × 4,435,200 square can be cut into 24 rectangles, each of area 819,624,960,000. All 48 side lengths are distinct integers, so no two rectangles match even after rotation.
 
-<img src="perfect/square24.svg" width="360" alt="The 24 equal-area rectangles, numbered in construction order">
+<a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The 24 rectangles, numbered as in the coordinate file"></a>
 
-The 24 numbers below are the tile widths in units of 275. Place each tile at the first empty spot, scanning left to right, then top to bottom. Run this in Python 3 to print `x y width height` for each tile.
+Each width is given in units of 275. Place each tile in the leftmost gap on the first unfinished row, starting at the top. This Python 3 script checks the tiling and prints [`x y width height`](perfect/solution24.csv) for each tile.
 
 ```python
 n = 4_435_200
+if not __debug__:
+    raise SystemExit("Run with assertions enabled")
 depth = [0] * (n // 275)
 sides = set()
 for k in (768, 1280, 14080, 1408, 12672, 1584, 11088, 1848,

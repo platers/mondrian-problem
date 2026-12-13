@@ -5,7 +5,7 @@
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2.2em}Pegg's ceiling for the Mondrian problem\\[2pt]\large A computer-assisted proof with a sharp additive constant}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 07 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -31,7 +31,7 @@ attained uniquely at $10$ and $13$. All other values are below $2.9$. Moreover
 \]
 In particular the strict bound holds from 113 onward. Our witnesses for all $n\ge13{,}500$ are guillotine tilings.
 \end{theorem}
-The question is Pegg's \cite{Pegg}. The asymptotic bound $n^{1/2+o(1)}$ of the companion paper on thin rectangles would imply the inequality eventually, but gives no feasible threshold. We give a separate proof here. Every finite positive verdict below comes from a constructed tiling or a checked pattern. Failed searches have no role in the upper bound.
+The question is Pegg's \cite{Pegg}. The asymptotic bound $n^{1/2+o(1)}$ of Paper 6 would imply the inequality eventually, but gives no feasible threshold. We give a separate proof here. Every finite positive verdict below comes from a constructed tiling or a checked pattern. Failed searches have no role in the upper bound.
 
 \section{Why the constant is necessary}
 The six rectangles given by the following $(x,y,\text{width},\text{height})$ tuples on side ten have areas between 12 and 20.
@@ -43,7 +43,7 @@ The short program \texttt{sharp.py} verifies that a spread of seven is impossibl
 
 \section{Individual boards}
 \paragraph{Through 13,499.}
-The files \texttt{peg3000.txt.gz} and \texttt{coordinates.txt.gz} contain one drawing per side starting at three. The checkers \texttt{peg.py} and \texttt{coordinates.py} verify bounds, positive integer sizes, distinct unordered pairs of dimensions, total area, disjoint interiors and the required spread. The first tests all pairs and the second uses a vertical sweep. At a given abscissa, right edges are processed before left edges, so contacts are allowed. Consecutive active vertical intervals have disjoint interiors, checked at each insertion. The first file includes 1,857 drawings and 78 grids converted from \cite{Catalogue}, plus the drawing on side 97 from \cite{Houston}. The other drawings were found here using various searches, including the L-shaped remainders in the discussion of \cite{Pegg}.
+The files \texttt{peg3000.txt.gz} and \texttt{coordinates.txt.gz} contain one drawing per side starting at three. The checkers \texttt{peg.py} and \texttt{coordinates.py} verify bounds, positive integer sizes, distinct unordered pairs of dimensions, total area, disjoint interiors and the required spread. The first tests all pairs and the second uses a vertical sweep. At a given abscissa, right edges are processed before left edges, so contacts are allowed. Consecutive active vertical intervals have disjoint interiors, checked at each insertion. The first file includes 1,857 drawings and 78 \href{https://oeis.org/A276523}{OEIS A276523} grids converted from \cite{Catalogue}, plus the drawing on side 97 from \cite{Houston}. The other drawings were found here using various searches, including \href{https://math.stackexchange.com/a/5153601}{Oleg567's method of L-shaped remainders} in the discussion of \cite{Pegg}.
 
 Except at 10 and 13 the checks require either $d<n/\log n$ or, on the possible exceptions and below 68, $d-2.9<n/\log n$. Rational upper bounds suffice. The two displayed decimal intervals can also be checked using the following series with the lower bound given by omitting the tail. Write $n=2^j u$ with $1\le u<2$. For $z=(u-1)/(u+1)$ use
 \[

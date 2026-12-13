@@ -6,7 +6,7 @@
 \newtheorem*{lemma}{Certificate}
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2.6em}Spread one in the original Mondrian problem\\[3pt]\large Infinitely many odd squares attain the smallest positive score}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 12 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -19,6 +19,8 @@ Infinitely many odd $n$ satisfy $M(n)=1$. In particular
 \]
 We can require that every prime divisor of $n$ exceed a million. One fixed pattern suffices, with a single square of area $X^2$ and $5{,}524$ rectangles of area $X^2-1$.
 \end{theorem}
+O'Kuhn and Slaughter give \href{https://arxiv.org/abs/2610.19193}{an infinite family with spread at most 280} using seven pieces. Here the number of pieces is unrestricted. The Lean theorem \href{https://github.com/platers/mondrian-problem/blob/main/lean/Theorem.lean}{\texttt{Spread.infinitely\_many}} proves the claim about odd sides with optimum one. The prime test and second family below are separate computations.
+
 \paragraph{Why an odd board cannot score zero.}
 Here is the parity argument. If the common area is odd, so are all the lengths. Count tile corners in a drawing with $k$ tiles, $t$ T-junctions (including those on the boundary) and $s$ interior crossings. Then $4k=4+2t+4s$. Follow straight interior seams through T-junctions and stop at crossings or endpoints. There are $(t+4s)/2=k-1+s$ seams. Every internal tile side belongs to just one. More than four sides lie on the outer boundary, so some seam has fewer than four sides. Two force congruence because the areas agree. Three require an odd length to be a sum of two odd lengths. Both are impossible. On an odd board a common area would necessarily be odd.
 
@@ -42,7 +44,7 @@ Here $q\mid B$. The next page gives all the data for this finite claim.
 
 \newpage
 \section*{The four dissections}
-Pattern 1 is the undivided unit square. For pattern 2, use the following 24 boxes, read across each row. Each entry is $(x,y,w,h)$ in a rectangle of width $16128$ and height $6600$, with origin at the lower left. Divide each coordinate and length by the corresponding outer dimension. These are the 24 perfect tiles after an axis scaling. Only equality of area is needed at this step.
+Pattern 1 is the undivided unit square. For pattern 2, use the following 24 boxes, read across each row. Each entry is $(x,y,w,h)$ in a rectangle of width $16128$ and height $6600$, with origin at the lower left. Divide each coordinate and length by the corresponding outer dimension. This rescales the \href{https://github.com/platers/mondrian-problem/blob/main/perfect/solution24.csv}{24-tile square}. Only equality of area is needed at this step.
 \begin{center}\small
 \begin{verbatim}
     0    0   768 5775     768    0  1280 3465    2048    0 14080  315

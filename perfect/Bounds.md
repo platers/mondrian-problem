@@ -103,6 +103,6 @@ lake build Perfect
 
 ## Context and limits
 
-[Earlier work on prime factorizations](https://arxiv.org/abs/2007.09639) and the [published search through side 1,000](https://arxiv.org/abs/2311.02385) give useful comparisons. The [AFTD work on two-prime tile areas](https://rainwangphy.github.io/aftd-platform/blog/2026-10-26-op-280/) uses a related row identity. The [bounded-defect construction](https://arxiv.org/abs/2610.19193) gives arbitrarily large squares with a bounded gap, without giving the exact zero construction above. No priority claim is intended.
+[Earlier work on prime factorizations](https://arxiv.org/abs/2007.09639) and the [published search through side 1,000](https://arxiv.org/abs/2311.02385) give useful comparisons. The [AFTD work on two-prime tile areas](https://rainwangphy.github.io/aftd-platform/blog/2026-10-26-op-280/) states that the common area and the side each have at least three distinct prime factors. See also the [row-coloring proof](factors/). The [bounded-defect construction](https://arxiv.org/abs/2610.19193) gives arbitrarily large squares with a bounded gap, without giving the exact zero construction above. No priority claim is intended.
 
 The specific cutoff 81 grows with the permitted number of prime factors. The proof gives no uniform bound on that number for a smallest hypothetical solution. The separate positive construction means that an exclusion of all square sizes would be false.

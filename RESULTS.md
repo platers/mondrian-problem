@@ -1,23 +1,25 @@
 # Further results
 
+[Verify the construction](verification/) · [Papers](papers/) · [Open questions](docs/questions.md) · [Sources](docs/sources.md) · [License](NOTICE.md)
+
 ## Perfect Mondrian squares
 
 [The 24-tile construction](README.md) · [Draw it by hand](perfect/Three.md) · [Exact coordinates](perfect/solution24.csv) · [Check the drawing](perfect/check.py) · [Perfect tilings guide](perfect/)
 
 ### Which tile counts work?
 
-**Every count from 24 onward, and only those counts.** The two directions have different proofs.
+The 24-tile drawing settles existence by itself. Two further results address which tile counts are possible.
 
 * **Existence, proved in Lean 4.** [The 24-piece certificate](perfect/lean/Minimum.lean) verifies the [square in the README](README.md). [The general theorem](perfect/lean/Counts.lean) constructs an integer square for every $k\ge24$ and proves that every cell is covered exactly once with score zero. [Read the induction](perfect/AllCounts.md).
 * **Minimality and uniqueness, by exhaustive computer search.** The [graph enumeration](perfect/search/Minimum.md) excludes 2 through 23 tiles. At 24 it leaves exactly one pattern up to rotation, reflection and scaling. The [last case](perfect/search/survivor.py) can be checked in seconds. Repeating the exclusions requires the full search.
 
-The fewest tiles and the shortest side are different questions. At [25 tiles](perfect/search/order25/) there are two patterns. At [26](perfect/search/order26/) there are eight, and four fit on a square of side **2,402,400**. The [shortest possible side](docs/questions.md#how-small-can-a-perfect-square-be) across all counts remains open.
+At [25 tiles](perfect/search/order25/) the search finds two patterns. At [26](perfect/search/order26/) it finds eight. Four of those fit on a smaller square of side [2,402,400](perfect/solution26.csv). Scaling either the 24-tile or the 26-tile example gives infinitely many zeros of [OEIS A276523](docs/sequence.md). The [first zero](docs/questions.md#how-small-can-a-perfect-square-be) remains open.
 
 ## The original problem
 
 Cut an $n\times n$ square into at least two axis-parallel rectangles with positive integer side lengths, with no two congruent even after rotation. Let $M(n)$ be the least possible difference between the largest and smallest tile areas. **A perfect tiling gives $M(n)=0$. How small can the gap be when zero is impossible?**
 
-[22 research papers](papers/) · [Lean proofs for perfect tilings](perfect/lean/) · [Lean proof for spread one](lean/) · [Reproduce the results](verification/) · [Sources and credits](docs/sources.md)
+[22 research drafts](papers/) · [Lean proofs for perfect tilings](perfect/lean/) · [Lean proof for spread one](lean/)
 
 ### Infinitely many odd squares have score exactly one
 

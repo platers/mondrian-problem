@@ -1,7 +1,7 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,margin=1in,top=.92in,bottom=.94in]{geometry}
+\usepackage[letterpaper,margin=.96in,top=.87in,bottom=.87in]{geometry}
 \usepackage{amsmath,amsthm,amssymb,microtype,xcolor}
-\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\eps}{\varepsilon}
@@ -11,7 +11,7 @@
 \newcommand{\PP}{\mathbb P}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.6em}Keep the ordinary area as a coordinate\\[2pt]\large A four-fifths exponent for three exceptional rectangles}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 22 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -145,7 +145,7 @@ A rational normal curve through $D+3$ specified points on it is unique. To see t
 This proves that the degree of every remaining curve is at least five. Indeed degrees up to three have already been excluded, and degree four requires span at most four, covered by the two arguments above.
 
 \section{Counting integral points}
-Return to $T=1$, undoing the scaling of $T$ used in the geometry. Our points in the seven original coordinates $n,w_i,h_i$ are integral and have height at most $2N$. By \href{https://www.numdam.org/article/AST_1995__228__183_0.pdf\#page=2}{Pila's uniform affine estimate, Theorem A}, an irreducible affine curve of fixed degree $D$ in this space contains at most $O_{D,\eta}(N^{1/D+\eta})$ such points for every $\eta>0$. The bound is independent of its coefficients. A complex component not defined over the reals contributes only boundedly many real points by intersection with its conjugate.
+Return to $T=1$, undoing the scaling of $T$ used in the geometry. Our points in the seven original coordinates $n,w_i,h_i$ are integral and have height at most $2N$. By Pila's uniform affine estimate \cite{Pila}, an irreducible affine curve of fixed degree $D$ in this space contains at most $O_{D,\eta}(N^{1/D+\eta})$ such points for every $\eta>0$. The bound is independent of its coefficients. A complex component not defined over the reals contributes only boundedly many real points by intersection with its conjugate.
 
 For fixed $d$ and $k$ the number of components to consider is $O_\kappa(N^{3\kappa+o(1)})$, of degrees bounded in terms of $\kappa$. Summing over $N^{o(1)}$ counts, then over $0<|d|\le B$, and adding back the finite list of excluded counts costs at most
 \[
@@ -155,4 +155,7 @@ Let $\kappa,\eta$ be arbitrarily small. This proves Theorem~\ref{main}.
 
 \paragraph{Further questions.}
 The argument also shows that any family of contributing curves of bounded degree with unbounded tile counts must have span of dimension at least four and strictly smaller than the degree. Can such curves persist at all? The predicted count of prime sides is $B N^{o(1)}$. A second question is whether the normalized signed points permit an analogous interpolation for five exceptional rectangles.
+\begin{thebibliography}{9}
+\bibitem{Pila} J. Pila, \href{https://www.numdam.org/article/AST_1995__228__183_0.pdf}{Density of integral and rational points on varieties}, Ast\'erisque 228 (1995), 183--187, Theorem A.
+\end{thebibliography}
 \end{document}

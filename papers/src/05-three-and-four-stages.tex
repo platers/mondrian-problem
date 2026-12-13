@@ -6,7 +6,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.4em}Three and four stages of Mondrian cuts\\[2pt]\large The exponents $10/13$ and $2/3$}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 05 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -19,7 +19,7 @@ No two tiles may be congruent, even after rotation. The board is an $n$ by $n$ s
 \begin{theorem}
 The minimum spread in this three-stage model is $\Theta(n^{10/13})$.
 \end{theorem}
-Two stages give exponent $5/6$, as proved in the companion notes on strip tilings. With arbitrarily many stages, the exponent is $1/2$ by the companion paper on thin rectangles. These geometric restrictions matter. No corresponding power lower bound for the unrestricted problem is assumed.
+Two stages give exponent $5/6$, as proved in Paper 4 on strip tilings. With arbitrarily many stages, the exponent is $1/2$ by Theorem 1 of Paper 6. These geometric restrictions matter. No corresponding power lower bound for the unrestricted problem is assumed.
 
 \section{An explicit construction}
 Put $t=n^{1/13}$. The following scales describe the design, up to constant factors.
@@ -134,5 +134,5 @@ Finally split that band into $r$ distinct widths summing to $W_b$ by the consecu
 All band heights are different. Indeed the reduced denominator of $H/Z$ identifies $j$ for the binary places, while the low bits give denominator one. Equality at a binary place would require $sr=s'r'$ and $r,r'=O(\sqrt Z)$, so the large prime factors force $s=s'$ and then $r=r'$. Within a band the widths differ. Rotation is impossible because all heights are divisible by four and no width is. The bound follows from $Z^2\asymp n^{2/3}(\log n)^{2/3}$.
 \end{proof}
 
-The companion note \emph{A square-root exponent for the Mondrian problem} gives a matching lower exponent for four and five stages, a different four-stage construction on odd sides, and the full hierarchy for any fixed number of stages.
+Paper 6, \emph{A square-root exponent for the Mondrian problem}, gives a matching lower exponent for four and five stages, a different four-stage construction on odd sides, and the full hierarchy for any fixed number of stages.
 \end{document}

@@ -10,7 +10,7 @@
 \newcommand{\Q}{\mathbb Q}
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2.4em}Beyond a constant times the square root\\[2pt]\large A lower bound for arbitrary sequences of guillotine cuts}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 10 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -114,7 +114,7 @@ For ordinary integers $y\le H$ discard $y<L^{3/4}$ and $y_{\le Z}>L^{1/2}$. The 
           \sum_{m\le H,\ E(m)}\ \sum_{p^a\le H/m}\log p
                    \ll H\sum_{m\le H,\ E(m)}\frac1m
 \]
-by Chebyshev's estimate. Division by $U/4$ proves the lemma.
+by the estimate $\psi(x)=\sum_{p^a\le x}\log p\ll x$. Indeed $\psi(2m)-\psi(m)\le\log\binom{2m}{m}\le 2m\log 2$, by the factorial valuation formula. Summing at powers of two and using monotonicity gives the estimate. Division by $U/4$ proves the lemma.
 \end{proof}
 
 Thus all but $O(L T^4 U^{-0.008})=o(k)$ marks have a gap as in the lemma. It remains to show that very few marks in a cut tree can have one.
@@ -224,5 +224,5 @@ In all, at most $\lesssim k/z^{1/12}$ marks are eligible at this scale. The sum 
 The argument needs a cut tree. It does not give a comparable lower bound for unrestricted Mondrian tilings. A natural question is whether $G(n)/\sqrt n$ has a polylogarithmic upper bound, even along a subsequence.
 
 \paragraph{Inputs.}
-We use the elementary Chebyshev and Mertens estimates, see for example \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{A. V. Sutherland, MIT 18.785, lecture 18}, and the usual subpower divisor bound. The sign argument and the counting on trees are included in full.
+For the Mertens estimates see Theorem 18.3 of \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{A. V. Sutherland, MIT 18.785, lecture 18}. We also use the usual subpower divisor bound. The sign argument and the counting on trees are included in full.
 \end{document}

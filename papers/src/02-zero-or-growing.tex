@@ -16,7 +16,7 @@
 \setlist{nosep}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.4em}Zero or growing\\[2pt]\large A density gap for the Mondrian art problem}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 02 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -183,7 +183,7 @@ This criterion gives a convergent series. Writing $n=pm$ with $p=P^+(n)$, submul
  \prod_{q\le p,\ q\ {\rm prime}}\left(\sum_{a\ge0}\frac{2a+1}{q^a}\right)
  \ll \sum_p\frac{(\log(2p))^3}{p^2}<\infty.
 \]
-The finite unions of multiples of primitive sides approximate $Z$ in upper density by the tail of this series. Thus the natural density exists. The files \texttt{24.csv} and \texttt{26.csv} give perfect sides $4{,}435{,}200$ and $2{,}402{,}400$, verified by \texttt{check.py}. The density of their combined multiples is the sum of their reciprocals minus the reciprocal of their least common multiple, giving $1/1{,}601{,}600$.
+The finite unions of multiples of primitive sides approximate $Z$ in upper density by the tail of this series. Thus the natural density exists. The \href{https://github.com/platers/mondrian-problem/tree/main/verification/data}{coordinate files} \texttt{24.csv} and \texttt{26.csv} give perfect sides $4{,}435{,}200$ and $2{,}402{,}400$, verified by \texttt{check.py}. The density of their combined multiples is the sum of their reciprocals minus the reciprocal of their least common multiple, giving $1/1{,}601{,}600$.
 
 For the opposite direction, the following parity argument comes from the companion work on perfect tilings. Count tile corners as $4k=4+2t+4s$, where $t$ is the number of T-junctions (including the outer boundary), and $s$ the number of crossings. Stop straight interior seams at crossings but continue straight through T-junctions. The number of seams is $(t+4s)/2=k-1+s$. Every internal tile side belongs to exactly one seam. Since more than four tile sides are on the outer boundary, some seam uses fewer than four sides. Two would force congruence by equality of area. Thus one length is the sum of two others. At least one of the three is even, so $A$ and $n$ are even. This gives $\delta\le 1/2$. Strictness follows below. The mean estimate follows by Theorem~\ref{gap} on $[X/2,X)$.
 
@@ -210,7 +210,11 @@ The same liminf holds for the minimum over $2\le k\le7$.
 \begin{proof}
 Suppose there is an infinite sequence outside the family. Normalize to the unit square. Pass to a subsequence with fixed wall incidences and convergent positions and dimensions, using compactness. All limiting areas are $1/7$, so no tile degenerates. Disjoint interiors and full area persist. Even if wall segments join in the limit, the original network potential and flow equations hold by continuity. Lemma~\ref{stability} gives errors $O(d(P)/n^2)$ for normalized dimensions compared with their limits. The unscaled errors are therefore $o(1)$. Two congruent limit tiles would give two congruent integer tiles eventually, even if rotation is needed. Thus the limit is a real perfect Mondrian tiling.
 
-Dalfó, Fiol, López and Martínez-Pérez \cite[Secs.~2, 4.1, Table~2]{DFLM} exclude two through six tiles on any rectangle and classify the seven-tile real square up to symmetry. It is proper, since a rectangular block would be a smaller example. In their orientation, put $q=n/105$ and $p=\sqrt{19}\,q$. The limiting dimensions scaled by $n$ are given by this table:
+The limit has no proper rectangular block of two or more tiles. For two through five tiles this follows from Dalfó, Fiol, López and Martínez-Pérez \cite[Lemma~2.1 and Proposition~2.1]{DFLM}. Their Proposition~2.2 concerns a square. Here is a direct argument for a six-tile block of arbitrary aspect ratio.
+
+A full-width tile would leave at least one rectangle tiled by two through five pieces. Otherwise the other five tiles could not fit in the at most two remaining regions. Take the maximal horizontal segments of the subdivision, including the top and bottom, as vertices. Each tile joins the segments containing its top and bottom. Equal heights would force equal widths, so the graph has no parallel edges. Add an edge between top and bottom, possible since no tile spans the height (by the same argument with axes exchanged). Every interior segment has at least three incident tiles, since one on each side would give equal widths. Each boundary vertex also has degree at least three after the addition. A simple graph with seven edges and minimum degree three has at most four vertices, hence at most six edges, a contradiction.
+
+The classification of proper seven-tile squares in \cite[Proposition~4.1 and Table~2]{DFLM} now applies. In their orientation, put $q=n/105$ and $p=\sqrt{19}\,q$. The limiting dimensions scaled by $n$ are given by this table:
 \[
 \begin{array}{c|cc}
  i&w_i&h_i\\ \hline

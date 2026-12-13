@@ -12,7 +12,7 @@
 \DeclareMathOperator{\lcm}{lcm}
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2.4em}Two areas on a prime square\\[2pt]\large A 569-tile construction and the geometry forced by small spread}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 11 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -57,7 +57,7 @@ Require all $4q$ normalized widths across all arms to be distinct. Denote the le
 Suppose $K$ is nonsquare and $X/n\to1/\sqrt K$. The area difference cannot vanish. Two arm tiles cannot match in the same orientation relative to their arms, by the width condition. A rotated match would force $U/V$ to equal a quotient of fixed rational lengths. This is eventually impossible as the limit of $U/V$ is irrational.
 
 \paragraph{A finite certificate for $q=142$.}
-The source file \texttt{arm142.txt} has four expressions, one per line. The symbol \texttt{x} is a singleton, \texttt{0} the 24-piece unit pattern, and \texttt{!} transposes the following pattern. For patterns $A,B$ of sizes $a,b$, the expression $(A,B)$ joins them left to right with relative widths $a/(a+b),b/(a+b)$. This preserves the equal-area property. The four resulting denominators, with rows in file order, are
+The source file \texttt{arm142.txt} has four expressions, one per line. The symbol \texttt{x} is a singleton, \texttt{0} the \href{https://github.com/platers/mondrian-problem/blob/main/perfect/solution24.csv}{24-piece pattern} rescaled to the unit square, and \texttt{!} transposes the following pattern. For patterns $A,B$ of sizes $a,b$, the expression $(A,B)$ joins them left to right with relative widths $a/(a+b),b/(a+b)$. This preserves the equal-area property. The four resulting denominators, with rows in file order, are
 \begin{center}
 \begin{tabular}{crr}
 \toprule
@@ -229,6 +229,6 @@ represent $1$ or $-1$. Such a representation would give infinitely many two-area
 
 \begin{thebibliography}{9}
 \bibitem{Mat} K. Matomäki, \href{https://doi.org/10.1017/S030500410900245X}{The distribution of $\alpha p$ modulo one}, Math. Proc. Cambridge Philos. Soc. 147 (2009), 267--283. \href{https://users.utu.fi/ksmato/wp-content/uploads/sites/1432/2025/04/alphapmod1.pdf}{Author's copy}, Theorem 1.
-\bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/download.html}{PARI/GP 2.19.1}, function \texttt{primecert}. The certificate format is documented under \texttt{primecert} in the user manual.
+\bibitem{pari} The PARI Group, \href{https://pari.math.u-bordeaux.fr/download.html}{PARI/GP 2.19.1}, function \texttt{primecert}. The certificate format is documented in the \href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/Arithmetic_functions.html\#primecert}{user manual entry for \texttt{primecert}}.
 \end{thebibliography}
 \end{document}

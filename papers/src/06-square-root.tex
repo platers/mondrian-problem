@@ -11,7 +11,7 @@
 \DeclareMathOperator{\sinc}{sinc}
 \setlength{\emergencystretch}{1.8em}
 \title{\vspace{-2.4em}A square-root exponent for the Mondrian problem\\[2pt]\large Thin rectangles on every integer square}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 06 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -21,6 +21,7 @@ We propose a uniform construction of integer Mondrian tilings with area spread a
 \end{abstract}
 
 Let $M(n)$ be the smallest area spread in a tiling of an $n$ by $n$ square by at least two axis-parallel rectangles with integer sides, no two congruent even after rotation. A guillotine cut spans a current rectangle. Write $G(n)$ for the minimum using these cuts, and $G_j(n)$ if at most $j$ stages are allowed. Each stage permits any number of parallel cuts in each current region. The direction alternates, and regions can skip stages.
+Garrison, Seiler and Semchankau \cite[Theorem~2.2]{GSS} obtained $M(n)\le 10n^{5/6}$ for all sufficiently large $n$. We improve the upper exponent to $1/2$. Our matching lower exponent requires the guillotine restriction. Paper 10 strengthens that lower bound by a logarithmic factor.
 \begin{theorem}\label{main}
 For all sides tending to infinity,
 \[
@@ -406,11 +407,12 @@ Indeed the last prime factor lies between two and $n^\sigma$. The earlier mean e
 \end{proof}
 
 \section{Consequences and the remaining gap}
-The construction gives $M(n)\le n^{1/2+o(1)}$ even on primes. This rules out an unrestricted worst-case exponent of $2/3$. Together with the elementary aspect-ratio lower bound in \emph{Alternating cuts}, it implies that for every large side every optimal tiling has a tile of aspect ratio greater than two. In any guillotine tiling achieving $n^{1/2+o(1)}$ spread, the last cut forces a tile of aspect ratio at least $n^{1/2-o(1)}$, by the divisor bound and the common side of length at most the spread.
+The construction gives $M(n)\le n^{1/2+o(1)}$ even on primes. This rules out an unrestricted worst-case exponent of $2/3$. Together with the elementary aspect-ratio lower bound in Paper 1, \emph{Alternating cuts},, it implies that for every large side every optimal tiling has a tile of aspect ratio greater than two. In any guillotine tiling achieving $n^{1/2+o(1)}$ spread, the last cut forces a tile of aspect ratio at least $n^{1/2-o(1)}$, by the divisor bound and the common side of length at most the spread.
 
 A construction beating the square-root exponent by a fixed power must avoid every shared whole side. We do not know whether this can be done on all primes. The bound for fixed stages also leaves a question. For $j=2h+4$ or $2h+5$ with $h\ge1$, the lower limit is $\gamma_h$ while the uniform upper exponent is $\beta_h$. The cost of choosing compatible first rows may depend on the side length.
 
 \begin{thebibliography}{9}
+\bibitem{GSS} T. Garrison, C. Seiler and A. Semchankau, \href{https://arxiv.org/abs/2609.01998}{New upper bounds on the Mondrian art problem}, September 2026.
 \bibitem{Mertens} A. V. Sutherland, \href{https://math.mit.edu/classes/18.785/2019fa/LectureNotes18.pdf}{MIT 18.785, lecture 18}, Fall 2019, Theorem 18.3.
 \end{thebibliography}
 \end{document}

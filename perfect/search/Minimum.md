@@ -49,7 +49,7 @@ Just two tiles force the side length. Tile 1 has width 1/21. Tile 12 has width 2
 
 ## Repeating the checks
 
-Run the previous stages using the linked instructions. Then, from this folder with plantri 5.8 built as in [the earlier stage](README.md), run
+To check just the input counts and digests, see the [graph input check](../../verification/#perfect-tilings). For the full computation run the previous stages using the linked instructions. Then, from this folder with plantri 5.8 built as in [the earlier stage](README.md), run
 
 ```sh
 c++ -O3 -std=c++17 layout24.cpp -o layout24

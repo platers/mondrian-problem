@@ -8,7 +8,7 @@
 \newcommand{\pos}[1]{\left(#1\right)_+}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.4em}The sharp constant for Mondrian strip tilings}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 04 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -17,7 +17,7 @@
 In a two-stage strip tiling, parallel cuts divide an integer square into strips. Perpendicular cuts divide each strip into rectangles. No two tiles may be congruent, even after rotation. We determine the optimal leading constant for the area spread in this model. Equal-width strips may occur several times, even with different tile counts. The constant is given by a one-variable maximum, with a short integer-arithmetic certificate enclosing its value. This is a proposed proof for review.
 \end{abstract}
 
-Write $D_{\rm str}(n)$ for the minimum difference between the largest and smallest areas in such a tiling of an $n$ by $n$ square with at least two tiles. All lengths are positive integers. A strip can be one tile. Garrison, Seiler and Semchankau \cite{GSS} give an upper bound of $10n^{5/6}$ for large $n$ by strips. The expectation that the exponent is best possible for strips appears in \cite{MSE}. The companion note \emph{Alternating cuts} gives a short order-of-magnitude proof. Here we track the constant.
+Write $D_{\rm str}(n)$ for the minimum difference between the largest and smallest areas in such a tiling of an $n$ by $n$ square with at least two tiles. All lengths are positive integers. A strip can be one tile. Garrison, Seiler and Semchankau \cite{GSS} give an upper bound of $10n^{5/6}$ for large $n$ by strips. The expectation that the exponent is best possible for strips appears in \cite{MSE}. Paper 1, \emph{Alternating cuts}, gives a short order-of-magnitude proof. Here we track the constant.
 \begin{theorem}
 \[
         D_{\rm str}(n)=(C_*+o(1))n^{5/6},
@@ -134,6 +134,6 @@ The script sums the mesh exactly in blocks. On the integer grid it separates the
 
 \begin{thebibliography}{9}
 \bibitem{GSS} T. Garrison, C. Seiler and A. Semchankau, \href{https://arxiv.org/abs/2609.01998}{New upper bounds on the Mondrian art problem}, September 2026.
-\bibitem{MSE} E. Pegg Jr. and contributors, \href{https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect}{Mondrian art problem upper bound for defect}, 2026 answers.
+\bibitem{MSE} user1778080, \href{https://math.stackexchange.com/a/5149030}{answer to E. Pegg Jr., Mondrian art problem upper bound for defect}, Mathematics Stack Exchange, 10 September 2026.
 \end{thebibliography}
 \end{document}

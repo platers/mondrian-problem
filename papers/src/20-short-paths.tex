@@ -9,7 +9,7 @@
 \DeclareMathOperator{\rank}{rank}
 \setlength{\emergencystretch}{1.7em}
 \title{\vspace{-2.5em}Short paths around a long wall\\[2pt]\large A connectivity obstruction for the original Mondrian problem}
-\author{Research draft \quad$\cdot$\quad 13 December 2026}
+\author{\small Draft 20 $\cdot$ 13 December 2026 $\cdot$ \href{https://github.com/platers/mondrian-problem/blob/main/papers/README.md}{Papers and code} $\cdot$ Developed with OpenAI Codex}
 \date{}
 \begin{document}
 \maketitle
@@ -34,7 +34,7 @@ A forest of pairs means there is no cycle made of the selected pairs as abstract
 Paper 19 uses the rank of a pairing of widths and heights to force many large seams in any such drawing. We use the same pairing, now imposing every short signed relation at once. First we bound the number of disjoint short representations of a common nonzero length. That bound cannot apply directly to seams on the same line. We show separately that many short connections between such seams eliminate their contribution to the rank.
 
 \section{The input from varying prime factors}
-Set $L=\log X$ for sides $X\le n<2X$. All exceptions in the proofs are $o(X/L)$ prime sides. We use Lemma 1 of Paper 19 and its factor variation lemma. Retain all but $q\le k/L^{\delta_0}$ tiles, using at most
+Set $L=\log X$ for sides $X\le n<2X$. All exceptions in the proofs are $o(X/L)$ prime sides. We use Lemmas 2 and 3 of Paper 19. Retain all but $q\le k/L^{\delta_0}$ tiles, using at most
 \[
          R=\exp\!\left(O_a\!\left(\frac{\log L}{\log\log L}\right)\right)
 \]
@@ -43,7 +43,7 @@ distinct areas, for $\delta_0>0$. Also $L^{3/4}\le k\le L^{20}$. Use any fixed s
       \rank\left(\sum_i w_i h_i\ \text{on }U\times V\right)
                 \ge (k-q)L^{-2\sigma-o(1)} .
 \end{equation}
-Indeed Section 4 of Paper 19 proves this lower bound by varying prime factors and comparing groups of widths with different growth rates. Its proof only requires the generic solution from that paper's Lemma 2, which allows any collection of these short equations. The upper bound from seam counting is not used in \eqref{lower}.
+Indeed Section 4 of Paper 19 proves this lower bound by varying prime factors and comparing groups of widths with different growth rates. Its proof only requires the generic solution from that paper's Lemma 3, which allows any collection of these short equations. The upper bound from seam counting is not used in \eqref{lower}.
 
 We need a second use of the factor lemma with an independently chosen, much smaller loss. Put
 \[
@@ -73,7 +73,7 @@ For either graph orient edges in increasing order of the perpendicular coordinat
 \[
              T=\lfloor L^\beta/4\rfloor .
 \]
-Use only retained edges. In each connected component choose a Gomory--Hu tree for unit edge capacities, keeping singletons. The \href{https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec6-Gomory-Hu.pdf}{cut tree theorem} gives a tree on the same vertices such that for every tree edge its fundamental cut in the graph is a minimum edge cut between the two endpoints. Its weight is this cut size. In particular endpoints of edges heavier than $T$ have more than $T$ edge-disjoint paths by the integral max-flow min-cut theorem.
+Use only retained edges. In each connected component choose a Gomory--Hu tree for unit edge capacities, keeping singletons. The \href{https://doi.org/10.1137/0109047}{Gomory--Hu theorem} (R. E. Gomory and T. C. Hu, \emph{Multi-Terminal Network Flows}, 1961), in the form of \href{https://cse.iitkgp.ac.in/~palash/Courses/2025SelectedTopicsInAlgorithms/Files/lec6-Gomory-Hu.pdf}{Definition 1 in Lecture 6} (Z. Friggstad, notes by M. Rahgoshay, 2016), gives a tree on the same vertices such that for every tree edge its fundamental cut in the graph is a minimum edge cut between the two endpoints. Its weight is this cut size. In particular endpoints of edges heavier than $T$ have more than $T$ edge-disjoint paths by the integral max-flow min-cut theorem.
 
 In $G_H$ assign the formal widths as flows on retained edges. The signed divergence at each vertex is the difference between outgoing and incoming values. For $G_V$ use formal heights. Mark the two boundary vertices and all endpoints of deleted edges, at most $2q+2$ vertices per graph. At every unmarked vertex the actual divergence vanishes. Root the component trees arbitrarily. For an edge of weight at most $T$, take the subtree away from its root. The total formal divergence on this subtree is the signed sum on the fundamental cut. If the subtree contains no marked vertices the sum is a true zero relation of length at most $T$ and vanishes on $U$ or $V$. Furthermore two such subtrees with the same marked subset have equal sums, because subtracting gives a true relation of length at most $2T$.
 

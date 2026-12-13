@@ -1,6 +1,6 @@
 # The 24-tile perfect Mondrian
 
-**A square can be tiled by 24 integer rectangles of equal area, all different even after rotation.** The same is possible for every larger tile count. An exhaustive graph search excludes smaller counts and gives exactly one pattern at 24, up to rotation, reflection and scaling.
+**A square can be tiled by 24 integer rectangles of equal area, all different even after rotation.** The [Lean construction](lean/Counts.lean) works for every count from 24 onward. A separate [graph search](search/Minimum.md) excludes smaller counts and finds one pattern at 24, up to rotation, reflection and scaling.
 
 [How to draw it](Three.md) · [Coordinates](solution24.csv) · [Check the drawing](check.py) · [Lean proofs](lean/) · [Search argument](search/Minimum.md) · [All results](../RESULTS.md)
 
@@ -52,7 +52,7 @@ The [26-piece drawing](square26.svg) fits on a smaller square than the 24-piece 
 
 ## Reproduce the evidence
 
-From the repository root with Python 3.11 or newer, run `python3 -B perfect/check.py`. It verifies every pair of tiles and compares both rational constructions with the CSV, the SVG and the offline drawings. Leave assertions enabled.
+From the repository root with Python 3.11 or newer, run `make witness`. It verifies every pair of tiles and compares both rational constructions with the CSV, the SVG and the offline drawings. Leave assertions enabled.
 
 | Command from the repository root | What it checks |
 | --- | --- |
