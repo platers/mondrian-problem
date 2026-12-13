@@ -26,4 +26,8 @@ for k in (768, 1280, 14080, 1408, 12672, 1584, 11088, 1848,
 assert min(depth) == max(depth) == n and len(sides) == 48
 ```
 
-[Further results](RESULTS.md)
+[Gordon Hamilton](https://mathpickle.com/project/mondrian-art-puzzles/) introduced the Mondrian puzzle in 2015. That same year, Bernardo Recamán Santos [asked whether an equal-area integer solution exists](https://mathoverflow.net/questions/220567/tiling-a-square-with-rectangles).
+
+This construction was found using GPT 6.3 Astra.
+
+[Earlier work and acknowledgments](docs/sources.md) · [Further results](RESULTS.md)
