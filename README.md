@@ -1,14 +1,14 @@
-# A perfect Mondrian in 24 rectangles
+# Solving the Perfect Mondrian Problem
 
-**Can you divide a square into two or more rectangles of equal area so that no two match, even after rotation?**
+**Can you dissect a square into two or more non-congruent integer rectangles of equal area?**
 
-Every rectangle must have integer side lengths and its edges must run parallel to the sides of the square. For example, a 2 × 6 rectangle can appear alongside a 3 × 4 rectangle, but a 6 × 2 would repeat the 2 × 6.
+Every rectangle must have positive integer side lengths and edges parallel to the sides of the square, with no two rectangles congruent even after rotation. For example, a 2 × 6 rectangle can appear alongside a 3 × 4 rectangle, but a 6 × 2 would repeat the 2 × 6.
 
-**Yes.** The 4,435,200 × 4,435,200 square below contains 24 rectangles, each of area 819,624,960,000. All 48 widths and heights are distinct.
+**Yes — in 24 rectangles, the unique minimum.** The 4,435,200 × 4,435,200 *perfect Mondrian square* below (defect/score 0) is partitioned into 24 equal-area rectangles, each of area 819,624,960,000. Because all areas are equal, non-congruence is equivalent to all 48 widths and heights being distinct.
 
-<a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The 24 equal-area rectangles"></a>
+<a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The unique 24-rectangle perfect Mondrian square"></a>
 
-Each width is given in units of 275. Place each tile in the leftmost gap on the first unfinished row, starting at the top. This Python 3 script checks the tiling and prints [`x y width height`](perfect/solution24.csv) for each tile.
+Every horizontal width is a multiple of 275 (the horizontal GCD), so each width below is given in units of 275. Place each tile in the leftmost gap on the first unfinished row, starting at the top. This Python 3 script verifies the tiling and prints [`x y width height`](perfect/solution24.csv) for each tile.
 
 ```python
 n = 4_435_200

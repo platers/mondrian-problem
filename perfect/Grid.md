@@ -16,7 +16,7 @@ So the two extra pieces cut the required side to **13/24** of its original lengt
 
 ## Just two tiles set the grid
 
-Keep the numbering of the [24-piece drawing](square24.svg). Stretch it to any rectangle of width X and height Y. The dimensions below are fractions of that rectangle.
+Keep the numbering of the [24-piece drawing](square24-numbered.svg). Stretch it to any rectangle of width X and height Y. The dimensions below are fractions of that rectangle.
 
 | Tile | Fraction of X | Fraction of Y |
 |---|---:|---:|

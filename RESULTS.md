@@ -17,9 +17,9 @@ At [25 tiles](perfect/search/order25/) the search finds two patterns. At [26](pe
 
 ## The original problem
 
-Cut an $n\times n$ square into at least two axis-parallel rectangles with positive integer side lengths, with no two congruent even after rotation. Let $M(n)$ be the least possible difference between the largest and smallest tile areas. **A perfect tiling gives $M(n)=0$. How small can the gap be when zero is impossible?**
+Cut an $n\times n$ square into at least two axis-parallel rectangles with positive integer side lengths, with no two congruent even after rotation. Let $M(n)$ be the **score** (also called the **defect** or **spread**): the least possible difference between the largest and smallest tile areas. **A perfect Mondrian square gives $M(n)=0$. How small can the score be when zero is impossible?**
 
-[22 research drafts](papers/) · [Lean proofs for perfect tilings](perfect/lean/) · [Lean proof for spread one](lean/)
+[22 research drafts](papers/) · [Lean proofs for perfect tilings](perfect/lean/) · [Lean proof for score one](lean/)
 
 ### Infinitely many odd squares have score exactly one
 
@@ -35,9 +35,9 @@ The following bounds are **research drafts for independent review**. The program
 
 | Question | Proposed result |
 | --- | --- |
-| Can every square be tiled with small spread? | **Yes.** $M(n) \le n^{1/2+o(1)}$ for every sufficiently large $n$. The construction uses long, thin rectangles. [Proof](papers/06-square-root.pdf) · [Quantitative bound](papers/16-quantitative.pdf) |
-| Can a fixed constant bound all scores? | **No.** For almost all primes $p$, the score exceeds $(\log p)^{0.1865}$. The same lower bound holds on almost every nonperfect side. [Density argument](papers/02-zero-or-growing.pdf) · [Improved exponent](papers/18-central-divisors.pdf) |
-| How common is score zero? | The sides with $M(n)=0$ have a positive natural density. For every fixed $b$, the sides with $M(n)\le b$ have **exactly that same density**. In particular, spread one occurs infinitely often but on a set of density zero. [Proof](papers/02-zero-or-growing.pdf) · [Numerical density bounds](perfect/density/) |
+| Can every square be tiled with small score? | **Yes.** $M(n) \le n^{1/2+o(1)}$ for every sufficiently large $n$. The construction uses long, thin rectangles. [Proof](papers/06-square-root.pdf) · [Quantitative bound](papers/16-quantitative.pdf) |
+| Can a fixed constant bound all scores? | **No.** For almost all primes $p$, the score exceeds $(\log p)^{0.1865}$. The same lower bound holds on almost every non-perfect side. [Density argument](papers/02-zero-or-growing.pdf) · [Improved exponent](papers/18-central-divisors.pdf) |
+| How common is score zero? | The sides with $M(n)=0$ have a positive natural density. For every fixed $b$, the sides with $M(n)\le b$ have **exactly that same density**. In particular, score one occurs infinitely often but on a set of density zero. [Proof](papers/02-zero-or-growing.pdf) · [Numerical density bounds](perfect/density/) |
 | Is the square-root exponent sharp for guillotine cuts? | **Yes.** When every cut crosses a whole current rectangle, the optimum is $n^{1/2+o(1)}$ on every side. Its ratio to $\sqrt n$ tends to infinity. [Lower bound](papers/10-guillotine-lower-bound.pdf) |
 | Does Pegg’s bound hold for every side? | **Yes.** $M(n)\le \lceil n/\log n\rceil+3$ for all $n\ge3$. The additive constant is sharp at $n=10$. Already $M(n)< n/\log n$ for every $n\ge113$. [Proof](papers/07-pegg.pdf) · [Computer checks](verification/#peggs-bound) |
 
@@ -51,7 +51,7 @@ $$
 
 **Conjecture.** $W(X)=X^{1/2+o(1)}$. Even a power lower bound on infinitely many primes would be a substantial step.
 
-A simple argument explains why the layout matters. If two rectangles of common height $h$ have distinct integer widths, their areas differ by at least $h$. In a tiling of spread $D$, this gives $h\le D$ and bounds every tile area by $(n+1)D$. Each integer area has only $n^{o(1)}$ factor pairs, so there are at most $(D+1)n^{o(1)}$ tiles. Covering the square forces $D\ge n^{1/2-o(1)}$. The last guillotine cut always gives such a pair. General tilings can avoid every such pair.
+A simple argument explains why the layout matters. If two rectangles of common height $h$ have distinct integer widths, their areas differ by at least $h$. In a tiling of score $D$, this gives $h\le D$ and bounds every tile area by $(n+1)D$. Each integer area has only $n^{o(1)}$ factor pairs, so there are at most $(D+1)n^{o(1)}$ tiles. Covering the square forces $D\ge n^{1/2-o(1)}$. The last guillotine cut always gives such a pair. General tilings can avoid every such pair.
 
 [More on unrestricted layouts](papers/19-long-walls.pdf) · [Open questions](docs/questions.md)
 
@@ -59,8 +59,8 @@ A simple argument explains why the layout matters. If two rectangles of common h
 
 ![Three verified drawings, from six tiles on a ten-by-ten board to 569 tiles on a 1,032-digit prime square](docs/boards.svg)
 
-* **Eleven is the first fixed tile count allowing sublinear spread along an infinite sequence of prime sides.** The fixed-count papers also give the exact lower limits 280, 320, 23,040, 2,352 and 258,720 for seven through eleven tiles on integer squares. [Paper 3](papers/03-fixed-counts.pdf) · [Paper 9](papers/09-frequency.pdf)
-* **A 1,032-digit prime square has a 569-tile drawing with spread below the twenty-fifth root of its side.** In the rightmost drawing above, only the red center has a different area. The checker verifies the integer geometry and primality. A single example gives no asymptotic conclusion about typical primes. [Construction](papers/11-two-areas.pdf) · [Certificate](verification/data/spiral1032.json)
+* **Eleven is the first fixed tile count allowing sublinear score along an infinite sequence of prime sides.** The fixed-count papers also give the exact lower limits 280, 320, 23,040, 2,352 and 258,720 for seven through eleven tiles on integer squares. [Paper 3](papers/03-fixed-counts.pdf) · [Paper 9](papers/09-frequency.pdf)
+* **A 1,032-digit prime square has a 569-tile drawing with score below the twenty-fifth root of its side.** In the rightmost drawing above, only the red center has a different area. The checker verifies the integer geometry and primality. A single example gives no asymptotic conclusion about typical primes. [Construction](papers/11-two-areas.pdf) · [Certificate](verification/data/spiral1032.json)
 
 ## Check the results
 

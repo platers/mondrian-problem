@@ -1,6 +1,6 @@
 # Three ways to draw the 24 rectangles
 
-[Perfect tilings](README.md) · [Numbered drawing](square24.svg) · [Coordinates](solution24.csv)
+[Perfect tilings](README.md) · [Numbered drawing](square24-numbered.svg) · [Coordinates](solution24.csv)
 
 The two interactive drawings run locally in a browser. Open `Start.html` for the 3 × 8 construction or `Build.html` for the unit square. The steps use different orders and lead to exactly the same coordinates.
 

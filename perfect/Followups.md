@@ -2,9 +2,9 @@
 
 A **perfect** square here uses at least two rectangles. All side lengths are positive integers. The tiles cover the square, have equal area, and differ in shape even after turning them.
 
-**The minimum is 24 pieces.** Each tile covers one twenty-fourth of this square, including the thin red strip at the left. No two of the 48 sides have the same length.
+**The minimum is 24 pieces.** Each tile covers one twenty-fourth of this square, including the thin warm-gray strip at the left. No two of the 48 sides have the same length.
 
-![The 24 pieces in order](square24.svg)
+![The 24 equal-area rectangles](square24.svg)
 
 [Draw the minimum](Start.html) · [Why the dimensions are forced](Three.md) · [Certificate order](Build.html) · [Exact fractions](third.py) · [Coordinates](solution24.csv) · [Lean certificate](lean/Minimum.lean) · [All larger counts](lean/Counts.lean)
 
@@ -22,7 +22,7 @@ A **perfect** square here uses at least two rectangles. All side lengths are pos
 
 **At 25 pieces the exact minimum is 110,880,000.** [Both possible patterns](search/order25/README.md) require this same side. **At 26 pieces the exact minimum is 2,402,400.** Every solution consists of two strips and the 24-piece core. There are eight possibilities up to symmetry and scale. Four require side 2,402,400 and the other four require 2,882,880,000. The [exhaustive search](search/order26/README.md) leaves no other patterns. A smaller square needs at least 27 pieces.
 
-At 27 pieces, [all 16 reducible drawings](search/order26/README.md) need a side of at least 32,432,400. A 27-piece improvement would have to be irreducible.
+At 27 pieces, [all 16 compound (reducible) drawings](search/order26/README.md) need a side of at least 32,432,400. A 27-piece improvement would have to be simple (irreducible).
 
 **Only one case remains below 7,560.** The [first gap proof](Gap.md) uses a clash between divisibility by 3 and 25 at 5,220. The [next stage](small-sides/gap/README.md) covers the other cases below 6,720. The [later exclusions](small-sides/join/) leave just [5,040 with 42 tiles](small-sides/5040/README.md), still unresolved.
 

@@ -1,6 +1,6 @@
-# The 24-tile perfect Mondrian
+# The 24-tile perfect Mondrian square
 
-**A square can be tiled by 24 integer rectangles of equal area, all different even after rotation.** The [Lean construction](lean/Counts.lean) works for every count from 24 onward. A separate [graph search](search/Minimum.md) excludes smaller counts and finds one pattern at 24, up to rotation, reflection and scaling.
+**A square can be dissected into 24 non-congruent integer rectangles of equal area.** The [Lean construction](lean/Counts.lean) works for every count from 24 onward. A separate [graph search](search/Minimum.md) excludes smaller counts and finds one pattern at 24, up to rotation, reflection and scaling.
 
 [How to draw it](Three.md) · [Coordinates](solution24.csv) · [Check the drawing](check.py) · [Lean proofs](lean/) · [Search argument](search/Minimum.md) · [All results](../RESULTS.md)
 
@@ -8,7 +8,7 @@
   <a href="square24.svg"><img src="square24.svg" width="480" alt="The 24 equal-area rectangles"></a>
 </p>
 
-The square has side **4,435,200**. Each piece covers **819,624,960,000** unit cells. All 48 lengths are different. In the [coordinate file](solution24.csv), $x$ increases to the right and $y$ increases downwards from the top left. The diagram uses the same tile numbers.
+The square has side **4,435,200**. Each piece covers **819,624,960,000** unit cells. All 48 side lengths are distinct. In the [coordinate file](solution24.csv), $x$ increases to the right and $y$ increases downwards from the top left. Hover any tile in the SVG — or open the [numbered diagram](square24-numbered.svg) — to see its tile number and exact dimensions.
 
 ## Draw it by hand
 
@@ -43,7 +43,7 @@ The [26-piece drawing](square26.svg) fits on a smaller square than the 24-piece 
 | The side and tile area each have at least three distinct prime divisors. | [Row coloring](factors/) · [Lean](lean/TwoPrimes.lean) |
 | For every prime tile count $p\ge29$, the side is at least $360p$. | [Argument](Prime.md) · [Lean](lean/PrimeBound.lean) |
 | The set of perfect sides has natural density $\delta$ with $1/1{,}561{,}000 < \delta < 0.013421$. | [Convergence and computation](density/) · [20 base sizes](assembly/bases.csv) |
-| Infinitely many perfect tilings have no proper rectangle made of two or more whole tiles. | [Construction and finite certificate](infinite/) · [Catalogue](catalogue/) |
+| Infinitely many *simple* (irreducible) perfect tilings have no proper rectangle made of two or more whole tiles. | [Construction and finite certificate](infinite/) · [Catalogue](catalogue/) |
 | Every perfect square needs at least eleven internal horizontal strokes and eleven vertical ones. | [Search and definition of a stroke](search/walls/) |
 | Five base sizes describe every side obtainable by adding strips to the 24-tile pattern. The least is 2,402,400. | [Five sizes](extensions/Spectrum.md) · [Lean](lean/StripSpectrum.lean) |
 | Without a spanning tile, the first possible proper rectangular block occurs at 42 pieces. | [Frame search](extensions/frames/) · [Examples in Lean](lean/Inset.lean) |
