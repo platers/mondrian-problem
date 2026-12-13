@@ -5,7 +5,7 @@
 [How to draw it](Three.md) · [Coordinates](solution24.csv) · [Check the drawing](check.py) · [Lean proofs](lean/) · [Search argument](search/Minimum.md) · [All results](../RESULTS.md)
 
 <p align="center">
-  <a href="square24.svg"><img src="square24.svg" width="480" alt="The 24 equal-area rectangles, numbered in the same order as the coordinate file"></a>
+  <a href="square24.svg"><img src="square24.svg" width="480" alt="The 24 equal-area rectangles"></a>
 </p>
 
 The square has side **4,435,200**. Each piece covers **819,624,960,000** unit cells. All 48 lengths are different. In the [coordinate file](solution24.csv), $x$ increases to the right and $y$ increases downwards from the top left. The diagram uses the same tile numbers.

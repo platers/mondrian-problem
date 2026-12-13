@@ -66,7 +66,7 @@ def check_drawings(tiles):
         assert Fraction(width)*N/3 == tile[2] and Fraction(height)*N/8 == tile[3]
     drawing = ElementTree.parse(HERE / "square24.svg")
     rects = [r for r in drawing.findall(".//{*}rect") if r.get("fill") != "none"]
-    assert [int(t.text) for t in drawing.findall(".//{*}text")] == list(range(1, 25))
+    assert [t.text.split(" · ")[0] for t in drawing.findall(".//{*}rect/{*}title")] == [f"Tile {i}" for i in range(1, 25)]
     for rect, tile in zip(rects, tiles, strict=True):
         for name, expected in zip(("x", "y", "width", "height"), tile):
             assert round(Fraction(rect.attrib[name])*N/1440) == expected
@@ -77,4 +77,4 @@ if __name__ == "__main__":
     assert stretch(three.tiles, 3, 8) == set(board) == stretch(third.pieces.values(), 1, 1)
     print(f"Side {N:,}. 24 tiles of area {A:,}. All 276 pairs separated, 48 distinct lengths.")
     check_drawings(board)
-    print("Both rational constructions, both offline viewers and the numbered SVG agree.")
+    print("Both rational constructions, both offline viewers and the SVG agree.")

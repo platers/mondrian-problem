@@ -6,7 +6,7 @@ Every rectangle must have integer side lengths and its edges must run parallel t
 
 **Yes.** The 4,435,200 × 4,435,200 square below contains 24 rectangles, each of area 819,624,960,000. All 48 widths and heights are distinct.
 
-<a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The 24 rectangles, numbered as in the coordinate file"></a>
+<a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The 24 equal-area rectangles"></a>
 
 Each width is given in units of 275. Place each tile in the leftmost gap on the first unfinished row, starting at the top. This Python 3 script checks the tiling and prints [`x y width height`](perfect/solution24.csv) for each tile.
 
