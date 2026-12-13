@@ -1,0 +1,5 @@
+24 tiles, side 4435200 irreducible, largest aspect ratio 147/8
+30 tiles, side 252806400 irreducible, largest aspect ratio 98304/6125
+37 tiles, side 164102400 irreducible, largest aspect ratio 2368/81
+26 tiles, side 2402400 from two strips
+20 base sizes. Density of their multiples 51958299245755834464417741021089/81093556705589530937637668632166400000 or one in 1560743.09364954

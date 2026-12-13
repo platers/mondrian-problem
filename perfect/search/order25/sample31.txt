@@ -1,0 +1,3 @@
+79100 sample31
+c5f4216222cb8f8c1749d8fdcc33cbb44d48097189623f47157a0fba03df320b  sample31
+graphs 79100 roots 2056600 primes 2082859 lifts 821586 singular 26259 unresolved 0 lengths 2179589

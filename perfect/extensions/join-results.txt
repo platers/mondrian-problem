@@ -1,0 +1,30 @@
+0 24 16128 6600 4435200
+1 24 6600 16128 4435200
+2 25 6600 16800 4435200
+3 26 16800 6864 4435200
+4 27 6864 226800 57657600
+5 28 226800 64064 518918400
+6 29 64064 234900 518918400
+7 25 16128 6875 4435200
+8 26 6875 419328 110880000
+Cases with a possible common height below the bound
+0 2 repeated height fraction 1/10
+0 3 height multiple 171600 area multiple 2882880000 side multiple 2402400
+0 7 repeated height fraction 96/275
+1 2 repeated height fraction 11/96
+1 3 height multiple 2306304 area multiple 213102489600 side multiple 2882880
+1 5 height multiple 2306304 area multiple 205491686400 side multiple 4324320
+1 8 height multiple 419328 area multiple 2882880000 side multiple 2402400
+2 4 height multiple 453600 area multiple 3113510400 side multiple 4324320
+3 5 height multiple 192192 area multiple 43589145600 side multiple 4324320
+base 1 24 4435200 16128 6600 18480
+base 4 42 20490624000 381150 2257920 554400
+success 2402400 26 ['H(s,V(s,1))']
+boards 5098 eligible 1614 max tiles 451
+rectangles with at least two tiles 41885 joins of two such rectangles 18
+[(2402400, 26)]
+base 1 24 4435200 16128 6600 18480
+base 4 42 20490624000 381150 2257920 554400
+success 2402400 26 ['V(s,H(s,1t))', 'H(s,V(s,1))']
+boards 5098 eligible 1614 max tiles 451 subproblems 19692794
+[(2402400, 26)]

@@ -1,0 +1,12 @@
+../plantri -pa -e25 11
+36528 polytopes written to stdout; cpu=0.02 sec
+../plantri -pa -e25 12
+1556952 polytopes written to stdout; cpu=2.19 sec
+../plantri -pa -e25 13
+8085725 polytopes written to stdout; cpu=48.71 sec
+graphs 9679205 roots 241980125 primes 245414218 lifts 79212358 singular 3434085 unresolved 1
+1 k24-p23/output
+UNRESOLVED 13 bcde,aefc,abfd,acge,adhijkfb,bekc,dlh,egm,emlj,eik,ejf,gim,hli 2 5
+4e84109513baf030956d2b085795f6b7b9e82271b9682f5c22fef2b13d78b5d8  -
+3aac5ff3a061d283f0aaa55b10d88b29a35920c79e29822047a9f938e9dcd705  dyn.cpp
+graphs 16000 roots 400000 primes 405110 lifts 121788 singular 5110 unresolved 0 lengths 662328

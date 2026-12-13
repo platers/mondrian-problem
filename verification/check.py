@@ -29,7 +29,11 @@ def pell(p,q,k):
 if __name__ == '__main__':
     if not __debug__: raise SystemExit("Run without -O")
     for k,n in ((24,4435200),(26,2402400),(30,252806400),(37,164102400),(42,1366041600),(39,5114459750400)):
-        with (Path(__file__).resolve().parent / "data" / f"{k}.csv").open() as f:
+        root = Path(__file__).resolve().parent
+        paper = root / "data" / f"{k}.csv"
+        original = root.parent / "perfect" / ("solution.csv" if k == 42 else f"solution{k}.csv")
+        assert paper.read_text() == original.read_text(), f"Coordinate mismatch for {k} tiles"
+        with paper.open() as f:
             a=[tuple(int(row[c]) for c in ['x','y','width','height']) for row in csv.DictReader(f)]
         assert len(a)==k and check(n,a)==0
         print(f"Perfect. Side {n:,}, {k} tiles, {k*(k-1)//2} pairs checked.")

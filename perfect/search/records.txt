@@ -1,0 +1,34 @@
+72405 graph20-0/graphs
+2328ddeaff47b1cfed026e47e7d1bfa7f5e70ee9dfd24a94433e8b0ee7ea447d  graph20-0/graphs
+96d077ac58461276483f8c87fcaea59020d8c11acfd40aa95a0707ae214a6fed  graph20-0/hits
+72405 graph20-29/graphs
+2328ddeaff47b1cfed026e47e7d1bfa7f5e70ee9dfd24a94433e8b0ee7ea447d  graph20-29/graphs
+96d077ac58461276483f8c87fcaea59020d8c11acfd40aa95a0707ae214a6fed  graph20-29/hits
+72405 graph20-0/graphs
+graphs 72405 roots 1520505 primes 1546375 lifts 604939 singular 25870 unresolved 0
+374 graph20-0/hits
+72405 graph20-29/graphs
+graphs 72405 roots 1520505 primes 1545094 lifts 704592 singular 24589 unresolved 0
+374 graph20-29/hits
+377049 graph21-0/graphs
+2bca1742c1689ba7b9e743ae40a38e1f103e19baf30413b8426d870e59fa092e  graph21-0/graphs
+27dc6f4b4a8d09e19d18a2a2b4997e99be38a69650a2b1c0370a7bb147764ccb  graph21-0/hits
+377049 graph21-29/graphs
+2bca1742c1689ba7b9e743ae40a38e1f103e19baf30413b8426d870e59fa092e  graph21-29/graphs
+27dc6f4b4a8d09e19d18a2a2b4997e99be38a69650a2b1c0370a7bb147764ccb  graph21-29/hits
+377049 graph21-0/graphs
+graphs 377049 roots 8295078 primes 8426154 lifts 3035685 singular 131076 unresolved 0
+871 graph21-0/hits
+377049 graph21-29/graphs
+graphs 377049 roots 8295078 primes 8421288 lifts 3692163 singular 126210 unresolved 0
+871 graph21-29/hits
+750b3540dae31069cfad9ebac34cea26f14fc47d166de8a257a22d078e20a0dd  graph22-23/graphs
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  graph22-23/hits
+750b3540dae31069cfad9ebac34cea26f14fc47d166de8a257a22d078e20a0dd  graph22-29/graphs
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  graph22-29/hits
+822788 graph22-23/graphs
+graphs 822788 roots 18924124 primes 19214699 lifts 6657920 singular 290575 unresolved 0
+0 graph22-23/hits
+822788 graph22-29/graphs
+graphs 822788 roots 18924124 primes 19213427 lifts 8335541 singular 289303 unresolved 0
+0 graph22-29/hits

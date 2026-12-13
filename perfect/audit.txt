@@ -1,0 +1,3 @@
+Passed 100 subset checks, 100 random tilings and one pinwheel.
+Independent candidate list matches all 68 pairs and their shape pools.
+Second line check. 7501 oriented sets, 1203 requiring pruning, no survivors.

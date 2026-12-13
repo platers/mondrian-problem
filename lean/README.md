@@ -14,7 +14,7 @@ Read the definitions in [Base.lean](Base.lean) and the two definitions and deduc
 
 ## Replay
 
-The [toolchain](lean-toolchain) pins Lean 4.24.0. The [Lake manifest](lake-manifest.json) pins mathlib and its dependencies. With [elan](https://github.com/leanprover/elan) installed, run `make lean` from the repository root. The equivalent commands in this directory are
+The [toolchain](lean-toolchain) pins Lean 4.24.0. The [Lake manifest](lake-manifest.json) pins mathlib and its dependencies. With [elan](https://github.com/leanprover/elan) installed, run `make lean-one` from the repository root. The equivalent commands in this directory are
 
 ```sh
 lake exe cache get $(awk '/^import Mathlib/ {print $2}' *.lean | sort -u)

@@ -19,6 +19,8 @@ jobs:
         run: cd verification/data && sha256sum --check SHA256SUMS
       - name: Replay the short certificates
         run: make check
+      - name: Replay both perfect tiling solvers on the seven retained graphs
+        run: make replay-search
       - name: Compare the README drawing with the witnesses
         run: make figure && git diff --exit-code -- docs/boards.svg
       - name: Compile the range checker and run a small interval

@@ -1,0 +1,30 @@
+Edges 6
+graphs 1 roots 6 primes 6 lifts 0 singular 0 unresolved 0
+Edges 7
+graphs 0 roots 0 primes 0 lifts 0 singular 0 unresolved 0
+Edges 8
+graphs 1 roots 8 primes 8 lifts 8 singular 0 unresolved 0
+Edges 9
+graphs 1 roots 9 primes 9 lifts 6 singular 0 unresolved 0
+Edges 10
+graphs 2 roots 20 primes 20 lifts 0 singular 0 unresolved 0
+Edges 11
+graphs 2 roots 22 primes 22 lifts 11 singular 0 unresolved 0
+Edges 12
+graphs 10 roots 120 primes 120 lifts 94 singular 0 unresolved 0
+Edges 13
+graphs 11 roots 143 primes 158 lifts 87 singular 15 unresolved 0
+Edges 14
+graphs 50 roots 700 primes 741 lifts 349 singular 41 unresolved 0
+Edges 15
+graphs 79 roots 1185 primes 1230 lifts 497 singular 45 unresolved 0
+Edges 16
+graphs 372 roots 5952 primes 6058 lifts 2298 singular 106 unresolved 0
+Edges 17
+graphs 671 roots 11407 primes 11734 lifts 4932 singular 327 unresolved 0
+Edges 18
+graphs 3417 roots 61506 primes 62426 lifts 19520 singular 920 unresolved 0
+Edges 19
+graphs 6692 roots 127148 primes 129241 lifts 36081 singular 2093 unresolved 0
+Edges 20
+graphs 34667 roots 693340 primes 705094 lifts 279811 singular 11754 unresolved 0

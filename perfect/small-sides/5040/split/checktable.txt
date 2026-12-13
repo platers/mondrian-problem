@@ -1,0 +1,8 @@
+10-0
+100 cases, 8600 lists, 49259935 masks, 16335438 retained, exact match
+5-0
+100 cases, 8600 lists, 55748511 masks, 28979062 retained, exact match
+10-17
+100 cases, 8600 lists, 24304813 masks, 11501605 retained, exact match
+5-17
+100 cases, 8600 lists, 42448905 masks, 21702468 retained, exact match

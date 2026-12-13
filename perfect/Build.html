@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One third, then half · The 24-piece Mondrian square</title>
+<style>
+* {box-sizing:border-box}
+:root {color-scheme:light;--ink:#161719;--line:#c8c6bb;--paper:#f6f4ed;--blue:#164794}
+body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main {max-width:1150px;margin:auto;padding:clamp(14px,3vw,42px)}
+header,nav,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header,.eyebrow,.row,footer {font-size:12px;letter-spacing:.07em;font-weight:600}
+header {border-bottom:2px solid var(--ink);padding:0 0 14px;margin-bottom:clamp(18px,3vw,32px)}
+header strong {font-size:13px;letter-spacing:.15em}
+article {display:grid;grid-template-columns:minmax(0,1.7fr) minmax(300px,1fr);gap:clamp(25px,4vw,62px);align-items:center}
+svg {display:block;width:100%;height:auto;aspect-ratio:1;background:#e6e4db}
+svg text {font:500 21px Arial,sans-serif;pointer-events:none}
+svg g[data-i]{cursor:pointer}
+#body{min-height:270px}
+h1 {font:normal clamp(36px,4.5vw,56px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:16px 0}
+p {margin:0 0 20px;line-height:1.6}
+.eyebrow {color:var(--blue);letter-spacing:.12em}
+#formula {font:normal clamp(23px,2.6vw,32px)/1.3 Georgia,serif;letter-spacing:-.015em;padding-block:15px;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+#actual {display:block;font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;margin-top:6px;color:#57574f}
+.row {margin-top:23px;font-variant-numeric:tabular-nums}
+input {margin:8px 0 14px;width:100%;accent-color:var(--ink);height:24px;cursor:pointer}
+button {font:500 15px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;border:1px solid var(--ink);background:transparent;color:inherit;border-radius:4px;cursor:pointer;min-height:44px;padding:10px 14px}
+button:disabled {opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c44a21;outline-offset:3px}
+nav {flex-wrap:nowrap;gap:10px}nav button:last-child{background:var(--ink);color:white;flex:1}
+button.small {font-size:13px;line-height:1;border:none;text-decoration:underline;text-underline-offset:4px;padding:0;min-height:27px}
+footer {margin-top:28px;padding-block:15px;border-top:1px solid var(--line);font-size:13px;letter-spacing:0;color:#57574f;font-weight:400}
+a {color:var(--blue);text-underline-offset:3px}
+@media (max-width:780px){svg text{font-size:25px}main{max-width:560px;padding:16px}article{grid-template-columns:1fr;gap:18px}#body{min-height:auto}
+h1{font-size:34px;margin:8px 0 12px}p{font-size:15px;margin:0 0 12px}header{margin-bottom:14px;padding-bottom:10px;font-size:11px}header strong{font-size:11px}
+#formula{font-size:23px;padding-block:8px}#actual{font-size:12px}.row{margin-top:10px}input{margin:3px 0 8px}footer{margin-top:18px}}
+</style>
+<main>
+<header><strong>MONDRIAN / 24</strong><span>Equal area · No repeats</span></header>
+<article>
+<svg viewBox="0 0 720 720" id="board" role="img" aria-label="The 24-piece Mondrian square"></svg>
+<section>
+<div id="body" aria-live="polite">
+<div class="eyebrow" id="kicker"></div>
+<h1 id="title"></h1>
+<p id="note"></p>
+</div>
+<div id="formula"><span id="eq"></span><span id="actual"></span></div>
+<div class="row"><span id="progress"></span><button class="small" id="reset">Full square</button></div>
+<input type="range" id="range" aria-label="Construction step" min="0" max="24" value="0">
+<nav><button id="back">← Back</button><button id="next">Begin →</button></nav>
+</section>
+</article>
+<footer><span>Select a tile to see when it goes in. Use ← and → to move through the cuts.</span>
+<span><a href="third.py">Exact fractions</a> &nbsp; <a href="solution24.csv">Coordinates</a> &nbsp; <a href="lean/Minimum.lean">Lean proof</a></span></footer>
+</main>
+<script>
+const steps=[[23, 0, 3880800, 1478400, 554400, "1/3", "1/8", "#164794", "Take a third", "Lay tile 23 along the bottom left, one third of the square wide. A width of 1/3 calls for a height of 1/8."], [19, 739200, 2772000, 739200, 1108800, "1/6", "1/4", "#F9F6EE", "Halve that span", "Place tile 19 above the right half of the first tile. It is 1/6 wide, so it must rise 1/4 of the way up the square. These are the only two widths we choose."], [1, 0, 0, 211200, 3880800, "1/21", "7/8", "#D42C1D", "Climb the left edge", "Fill the full height above tile 23 along the left edge. A height of 7/8 fixes the width of tile 1 at 1/21."], [15, 211200, 2328480, 528000, 1552320, "5/42", "7/20", "#FFCD25", "Bridge the opening", "Sit tile 15 on tile 23, between 1 and 19. Its top edge will be a guide for the long staircase."], [2, 211200, 0, 352000, 2328480, "5/63", "21/40", "#F9F6EE", "Reach the top", "From the left end of tile 15, fill the height up to the top edge. The area rule sets the width of tile 2."], [3, 563200, 0, 3872000, 211680, "55/63", "21/440", "#164794", "Start the staircase", "Stretch tile 3 across the remaining top edge. Its width determines how far down it reaches."], [4, 563200, 211680, 387200, 2116800, "11/126", "21/44", "#FFCD25", "Drop to the guide", "Hang tile 4 from the left end of tile 3. Stop level with the top of tile 15."], [5, 950400, 211680, 3484800, 235200, "11/14", "7/132", "#F9F6EE", "Step across", "Fill the rest of the width beneath tile 3. Tile 5 reaches the right edge."], [6, 950400, 446880, 435600, 1881600, "11/112", "14/33", "#F9F6EE", "Drop again", "From the left end of tile 5, bring tile 6 down to the same guide line."], [7, 1386000, 446880, 3049200, 268800, "11/16", "2/33", "#D42C1D", "One more step", "Tile 7 stretches from the right side of tile 6 to the outside edge."], [8, 1386000, 715680, 508200, 1612800, "11/96", "4/11", "#164794", "Finish the staircase", "At the left end of tile 7, bring tile 8 down to the guide line for the last time."], [16, 739200, 2328480, 1848000, 443520, "5/12", "1/10", "#D42C1D", "Turn below the guide", "Start at the left edge of tile 19. Fill the height between its top and the guide with tile 16, extending to the right."], [20, 1478400, 2772000, 492800, 1663200, "1/9", "3/8", "#164794", "Meet the bottom", "Set tile 20 just right of 19. Their tops align. Tile 20 drops all the way to the bottom edge."], [21, 1971200, 2772000, 616000, 1330560, "5/36", "3/10", "#FFCD25", "Use the overhang", "Fit tile 21 under the remaining width of tile 16, just right of tile 20. Its lower edge is now fixed."], [24, 1971200, 4102560, 2464000, 332640, "5/9", "3/40", "#FFCD25", "The first exact fit", "All four edges of tile 24 are fixed. The space right of 20 and below 21 measures 5/9 by 3/40. Their product is exactly 1/24."], [17, 2587200, 2328480, 462000, 1774080, "5/48", "2/5", "#F9F6EE", "Fill the tall gap", "Stand tile 17 on tile 24, immediately to the right of 16 and 21. Its top reaches the guide."], [22, 3049200, 3511200, 1386000, 591360, "5/16", "2/15", "#D42C1D", "Cross to the right", "Tile 22 covers the remaining width above tile 24. Its top sets a second guide."], [13, 1894200, 1618848, 1155000, 709632, "25/96", "4/25", "#164794", "Work back inward", "Rest tile 13 on the first guide, from the right of tile 8 to the right of tile 17. Its width determines its height."], [14, 3049200, 1618848, 433125, 1892352, "25/256", "32/75", "#F9F6EE", "Connect two levels", "Place tile 14 to the right of tile 13. Align their tops and extend tile 14 down to tile 22."], [11, 1894200, 1102752, 1588125, 516096, "275/768", "32/275", "#F9F6EE", "Cap the pair", "Lay tile 11 across the combined width of tiles 13 and 14. Its top edge fixes the next height."], [9, 1894200, 715680, 2117500, 387072, "275/576", "24/275", "#FFCD25", "Close the upper gap", "From the left end of tile 11, fill the height up to tile 7. The right end of tile 9 is forced."], [10, 4011700, 715680, 423500, 1935360, "55/576", "24/55", "#F9F6EE", "Turn down the right edge", "Tile 10 fills the remaining width below tile 7, next to tile 9. This determines the final horizontal cut."], [12, 3482325, 1102752, 529375, 1548288, "275/2304", "96/275", "#D42C1D", "The second exact fit", "Tile 12 fits between tiles 11 and 10, from the bottom of tile 9 to the bottom of tile 10. Its two fixed dimensions multiply to 1/24."], [18, 3482325, 2651040, 952875, 860160, "55/256", "32/165", "#164794", "The final exact fit", "The space above tile 22 and right of tile 14 is 55/256 by 32/165. It too has area 1/24. All 48 side lengths differ."]];
+const $=id=>document.getElementById(id), side=4435200, fmt=x=>x.toLocaleString("en-US");
+let step=0;
+const svg=$('board');
+function draw(k){
+ step=Math.max(0,Math.min(24,k));
+ const row=steps[step-1],all=step===0;
+ $('range').value=step;
+ $('back').disabled=all;
+ $('reset').disabled=all;
+ $('progress').textContent=all?'Overview':'Step '+step+' of 24';
+ $('next').textContent=all?'Begin the construction →':step===24?'Return to overview':'Next tile →';
+ $('kicker').textContent=all?'THE MINIMUM PATTERN':'TILE '+row[0]+'  /  '+([15,23,24].includes(step)?'EXACT FIT':'AREA 1/24');
+ $('title').textContent=all?'One third, then half':row[8];
+ $('note').textContent=all?'Start with a unit square. Choose a third of the bottom edge and mark its midpoint. Follow the pattern and equal area determines the rest. Three gaps fit with all four edges already fixed.':row[9];
+ $('eq').textContent=all?'24 × 1/24 = 1':row[5]+' × '+row[6]+' = 1/24';
+ $('actual').textContent=all?'Integer side 4,435,200 · 48 distinct lengths':fmt(row[3])+' × '+fmt(row[4])+' on the integer square';
+ svg.setAttribute('aria-label',all?'Perfect Mondrian square with 24 numbered rectangles':'After step '+step+', tile '+row[0]+'. '+row[9]);
+ let s='<defs><pattern id="grid" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="1.1" fill="#bbb9af"/></pattern></defs><rect width="720" height="720" fill="url(#grid)"/>';
+ let emphasis="";
+ for(let j=0;j<24;j++){
+   const [i,xx,yy,ww,hh,fw,fh,fill]=steps[j], [x,y,w,h]=[xx,yy,ww,hh].map(x=>x*720/side);
+   const current=j===step-1,shown=all||j<step;
+   if(shown){
+     const color=(!all&&!current)?'#faf9f3':current&&fill==='#F9F6EE'?'#FFE599':fill;
+     const ink=['#164794','#D42C1D'].includes(color)?'white':'#141619';
+     const bounds='x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"';
+     s+='<g data-i="'+(j+1)+'"><title>Tile '+i+' · '+fw+' × '+fh+'</title><rect '+bounds+' stroke="#161719" stroke-width="3" fill="'+color+'"/><text x="'+(x+w/2)+'" y="'+(y+h/2+6.9)+'" text-anchor="middle" fill="'+ink+'">'+i+'</text></g>';
+     if(current)emphasis='<rect '+bounds+' stroke="#161719" stroke-width="5" fill="none" pointer-events="none"/><rect x="'+(x+5)+'" y="'+(y+5)+'" width="'+(w-10)+'" height="'+(h-10)+'" stroke="'+(ink==='white'?'#ffffff':'#164794')+'" stroke-width="2" fill="none" pointer-events="none"/>';
+   }
+ }
+ if(step>=4&&step<18)s+='<path d="M 155 378 H 720" fill="none" stroke="#164794" stroke-dasharray="7 6" stroke-width="2" pointer-events="none"/>';
+ svg.innerHTML=s+emphasis+'<rect width="720" height="720" stroke="#161719" stroke-width="6" fill="none" pointer-events="none"/>';
+}
+svg.addEventListener("click",e=>{const g=e.target.closest("g[data-i]");if(g)draw(+g.dataset.i)});
+$('range').oninput=e=>draw(+e.target.value);
+$('next').onclick=()=>draw(step===24?0:step+1);
+$('back').onclick=()=>draw(step-1);
+$('reset').onclick=()=>draw(0);
+document.addEventListener('keydown',e=>{if(e.target=== $('range')||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();draw(step+(e.key==='ArrowRight'?1:-1))}});
+draw(0);
+</script>
+</html>

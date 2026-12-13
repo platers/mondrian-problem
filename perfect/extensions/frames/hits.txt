@@ -1,0 +1,2 @@
+hit 10 bcdefghi,aijc,abd,acfe,adf,aedg,afh,agj,ajb,bih 0 8 0 4 25 42
+hit 9 bcdef,agc,abgheid,aci,aicf,aeh,bhc,cgf,ced 2 6 1 2 27 42

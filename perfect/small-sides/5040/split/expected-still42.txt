@@ -1,0 +1,3 @@
+initial 147954
+excluded 48392 + 36327 retained 63235 including 2 at limit
+excluded 3065 + 3108 retained 57062 including 13 at limit

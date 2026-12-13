@@ -1,0 +1,3 @@
+Widths avoiding 7, assignments, halves, lines, period 3, period 4, period 8
+21 65583 4251 514 18 2 0
+28 58348 6165 318 7 0 0

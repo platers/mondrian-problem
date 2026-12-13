@@ -1,0 +1,5 @@
+2 colors 8748 retained
+4 colors 5810 retained
+8 colors 3130 retained
+5 colors 5131 retained
+17181 unrestricted

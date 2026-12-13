@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1440" viewBox="0 0 1440 1440" role="img">
+<title>A zero-score Mondrian square in 37 pieces</title>
+<desc>Side 164,102,400. Every tile covers 1/37 of the square. Numbers correspond to the certificate.</desc>
+<g stroke="#151619" stroke-width="4.4">
+<rect x="0.00000000" y="0.00000000" width="240.00000000" height="233.51351351" fill="#d82c1c"><title>Tile 1 · 27,350,400 × 26,611,200</title></rect>
+<rect x="240.00000000" y="0.00000000" width="1000.00000000" height="56.04324324" fill="#f8f5ed"><title>Tile 2 · 113,960,000 × 6,386,688</title></rect>
+<rect x="1240.00000000" y="0.00000000" width="200.00000000" height="280.21621622" fill="#134696"><title>Tile 3 · 22,792,000 × 31,933,440</title></rect>
+<rect x="240.00000000" y="56.04324324" width="750.00000000" height="74.72432432" fill="#ffcf26"><title>Tile 4 · 85,470,000 × 8,515,584</title></rect>
+<rect x="990.00000000" y="56.04324324" width="250.00000000" height="224.17297297" fill="#f8f5ed"><title>Tile 5 · 28,490,000 × 25,546,752</title></rect>
+<rect x="240.00000000" y="130.76756757" width="545.45454545" height="102.74594595" fill="#f8f5ed"><title>Tile 6 · 62,160,000 × 11,708,928</title></rect>
+<rect x="785.45454545" y="130.76756757" width="204.54545455" height="273.98918919" fill="#d82c1c"><title>Tile 7 · 23,310,000 × 31,223,808</title></rect>
+<rect x="0.00000000" y="233.51351351" width="78.54545455" height="713.51351351" fill="#ffcf26"><title>Tile 8 · 8,951,040 × 81,312,000</title></rect>
+<rect x="78.54545455" y="233.51351351" width="104.72727273" height="535.13513514" fill="#134696"><title>Tile 9 · 11,934,720 × 60,984,000</title></rect>
+<rect x="183.27272727" y="233.51351351" width="122.18181818" height="458.68725869" fill="#d82c1c"><title>Tile 10 · 13,923,840 × 52,272,000</title></rect>
+<rect x="305.45454545" y="233.51351351" width="152.72727273" height="366.94980695" fill="#f8f5ed"><title>Tile 11 · 17,404,800 × 41,817,600</title></rect>
+<rect x="458.18181818" y="233.51351351" width="327.27272727" height="171.24324324" fill="#ffcf26"><title>Tile 12 · 37,296,000 × 19,514,880</title></rect>
+<rect x="990.00000000" y="280.21621622" width="450.00000000" height="124.54054054" fill="#f8f5ed"><title>Tile 13 · 51,282,000 × 14,192,640</title></rect>
+<rect x="458.18181818" y="404.75675676" width="763.63636364" height="73.38996139" fill="#d82c1c"><title>Tile 14 · 87,024,000 × 8,363,520</title></rect>
+<rect x="1221.81818182" y="404.75675676" width="218.18181818" height="256.86486486" fill="#ffcf26"><title>Tile 15 · 24,864,000 × 29,272,320</title></rect>
+<rect x="458.18181818" y="478.14671815" width="458.18181818" height="122.31660232" fill="#134696"><title>Tile 16 · 52,214,400 × 13,939,200</title></rect>
+<rect x="916.36363636" y="478.14671815" width="305.45454545" height="183.47490347" fill="#f8f5ed"><title>Tile 17 · 34,809,600 × 20,908,800</title></rect>
+<rect x="305.45454545" y="600.46332046" width="610.90909091" height="91.73745174" fill="#134696"><title>Tile 18 · 69,619,200 × 10,454,400</title></rect>
+<rect x="916.36363636" y="661.62162162" width="523.63636364" height="107.02702703" fill="#d82c1c"><title>Tile 19 · 59,673,600 × 12,196,800</title></rect>
+<rect x="183.27272727" y="692.20077220" width="733.09090909" height="76.44787645" fill="#ffcf26"><title>Tile 20 · 83,543,040 × 8,712,000</title></rect>
+<rect x="78.54545455" y="768.64864865" width="314.18181818" height="178.37837838" fill="#f8f5ed"><title>Tile 21 · 35,804,160 × 20,328,000</title></rect>
+<rect x="392.72727273" y="768.64864865" width="1047.27272727" height="53.51351351" fill="#134696"><title>Tile 22 · 119,347,200 × 6,098,400</title></rect>
+<rect x="392.72727273" y="822.16216216" width="209.45454545" height="267.56756757" fill="#d82c1c"><title>Tile 23 · 23,869,440 × 30,492,000</title></rect>
+<rect x="602.18181818" y="822.16216216" width="837.81818182" height="66.89189189" fill="#f8f5ed"><title>Tile 24 · 95,477,760 × 7,623,000</title></rect>
+<rect x="602.18181818" y="889.05405405" width="279.27272727" height="200.67567568" fill="#ffcf26"><title>Tile 25 · 31,825,920 × 22,869,000</title></rect>
+<rect x="881.45454545" y="889.05405405" width="148.94545455" height="376.26689189" fill="#f8f5ed"><title>Tile 26 · 16,973,824 × 42,879,375</title></rect>
+<rect x="1030.40000000" y="889.05405405" width="409.60000000" height="136.82432432" fill="#134696"><title>Tile 27 · 46,678,016 × 15,592,500</title></rect>
+<rect x="0.00000000" y="947.02702703" width="392.72727273" height="142.70270270" fill="#f8f5ed"><title>Tile 28 · 44,755,200 × 16,262,400</title></rect>
+<rect x="1030.40000000" y="1025.87837838" width="234.05714286" height="239.44256757" fill="#ffcf26"><title>Tile 29 · 26,673,152 × 27,286,875</title></rect>
+<rect x="1264.45714286" y="1025.87837838" width="175.54285714" height="319.25675676" fill="#d82c1c"><title>Tile 30 · 20,004,864 × 36,382,500</title></rect>
+<rect x="0.00000000" y="1089.72972973" width="160.00000000" height="350.27027027" fill="#134696"><title>Tile 31 · 18,233,600 × 39,916,800</title></rect>
+<rect x="160.00000000" y="1089.72972973" width="182.85714286" height="306.48648649" fill="#f8f5ed"><title>Tile 32 · 20,838,400 × 34,927,200</title></rect>
+<rect x="342.85714286" y="1089.72972973" width="219.42857143" height="255.40540541" fill="#f8f5ed"><title>Tile 33 · 25,006,080 × 29,106,000</title></rect>
+<rect x="562.28571429" y="1089.72972973" width="319.16883117" height="175.59121622" fill="#ffcf26"><title>Tile 34 · 36,372,480 × 20,010,375</title></rect>
+<rect x="562.28571429" y="1265.32094595" width="702.17142857" height="79.81418919" fill="#f8f5ed"><title>Tile 35 · 80,019,456 × 9,095,625</title></rect>
+<rect x="342.85714286" y="1345.13513514" width="1097.14285714" height="51.08108108" fill="#d82c1c"><title>Tile 36 · 125,030,400 × 5,821,200</title></rect>
+<rect x="160.00000000" y="1396.21621622" width="1280.00000000" height="43.78378378" fill="#134696"><title>Tile 37 · 145,868,800 × 4,989,600</title></rect>
+</g>
+<rect width="1440" height="1440" fill="none" stroke="#151619" stroke-width="9"/>
+<g font-family="Helvetica Neue, Arial, sans-serif" font-weight="500" font-size="24" text-anchor="middle">
+<text x="120.000000" y="125.156757" fill="#ffffff">1</text>
+<text x="740.000000" y="36.421622" fill="#121415">2</text>
+<text x="1340.000000" y="148.508108" fill="#ffffff">3</text>
+<text x="615.000000" y="101.805405" fill="#121415">4</text>
+<text x="1115.000000" y="176.529730" fill="#121415">5</text>
+<text x="512.727273" y="190.540541" fill="#121415">6</text>
+<text x="887.727273" y="276.162162" fill="#ffffff">7</text>
+<text x="39.272727" y="598.670270" fill="#121415">8</text>
+<text x="130.909091" y="509.481081" fill="#ffffff">9</text>
+<text x="244.363636" y="471.257143" fill="#ffffff">10</text>
+<text x="381.818182" y="425.388417" fill="#121415">11</text>
+<text x="621.818182" y="327.535135" fill="#121415">12</text>
+<text x="1215.000000" y="350.886486" fill="#121415">13</text>
+<text x="840.000000" y="449.851737" fill="#ffffff">14</text>
+<text x="1330.909091" y="541.589189" fill="#121415">15</text>
+<text x="687.272727" y="547.705019" fill="#ffffff">16</text>
+<text x="1069.090909" y="578.284170" fill="#121415">17</text>
+<text x="610.909091" y="654.732046" fill="#ffffff">18</text>
+<text x="1178.181818" y="723.535135" fill="#ffffff">19</text>
+<text x="549.818182" y="738.824710" fill="#121415">20</text>
+<text x="235.636364" y="866.237838" fill="#121415">21</text>
+<text x="916.363636" y="803.805405" fill="#ffffff">22</text>
+<text x="497.454545" y="964.345946" fill="#ffffff">23</text>
+<text x="1021.090909" y="864.008108" fill="#121415">24</text>
+<text x="741.818182" y="997.791892" fill="#121415">25</text>
+<text x="955.927273" y="1085.587500" fill="#121415">26</text>
+<text x="1235.200000" y="965.866216" fill="#ffffff">27</text>
+<text x="196.363636" y="1026.778378" fill="#121415">28</text>
+<text x="1147.428571" y="1153.999662" fill="#121415">29</text>
+<text x="1352.228571" y="1193.906757" fill="#ffffff">30</text>
+<text x="80.000000" y="1273.264865" fill="#ffffff">31</text>
+<text x="251.428571" y="1251.372973" fill="#121415">32</text>
+<text x="452.571429" y="1225.832432" fill="#121415">33</text>
+<text x="721.870130" y="1185.925338" fill="#121415">34</text>
+<text x="913.371429" y="1313.628041" fill="#121415">35</text>
+<text x="891.428571" y="1379.075676" fill="#ffffff">36</text>
+<text x="800.000000" y="1426.508108" fill="#ffffff">37</text>
+</g></svg>

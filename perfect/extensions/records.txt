@@ -1,0 +1,73 @@
+../plantri -pa -e6 4
+1 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e8 5
+1 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e9 5
+1 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e10 6
+2 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e11 6
+2 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e12 6
+2 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e12 7
+8 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e13 7
+11 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e14 7
+8 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e14 8
+42 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e15 7
+5 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e15 8
+74 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e16 8
+76 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e16 9
+296 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e17 8
+38 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e17 9
+633 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e18 8
+14 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e18 9
+768 polytopes written to stdout; cpu=0.00 sec
+../plantri -pa -e18 10
+2635 polytopes written to stdout; cpu=0.01 sec
+graphs 4617 choices 1814968 retained 31946
+SHA256 of first-pass candidates cc7c6f05670fa294029d73bbad1057a554231b75027e5a6dcad31b2b17534fef
+Batch zaaa resolved 1000 retained 0
+Batch zaab resolved 1000 retained 0
+Batch zaac resolved 1000 retained 0
+Batch zaad resolved 1000 retained 0
+Batch zaae resolved 1000 retained 0
+Batch zaaf resolved 1000 retained 0
+Batch zaag resolved 1000 retained 0
+Batch zaah resolved 1000 retained 0
+Batch zaai resolved 1000 retained 0
+Batch zaaj resolved 1000 retained 0
+Batch zaak resolved 1000 retained 0
+Batch zaal resolved 1000 retained 0
+Batch zaam resolved 1000 retained 0
+Batch zaan resolved 1000 retained 0
+Batch zaao resolved 1000 retained 0
+Batch zaap resolved 1000 retained 0
+Batch zaaq resolved 1000 retained 0
+Batch zaar resolved 1000 retained 0
+Batch zaas resolved 1000 retained 0
+Batch zaat resolved 1000 retained 0
+Batch zaau resolved 1000 retained 0
+Batch zaav resolved 1000 retained 0
+Batch zaaw resolved 1000 retained 0
+Batch zaax resolved 1000 retained 0
+Batch zaay resolved 1000 retained 0
+Batch zaaz resolved 1000 retained 0
+Batch zaba resolved 1000 retained 0
+Batch zabb resolved 1000 retained 0
+Batch zabc resolved 1000 retained 0
+Batch zabd resolved 1000 retained 0
+Batch zabe resolved 1000 retained 0
+Batch zabf resolved 946 retained 0
+Total resolved 31946 retained 0

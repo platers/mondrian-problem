@@ -1,6 +1,6 @@
 # Sources and credits
 
-This collection grew out of research conducted with OpenAI Codex. The mathematical arguments are drafts, with one [machine-checked theorem](../lean/) and separate [computational certificates](../verification/). Please use the numbered papers and their filenames when referring to a claim. Earlier papers retain their original statements when a later draft improves a bound.
+This collection grew out of research conducted with OpenAI Codex. The mathematical arguments are drafts, with independent Lean projects for [perfect tilings](../perfect/lean/) and [spread one](../lean/), as well as [computational certificates](../verification/). For a claim in a paper, please give its number and filename. Earlier papers retain their original statements when a later draft improves a bound.
 
 ## Earlier work
 
@@ -13,9 +13,11 @@ This collection grew out of research conducted with OpenAI Codex. The mathematic
 * [Pegg’s question and later answers](https://math.stackexchange.com/questions/2041189/mondrian-art-problem-upper-bound-for-defect) motivate the finite check, the empirical two-thirds scale and the search that leaves a rectangle or an L-shaped region at each step.
 * [PhoenixSmaug’s public catalogue](https://github.com/PhoenixSmaug/mondrian-heuristic/tree/7769a787de67fbca3de56ae885cfe27973261201) supplied 1,857 coordinate records and 78 OEIS grids. [HoustonWeHaveABug’s achievements file](https://github.com/HoustonWeHaveABug/MondrianPuzzle/blob/8d85e62c96a92cdf7f54213c9c235d13ea47f2d4/mondrian_achievements.txt) supplied side 97. The other 1,062 records through 3,000 and all 10,499 additional coordinate lists were found here. Every coordinate list was independently checked. These examples are upper bounds and were selected to certify the inequality, without attempting to gather the best known drawing for every size.
 
-## Perfect examples
+## Perfect tilings
 
-The 24-, 26-, 30-, 37-, 39- and 42-piece perfect tilings and the odd-side parity argument come from companion work on perfect Mondrian tilings. The six CSV witnesses are included and checked directly. The 24-piece pattern also appears in the spread-one construction. This collection makes no claim that 24 is minimal or unique. The density bounds in Paper 2 use only the arguments and witnesses included here.
+The [perfect tilings project](../perfect/) studies the equal-area question posed in this [MathOverflow discussion](https://mathoverflow.net/questions/220567/tiling-a-square-with-rectangles). The [search](../perfect/search/Minimum.md) uses the reciprocal equations of [Abrams and Kenyon](https://arxiv.org/abs/1505.05785) and graphs generated with [plantri](https://users.cecs.anu.edu.au/~bdm/plantri/). The generator is a separate dependency. The minimality and uniqueness arguments rely on the reduction and the full enumeration. The Lean theorem for every count at least 24 is independent of the search. See [earlier exclusions and context](../perfect/Bounds.md) for related work.
+
+The original problem and the perfect problem share six drawings and the odd-side obstruction. The 24-tile pattern reappears in the spread-one and prime-side constructions. The [paper inputs](../verification/data/) retain their original names. [The checker](../verification/check.py) compares them with the perfect project on every run. Paper 2 gives its own density argument. The [perfect tiling density calculation](../perfect/density/) uses additional exclusions to bound the same limit.
 
 ## Inputs and attributions
 

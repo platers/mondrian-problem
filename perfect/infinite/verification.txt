@@ -1,0 +1,6 @@
+A 40 seed tiles, checked to level 60
+B 28 seed tiles, checked to level 60
+C 48 seed tiles, checked to level 60
+Start graph 67 vertices, 129 edges. Survives every two-vertex deletion.
+467 geometric seam vertices, no one- or two-vertex cut.
+928 tiles, all dimensions distinct, integral side has 240 digits

@@ -1,0 +1,14 @@
+11-0 86c6a3e283a6b1e6b1166d69498e9b488e4eabc24048a4119248974209f98b02 {'graphs': 9714, 'roots': 252564, 'primes': 255815, 'lifts': 96880, 'singular': 3251, 'unresolved': 0, 'skipped': 0, 'tied': 0}
+12-0 e936c81b810952192dbe742c2a947ed0038e57ce6cf47fbbe025d9cdf2c83039 {'graphs': 1338853, 'roots': 34810178, 'primes': 35279161, 'lifts': 13509183, 'singular': 468983, 'unresolved': 0, 'skipped': 0, 'tied': 0}
+13-0 e5ad49b2775c339ce2c88acc23e5cbc5a1e4e297d499d4197c7692ebd5b5baa5 {'graphs': 5226214, 'roots': 135881564, 'primes': 137708188, 'lifts': 52610254, 'singular': 1826624, 'unresolved': 0, 'skipped': 0, 'tied': 0}
+13-1 a669cd08489eb60162737afe8b16563fdc3aa4477ae22521d615fe2f984063c2 {'graphs': 5122392, 'roots': 133182192, 'primes': 134975342, 'lifts': 51577654, 'singular': 1793150, 'unresolved': 0, 'skipped': 0, 'tied': 0}
+13-2 cdec0160b1c915f8ce848c97c1c937dea1c0bc7eab1be848ca293190040585f6 {'graphs': 5186966, 'roots': 134861116, 'primes': 136679032, 'lifts': 52300255, 'singular': 1817916, 'unresolved': 0, 'skipped': 0, 'tied': 0}
+14-0 233a2dec839c0b7dcecea24bcbdb9cfc98b724d709b2a0a22ed3567cdd253665 {'graphs': 4084170, 'roots': 53009242, 'primes': 53718793, 'lifts': 20473291, 'singular': 709551, 'unresolved': 0, 'skipped': 2045353, 'tied': 3088}
+14-1 cbdf4d2179df5f96b63fac2e3e66a64fd0679ef6433ff89477885edf102e7c12 {'graphs': 4569564, 'roots': 58858670, 'primes': 59647835, 'lifts': 22749148, 'singular': 789165, 'unresolved': 0, 'skipped': 2305769, 'tied': 3442}
+14-2 969d0de3d2312f37e85f35f070506c8f7ef133c07a8d9470dc8583a20913c57b {'graphs': 4090924, 'roots': 53924182, 'primes': 54648029, 'lifts': 20857977, 'singular': 723847, 'unresolved': 0, 'skipped': 2016917, 'tied': 3285}
+14-3 7f058cf9738f70fd1dcb0ed227b2e1bc250a23fbe85ff55d8d1203bd14a64a90 {'graphs': 4102868, 'roots': 51848290, 'primes': 52544219, 'lifts': 20072483, 'singular': 695929, 'unresolved': 0, 'skipped': 2108703, 'tied': 3220}
+14-4 386b95b1ad935429b0cf8147212ee4dec55c893dd0be6ac2f4f5e330e403a259 {'graphs': 4136046, 'roots': 54292784, 'primes': 55020796, 'lifts': 21006069, 'singular': 728012, 'unresolved': 0, 'skipped': 2047862, 'tied': 3239}
+14-5 c6e1a59926702adc2166ef93c4d9339b88381775e6324e1737cc3de666df5b46 {'graphs': 4138241, 'roots': 54367430, 'primes': 55096474, 'lifts': 20990911, 'singular': 729044, 'unresolved': 0, 'skipped': 2047186, 'tied': 3438}
+14-6 60dd4024be05a8248e21f1ee77b623730f77eaa812b8909a4855fc241e93ceb1 {'graphs': 4182406, 'roots': 55074942, 'primes': 55815503, 'lifts': 21340646, 'singular': 740561, 'unresolved': 0, 'skipped': 2064139, 'tied': 3311}
+14-7 9d640982e1357195bc91b9deb5f157441f9807cca7f79ae386f84fcaa78e6dfc {'graphs': 4006331, 'roots': 52000286, 'primes': 52698518, 'lifts': 20126437, 'singular': 698232, 'unresolved': 0, 'skipped': 2006320, 'tied': 3029}
+total {'graphs': 50194689, 'roots': 872363440, 'primes': 884087705, 'lifts': 337711188, 'singular': 11724265, 'unresolved': 0, 'skipped': 16642249, 'tied': 26052}

@@ -1,0 +1,5 @@
+c81783d8eacbb4421611e58e3f29bebd9ebbdceae1f7ff6bb4d8150844641a0a  random-check
+graphs 7352 roots 198504 primes 201046 lifts 72718 singular 2542 unresolved 0 lengths 2886912
+graphs 7352 roots 198504 primes 201046 lifts 72718 singular 2542 unresolved 0 lengths 2886912
+graphs 1 roots 25 primes 33 lifts 12 singular 1 unresolved 1 lengths 662328
+UNRESOLVED 13 bcde,aefc,abfd,acge,adhijkfb,bekc,dlh,egm,emlj,eik,ejf,gim,hli 2 5

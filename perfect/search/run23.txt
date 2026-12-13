@@ -1,0 +1,13 @@
+../plantri -pa -e24 10
+233 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e24 11
+79773 polytopes written to stdout; cpu=0.05 sec
+../plantri -pa -e24 12
+1263032 polytopes written to stdout; cpu=1.91 sec
+../plantri -pa -e24 13
+2937495 polytopes written to stdout; cpu=33.50 sec
+graphs 4280533 roots 102732792 primes 104209051 lifts 42329190 singular 1476259 unresolved 0
+0 k23-p29/output
+246bb4f208e1b61a39aa459d028ae9d613e2b76d7e9e319e4ab5c14687963d1e  -
+6cefae327e87c38a72bec64e9941a5cb9d3827dfcb0e7084eb525ca0ed66825c  layout.cpp
+graphs 16000 roots 384000 primes 389254 lifts 156609 singular 5254 unresolved 0 lengths 713704

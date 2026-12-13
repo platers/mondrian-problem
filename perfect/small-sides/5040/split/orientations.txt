@@ -1,0 +1,4 @@
+block sets 2181 0 five 155 74210 keys 86400
+through 12: 548383 including 513577 of size 12, through 15: 23773233 including 23698868 of size 15
+15365 groups
+boards 2475816 raw 84647936 hits 373846207 odd 56020454 three 4367575 cpu 9.90554

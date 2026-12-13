@@ -1,0 +1,11 @@
+The CSV matches every Lean coordinate.
+42 tiles, 861 disjoint pairs, 84 different side lengths.
+All 22 vertical strips are covered exactly once.
+All 21 horizontal strips are covered exactly once.
+42 × 44,430,229,831,680,000 = 1,866,069,652,930,560,000 = 1,366,041,600². Score 0.
+Join at 105/121. Common scale 1,366,041,600.
+42 tiles, 861 disjoint pairs, 84 different side lengths.
+All 22 vertical strips are covered exactly once.
+All 21 horizontal strips are covered exactly once.
+42 × 44,430,229,831,680,000 = 1,866,069,652,930,560,000 = 1,366,041,600². Score 0.
+Every reconstructed rectangle matches the certificate.

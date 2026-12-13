@@ -4,7 +4,7 @@ The files here are inputs to the [verification programs](../). [SHA256SUMS](SHA2
 
 | File | Contents |
 | --- | --- |
-| `24.csv`, `26.csv`, `30.csv`, `37.csv`, `39.csv`, `42.csv` | Perfect tilings from the companion work. Columns are tile identifier, x, y, width and height. |
+| `24.csv`, `26.csv`, `30.csv`, `37.csv`, `39.csv`, `42.csv` | Copies of the [perfect tilings](../../perfect/) under the filenames used by the papers. The checker compares all six. Columns are tile identifier, x, y, width and height. |
 | `one.txt`, `one1283.txt` | Four equal-area arms for the two spread-one constructions. |
 | `arm142.txt`, `spiral434.json`, `spiral1032.json` | Four arm expressions, scaling parameters and elliptic curve primality certificates. |
 | `peg3000.txt.gz` | One drawing per side from 3 through 3,000. Each line has a side, a source tag and one or more quadruples of x, y, width and height. |

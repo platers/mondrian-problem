@@ -1,0 +1,14 @@
+3000 known tilings passed, no timeouts. Of 2805 variants after rotations, 45 retained including 0 inconclusive.
+block sets 2181 0 five 155 74210 keys 86400
+0 1 48 48 48 0 33 7658457 1.87414
+done 48 48 0 33
+block sets 2181 0 five 155 74210 keys 86400
+0 1 48 48 48 0 2 36574611 7.92974
+done 48 48 0 2
+3000 known tilings passed, no timeouts. Of 2805 variants after rotations, 45 retained including 0 inconclusive.
+block sets 2181 0 five 155 74210 keys 86400
+0 1 48 48 48 0 19 5299451 1.45214
+done 48 48 0 19
+block sets 2181 0 five 155 74210 keys 86400
+0 1 48 48 48 0 0 17081501 3.55001
+done 48 48 0 0

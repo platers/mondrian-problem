@@ -1,0 +1,48 @@
+../plantri -pa -e27 11 0/1
+1249 triangulations written to stdout; cpu=0.00 sec
+../plantri -pa -e27 12 0/1
+789749 polytopes written to stdout; cpu=0.40 sec
+../plantri -pa -e27 13 0/6
+3457280 polytopes written to stdout; cpu=4.44 sec
+../plantri -pa -e27 13 1/6
+3517092 polytopes written to stdout; cpu=4.25 sec
+../plantri -pa -e27 13 2/6
+3491296 polytopes written to stdout; cpu=4.21 sec
+../plantri -pa -e27 13 3/6
+3726751 polytopes written to stdout; cpu=4.42 sec
+../plantri -pa -e27 13 4/6
+3561088 polytopes written to stdout; cpu=4.37 sec
+../plantri -pa -e27 13 5/6
+3641767 polytopes written to stdout; cpu=4.50 sec
+../plantri -pa -e27 14 0/16
+5823315 polytopes written to stdout; cpu=47.49 sec
+../plantri -pa -e27 14 10/16
+6069735 polytopes written to stdout; cpu=38.51 sec
+../plantri -pa -e27 14 11/16
+6158548 polytopes written to stdout; cpu=41.41 sec
+../plantri -pa -e27 14 12/16
+5627393 polytopes written to stdout; cpu=33.78 sec
+../plantri -pa -e27 14 13/16
+5989171 polytopes written to stdout; cpu=37.20 sec
+../plantri -pa -e27 14 14/16
+6015619 polytopes written to stdout; cpu=38.71 sec
+../plantri -pa -e27 14 15/16
+5773514 polytopes written to stdout; cpu=33.49 sec
+../plantri -pa -e27 14 1/16
+6472391 polytopes written to stdout; cpu=38.13 sec
+../plantri -pa -e27 14 2/16
+5532034 polytopes written to stdout; cpu=31.55 sec
+../plantri -pa -e27 14 3/16
+5590317 polytopes written to stdout; cpu=41.45 sec
+../plantri -pa -e27 14 4/16
+6127924 polytopes written to stdout; cpu=35.31 sec
+../plantri -pa -e27 14 5/16
+5729868 polytopes written to stdout; cpu=43.30 sec
+../plantri -pa -e27 14 6/16
+5786158 polytopes written to stdout; cpu=39.90 sec
+../plantri -pa -e27 14 7/16
+5817608 polytopes written to stdout; cpu=33.61 sec
+../plantri -pa -e27 14 8/16
+5828497 polytopes written to stdout; cpu=37.98 sec
+../plantri -pa -e27 14 9/16
+6371717 polytopes written to stdout; cpu=36.23 sec

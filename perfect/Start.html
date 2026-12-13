@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One, two, three · A perfect Mondrian in 24 pieces</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f6ee;color:#161719;font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1190px;margin:auto;padding:clamp(15px,3vw,38px)}
+header,footer,nav,.group{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{border-bottom:2px solid;padding:0 0 12px;margin-bottom:25px;font-size:12px;letter-spacing:.12em;font-weight:600}
+section{display:grid;grid-template-columns:3fr 8fr minmax(269px,5fr);gap:clamp(18px,3vw,36px);align-items:center}
+figure{margin:0}
+.board{position:relative;background:#e5e3db;outline:2px solid #161719;overflow:hidden}
+#rect{aspect-ratio:3/8}#square{aspect-ratio:1}
+.tile{position:absolute;display:grid;place-items:center;font:500 14px/1 Arial,sans-serif;box-shadow:0 0 0 1.3px #161719, inset 0 0 0 1.3px #161719;cursor:pointer}
+.pick span{display:grid;place-items:center;border-radius:50%;background:#161719;color:white;font-weight:bold;width:1.52em;aspect-ratio:1}
+.old{color:#474743!important}
+figcaption{font-size:13px;font-weight:500;color:#55554d;margin-top:10px;text-align:center}
+h1{font:normal clamp(35px,4vw,50px)/1.02 Georgia,serif;letter-spacing:-.045em;margin:13px 0}
+#step{font-size:13px;color:#15448c;font-weight:650;letter-spacing:.09em}
+#note{min-height:8em;margin:0}
+#math{font:normal clamp(21px,2vw,25px)/1.5 Georgia,serif;padding:10px 0;border-block:1px solid #c4c3bc;font-variant-numeric:tabular-nums}
+input{margin:17px 0;width:100%;accent-color:#151619;cursor:pointer}
+nav{gap:8px;flex-wrap:nowrap}
+button{min-height:44px;border-radius:3px;border:1px solid;background:transparent;font:500 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit;cursor:pointer;padding:8px 12px}
+button:disabled{opacity:.45;cursor:default}#next{background:#161719;color:white;flex:1}
+footer{border-top:1px solid #c4c3bc;padding-top:15px;margin-top:28px;font-size:13px;color:#55554d}a{color:#15448c;text-underline-offset:3px}
+@media(max-width:850px){main{max-width:700px}section{grid-template-columns:3fr 8fr}article{grid-column:1/-1}#note{min-height:0;margin:0 0 12px}h1{font-size:34px;margin:8px 0}figcaption{font-size:12px}header{margin-bottom:17px}footer{margin-top:18px}}
+@media(max-width:520px){.tile{box-shadow:0 0 0 .7px #161719, inset 0 0 0 .7px #161719}body{font-size:15px}header{font-size:11px}.board{outline-width:1.4px}}
+</style>
+<main>
+<header><span>MONDRIAN &nbsp; / &nbsp; 24</span><span>AREA &nbsp; 1</span></header>
+<section>
+<figure><div class="board" id="rect" role="img" aria-label="Three by eight, each rectangle has area one"></div><figcaption>3 × 8</figcaption></figure>
+<figure><div class="board" id="square" role="img" aria-label="The same drawing rescaled to a square"></div><figcaption>4,435,200 × 4,435,200</figcaption></figure>
+<article>
+<div aria-live="polite"><div id="step"></div><h1 id="title"></h1><p id="note"></p><div id="math"></div></div>
+<input id="range" type="range" min="1" max="25" value="25" aria-label="Construction step, with the finished square at 25">
+<nav><button id="prev">Back</button><button id="all">Finish</button><button id="next">Start</button></nav>
+</article>
+</section>
+<footer><span>Select a piece or use the arrow keys. Numbers give the drawing order.</span><div class="group"><a href="Build.html">Unit square version</a><a href="three.py">Exact arithmetic</a></div></footer>
+</main>
+<script>
+const tiles=[[0.0, 0.875, 0.3333333333333333, 0.125, "1", "1", "#134696", 23], [0.16666666666666666, 0.625, 0.16666666666666666, 0.25, "1/2", "2", "#f8f5ed", 19], [0.3333333333333333, 0.625, 0.1111111111111111, 0.375, "1/3", "3", "#134696", 20], [0.4444444444444444, 0.925, 0.5555555555555556, 0.075, "5/3", "3/5", "#ffcf26", 24], [0.4444444444444444, 0.625, 0.1388888888888889, 0.3, "5/12", "12/5", "#ffcf26", 21], [0.0, 0.0, 0.047619047619047616, 0.875, "1/7", "7", "#d82c1c", 1], [0.047619047619047616, 0.525, 0.11904761904761904, 0.35, "5/14", "14/5", "#ffcf26", 15], [0.16666666666666666, 0.525, 0.4166666666666667, 0.1, "5/4", "4/5", "#d82c1c", 16], [0.047619047619047616, 0.0, 0.07936507936507936, 0.525, "5/21", "21/5", "#f8f5ed", 2], [0.12698412698412698, 0.0, 0.873015873015873, 0.04772727272727273, "55/21", "21/55", "#134696", 3], [0.12698412698412698, 0.04772727272727273, 0.0873015873015873, 0.4772727272727273, "11/42", "42/11", "#ffcf26", 4], [0.21428571428571427, 0.04772727272727273, 0.7857142857142857, 0.05303030303030303, "33/14", "14/33", "#f8f5ed", 5], [0.21428571428571427, 0.10075757575757575, 0.09821428571428571, 0.42424242424242425, "33/112", "112/33", "#f8f5ed", 6], [0.3125, 0.10075757575757575, 0.6875, 0.06060606060606061, "33/16", "16/33", "#d82c1c", 7], [0.3125, 0.16136363636363638, 0.11458333333333333, 0.36363636363636365, "11/32", "32/11", "#134696", 8], [0.5833333333333334, 0.525, 0.10416666666666667, 0.4, "5/16", "16/5", "#f8f5ed", 17], [0.6875, 0.7916666666666666, 0.3125, 0.13333333333333333, "15/16", "16/15", "#d82c1c", 22], [0.4270833333333333, 0.365, 0.2604166666666667, 0.16, "25/32", "32/25", "#134696", 13], [0.6875, 0.365, 0.09765625, 0.4266666666666667, "75/256", "256/75", "#f8f5ed", 14], [0.4270833333333333, 0.24863636363636363, 0.3580729166666667, 0.11636363636363636, "275/256", "256/275", "#f8f5ed", 11], [0.4270833333333333, 0.16136363636363638, 0.4774305555555556, 0.08727272727272728, "275/192", "192/275", "#ffcf26", 9], [0.9045138888888888, 0.16136363636363638, 0.0954861111111111, 0.43636363636363634, "55/192", "192/55", "#f8f5ed", 10], [0.78515625, 0.24863636363636363, 0.1193576388888889, 0.3490909090909091, "275/768", "768/275", "#d82c1c", 12], [0.78515625, 0.5977272727272728, 0.21484375, 0.19393939393939394, "165/256", "256/165", "#134696", 18]];
+const notes=[
+['A single square','Start with a board 3 across and 8 high. Put a unit square in the bottom left corner. From here on, if a piece has width w, its height must be 1/w.'],
+['Take half','Cover the right half of the first tile’s top edge. Half the width means twice the height. The new top is 3 units above the floor.'],
+['Rise to three','Start on the floor, just right of the square. Rise to meet the top of piece 2. A height of 3 gives a width of one third.'],
+['Along the floor','Fill the remaining width along the bottom. The first and third pieces take up 1 + 1/3, leaving 5/3.'],
+['Meet the line','Above the left end of piece 4, climb to the top of piece 3. The available height is 3 − 3/5.'],
+['Up the wall','Go back to the little square. Climb from its top left corner to the ceiling, leaving no gap against the left wall.'],
+['Between two','On top of the little square, use the space between pieces 6 and 2. Its width is 1/2 − 1/7.'],
+['The first test','All four edges are set. The opening over pieces 2, 3 and 5 reaches the top of piece 7. Its area comes out to exactly one.'],
+['An eleven','Above piece 7, start against piece 6 and reach the ceiling. The empty rectangle at the upper right now has area 11.'],
+['Take the top','Use the whole top edge of the empty rectangle. This leaves a rectangle of area 10.'],
+['Take the left','Cut a vertical strip from the left edge of the remaining rectangle, down to piece 7. Nine units of area remain here.'],
+['Top again','Use the whole top edge of this smaller rectangle. Eight units remain.'],
+['Left again','Take a vertical strip all the way down to the top edge of piece 8. Seven units remain.'],
+['One more pair','Take one last horizontal strip across the top of this rectangle. Six units remain.'],
+['Five and four','Complete the pair with a vertical strip. The open space now consists of two stacked rectangles of areas 5 and 4.'],
+['The lower four','Use the full height of the lower rectangle, starting against the right side of piece 8. This leaves an area of 3 beside it.'],
+['Turn the corner','Cover the rest of the top of piece 4, between piece 16 and the right wall.'],
+['Across the join','From the lower right corner of piece 15, draw to the line above the right edge of piece 16. The width determines how high to climb.'],
+['Link the halves','Start at the top left of piece 17. Rise to the top of piece 18. This tile crosses the line between the two open rectangles.'],
+['Make a ledge','Cover the combined tops of pieces 18 and 19 with a single piece.'],
+['Up to the lintel','Rise from the left end of piece 20 to the bottom of piece 14. This tile extends to the right beyond piece 20.'],
+['Down the wall','Fill the gap to the right of piece 21, starting against the bottom of piece 14. The width determines how far down to go.'],
+['The second test','The small gap left of piece 22 is one third as wide as piece 20 and three times as high. Its area is one.'],
+['One last piece','The last opening is rectangular. It must have area one because the other 23 pieces each took one. The square on the right has 48 different side lengths.'],
+['One, two, three','Begin with a 1 × 1 square. Add a half by two, then a third by three. Give each of the 24 pieces area one. Stretch the whole drawing into a square and every area changes by the same factor.']
+];
+const el=id=>document.getElementById(id);
+let stage=25;
+function draw(n){
+ stage=Math.max(1,Math.min(25,n));
+ const i=stage-1, end=stage===25;
+ for(const id of ['rect','square']){
+  const board=el(id);board.replaceChildren();
+  const W=board.clientWidth,H=board.clientHeight;
+  tiles.slice(0,stage).forEach(([x,y,w,h,a,b,c,t],j)=>{
+   const d=document.createElement('div'), active=i===j;
+   d.className='tile'+(active?' pick':'')+(end||active?'':' old');
+   Object.assign(d.style,{width:w*100+'%',height:h*100+'%',left:x*100+'%',top:y*100+'%',background:end||active?c:'#faf9f5',color:['#134696','#d82c1c','#151619'].includes(c)?'#fff':'#161719'});
+   const size=Math.min(15,Math.floor(Math.min(w*W,h*H)/(active?1.82:1.48)));
+   if(size>=11){let s=document.createElement('span');s.textContent=j+1;d.style.fontSize=size+'px';d.append(s)}
+   d.title='Step '+(j+1)+' · '+a+' × '+b+' · certificate tile '+t;
+   d.onclick=()=>draw(j+1);board.append(d);
+  })
+ }
+ el('range').value=stage;
+ el('step').textContent=end?'THE FINISHED SQUARE':'STEP '+stage+' OF 24';
+ el('title').textContent=notes[i][0];el('note').textContent=notes[i][1];
+ el('math').textContent=end?'24 pieces · score 0':tiles[i][4]+' × '+tiles[i][5]+' = 1';
+ el('prev').disabled=stage===1;el('all').disabled=end;
+ el('next').textContent=end?'Start':stage===24?'See all':'Next';
+}
+el('next').onclick=()=>draw(stage===25?1:stage+1);el('prev').onclick=()=>draw(stage-1);el('all').onclick=()=>draw(25);
+el('range').oninput=e=>draw(+e.target.value);
+window.addEventListener('keydown',e=>{if(e.target===el('range'))return;if(e.key==='ArrowRight')el('next').click();if(e.key==='ArrowLeft')el('prev').click()});
+window.addEventListener('resize',()=>draw(stage));draw(stage);
+</script>
+</html>

@@ -1,0 +1,8 @@
+23 bcdef,afg,ahd,aci,aijf,aejklgb,bflh,cgji,dhe,ehlkf,fjl,fkjg 0 4 prime 29 assignments 1 left 0
+23 bcde,aef,afghijd,acjk,akjb,bilgc,cfl,cli,chfj,ciekd,dje,fhg 5 8 prime 29 assignments 1 left 0
+24 bcdefg,ahi,ajd,ackle,adlkf,aeg,afkh,bgki,bhkj,cik,djihgel,dke 0 4 prime 29 assignments 1 left 0
+24 bcdefgh,aijk,aked,ace,adcjgf,aeg,afel,alji,bhj,bihlek,bjc,gjh 8 9 prime 29 assignments 4 left 0
+24 bcdef,agh,ahij,aje,adkiglf,ael,bleim,bmc,cmgek,ckd,eji,egf,gih 4 11 prime 29 assignments 1 left 0
+24 bcde,aefc,abfd,acge,adhijkfb,bekc,dlh,egm,emlj,eik,ejf,gim,hli 2 5 prime 29 assignments 1 left 1
+potential (10116006549998469120000, 3372002183332823040000, 0, 2023201309999693824000, 12813608296664727552000, 26976017466662584320000, 5620003638888038400000, 17129771091330741043200, 22623069193632940032000, 24257979343127642112000, 25688525723935506432000, 10851716117271085056000, 20268798578360569036800)
+24 bcd,aef,aghd,ache,bdij,bjkhg,cfh,cgfklid,ehlm,emf,flh,hkmi,ilj 5 7 prime 29 assignments 2 left 0

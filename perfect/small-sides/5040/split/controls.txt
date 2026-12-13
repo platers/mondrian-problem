@@ -1,0 +1,2 @@
+155 sampled selections, 336 exact orientation matches, no discrepancies.
+3000 comparisons, 6034 replacement masks. All exact matches.

@@ -1,0 +1,12 @@
+graphs 4280533 roots 102732792 primes 104118594 lifts 43711806 singular 1385788 unresolved 2  triples 1253
+2 cross23/output
+graphs 9679205 roots 241980125 primes 245356502 lifts 97611622 singular 3376340 unresolved 5  triples 2459
+5 cross24/output
+03da0187508497600a69a06ebc9a6988cecf988d54f5ceb3ac523ad18d0bd80e  triple_test.cpp
+UNRESOLVED 12 bcdef,afg,ahd,aci,aijf,aejklgb,bflh,cgji,dhe,ehlkf,fjl,fkjg 0 4
+UNRESOLVED 12 bcde,aef,afghijd,acjk,akjb,bilgc,cfl,cli,chfj,ciekd,dje,fhg 5 8
+UNRESOLVED 12 bcdefg,ahi,ajd,ackle,adlkf,aeg,afkh,bgki,bhkj,cik,djihgel,dke 0 4
+UNRESOLVED 12 bcdefgh,aijk,aked,ace,adcjgf,aeg,afel,alji,bhj,bihlek,bjc,gjh 8 9
+UNRESOLVED 13 bcdef,agh,ahij,aje,adkiglf,ael,bleim,bmc,cmgek,ckd,eji,egf,gih 4 11
+UNRESOLVED 13 bcde,aefc,abfd,acge,adhijkfb,bekc,dlh,egm,emlj,eik,ejf,gim,hli 2 5
+UNRESOLVED 13 bcd,aef,aghd,ache,bdij,bjkhg,cfh,cgfklid,ehlm,emf,flh,hkmi,ilj 5 7

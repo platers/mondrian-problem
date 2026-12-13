@@ -2,6 +2,12 @@
 
 These are conjectures and research directions. Paper numbers refer to the [index](../papers/).
 
+## How small can a perfect square be?
+
+With exactly 24 tiles the least possible side is [4,435,200](../perfect/Grid.md). Yet [26 pieces](../perfect/solution26.csv) fit on a square of side 2,402,400. For an unrestricted tile count the [lower bound is 5,040](../perfect/small-sides/blocks/). The [exclusions below 7,560](../perfect/small-sides/join/) leave only one case, [42 tiles on side 5,040](../perfect/small-sides/5040/). Does such a drawing exist?
+
+See [six questions about perfect tilings](../perfect/Followups.md) for related results on tile counts, aspect ratios and divisibility.
+
 ## 1. Does the hardest square have square-root exponent?
 
 For $W(X)=\max_{X\le n<2X} M(n)$, we conjecture
