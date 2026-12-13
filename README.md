@@ -1,6 +1,10 @@
 # A perfect Mondrian in 24 rectangles
 
-A 4,435,200 × 4,435,200 square can be cut into 24 rectangles, each of area 819,624,960,000. All 48 side lengths are distinct integers, so no two rectangles match even after rotation.
+**Can you divide a square into two or more rectangles of equal area so that no two match, even after rotation?**
+
+Every rectangle must have integer side lengths and its edges must run parallel to the sides of the square. For example, a 2 × 6 rectangle can appear alongside a 3 × 4 rectangle, but a 6 × 2 would repeat the 2 × 6.
+
+**Yes.** The 4,435,200 × 4,435,200 square below contains 24 rectangles, each of area 819,624,960,000. All 48 widths and heights are distinct.
 
 <a href="perfect/square24.svg"><img src="perfect/square24.svg" width="360" alt="The 24 rectangles, numbered as in the coordinate file"></a>
 
