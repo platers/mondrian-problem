@@ -1,4 +1,4 @@
-# Solving the Perfect Mondrian Problem
+# The Perfect Mondrian Problem
 
 **Can you dissect a square into two or more non-congruent integer rectangles of equal area?**
 
